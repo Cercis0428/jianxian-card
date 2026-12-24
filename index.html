@@ -35,7 +35,7 @@ article{padding:10px;gap:6px}article button{padding:6px 10px}#form .grid{grid-te
 @media(max-width:355px){.meter button{min-width:33px}.meter:last-child{display:block}.card{padding:8px}.card strong{font-size:15px}.card .tag{font-size:11px}header button{padding:4px 7px}}
 </style>
 <main><header><b>剑仙 · 手札</b><button class=push onclick="undo()">撤销</button><button onclick="edit()">编辑</button><button onclick="backup()">存档</button></header>
-<div hidden id="cloud"><section style="padding:5px 0 12px;gap:6px"><b>云端存档</b><small role="status" id="syncStatus">本地模式</small><button class="push" id="signin" onclick="token?lockCloud():connect()">连接</button><button hidden id="manual" onclick="syncNow()">同步</button><button hidden id="resolve" onclick="resolveCloud()">比较版本</button></section></div>
+<div hidden id="cloud"><section style="padding:5px 0 12px;gap:6px"><b>云端存档</b><small role="status" id="syncStatus">本地模式</small><button class="push" id="signin" onclick="token?(localStorage.getItem(rememberKey)?forgetToken():lockCloud()):connect()">连接</button><button hidden id="manual" onclick="syncNow()">同步</button><button hidden id="resolve" onclick="resolveCloud()">比较版本</button></section></div>
 <div id="summary"></div><nav id="tabs"></nav><div id="panel"></div><footer id="foot"></footer></main><dialog id="box"></dialog><div id="message" role=status></div>
 <script>
 const skills=[["破甲式","标准 · 打击","近战接触攻击一次，命中造成正常伤害，可用猛力。"],["回风落雁","标准 · 打击","对两个不同目标各以最高基本攻击加值出剑一次。可用猛力，逐剑决定是否延伸剑气。"],["听风","直觉 · 反制","以专注检定 1d20+13 代替一次反射豁免。"],["明心","直觉 · 反制","以专注检定 1d20+13 代替一次意志豁免。"],["拔剑式","标准 · 打击","剑在鞘中时拔剑攻击，令敌人本次失去敏捷 AC。与拔剑术专长分开计算。"],["燕返","标准 · 二阶","同一目标连攻两剑，每剑命中 −2。独立结算命中、猛力、伤害与重击。副手空闲时满猛力每剑 +3 命中，伤害 1d8+15。"],["踏雪","迅捷 · 移动","移动 10 尺，不引发借机攻击。"],["白虹贯日","标准 · 1 剑意","二阶。60 尺长、5 尺宽直线，敌我不分，逐个生物近战攻击，正常伤害，可猛力和重击。遇不可穿透实体即止，固定消耗不减免。"],["断流式","直觉 · 1 剑意","二阶。察觉 30 尺内生物施法、使用类法术或显能，立刻出剑。造成伤害则迫使对方做受伤施法专注检定。可保队友，不算借机。"],["听雨","迅捷 · 架势","侦察、聆听、先攻各 +2 洞察，开启时计入。主动结束、切换或失去意识前持续，不占准备位。"],["剑心","常驻 · Ex","以魅力代力量作剑类攻伤、力量检定与技能、战斗对抗和力量前置。专注可用魅力。无甲无盾、轻载、清醒且非无助时，AC 加魅力洞察 +4。负重仍看力量。"],["剑气纵横","随剑击 · Su","剑气初生延伸至 60 尺，无额外动作。按近战完整结算，可搭配打击技、猛力和重击，克服伤害减免时视为魔法。借机威胁仍为 5 尺。 每轮第一次延伸且在 30 尺内免费，其余每剑 1 点。"],["一剑破万法","直觉 · Ex · 先付 1 点剑意","持擅长的剑，未措手不及且察觉将影响自身的效果，以 1d20+11 对抗 DC 11 + 敌方施法者等级，上限二环，含等效类法术与灵能。成功回 1 点，失败仍可正常豁免。自然 1 或 20 不自动决定成败。 可破指向自身的法术、即将命中的射线和瞬发性区域效果。不能斩破已生效的持续效果、物理攻击、超自然或特异能力。"],["剑意恢复","上限 7 · Su","破法成功回 1。对真实威胁用剑确认重击，每轮最多回 1。整轮凝神回 1，引发借机。休息 8 小时再静修一刻钟回满。"],["太白剑气","常驻","擅长剑类攻伤 +1 增强，克服伤害减免时视为魔法。与照胆的 +1 增强取高，已计入。"],["本命剑意·不平","自由","亲眼目睹有自主意识者严重伤害无辜或明显行恶，可指定一人为问剑目标。对其攻击 +2 士气，剑伤 +1d6，持续 10 轮或至其失去战力。"],["照胆","迅捷","持续 3 轮，对幻术豁免 +4 抗力，攻击虚体如幽冥武器。已定位的隐形目标使你失手的概率从 50% 降至 20%。"],["羽落术","类法术","银额人天赋。每满 5 个生命骰，每日次数 +1。"],["小周天吐纳诀","调息","打坐 15 分钟，专注 DC 15，成功回 1 剑意或 4 HP。完成每日修炼并整夜休息可自然恢复 8 HP。"],["敛息术","标准 · 1 剑意","持续 40 分钟，辨识修为的施法者等级检定 DC 19。躲藏、潜行 +2 环境。主动使用攻击性超自然能力后解除。"],["望气术","标准 · 无消耗","60 尺锥形，专注最多 4 分钟。依次察觉气息、数量和强度、位置与性质。第三轮可尝试辨修为及物品。"],["一心二用","每战一次","额外直觉动作，仅限反制剑诀或破法，不占下回合迅捷。可在破法失败后接明心，同次攻击不能重复发动相同能力。"],["拔剑术","自由 · 专长","每轮拔剑、收剑各一次。先攻 +2。每战首次拔剑当回合对未行动者命中 +2，伤害 +1d6。"],["龙血初醒","常驻 · 种族","昏暗视觉、60 尺黑暗视觉、天生防御 +1。对魔法睡眠及麻痹的豁免 +4 种族。"],["健壮","常驻 · 房规","生命骰取满，每骰再加 1，额外 +3。"],["猛力攻击","攻击前声明","至下回合前，近战命中最多减 BAB，副手空闲伤害加双倍，副手占用加等值。"],["剑胆","常驻 · Ex","对恐惧的豁免另加魅力调整值 +4。"],["恢复剑诀","动作规则","战斗结束全恢复。战内标准挥剑调息，或迅捷启动并同轮普通近战攻击，未命中也可恢复。恢复轮不能发动剑诀或切换架势。回合外直觉占下回合迅捷。"],["缩地","迅捷 · 1 剑意","二阶身法 Su。传送至 30 尺内可见且有效果线的位置，不引发借机，不影响本轮移动或全回合攻击。"],["清风拂柳","直觉 · 二阶","察觉近战攻击，敌人掷攻击骰前沿正常路径移动 10 尺，不引发借机。移出攻击范围则该击落空，不扣下回合移动。"],["藏剑","迅捷 · 二阶架势","剑在鞘内先攻 +4 洞察。每战一次，拔剑后首击额外 +1d8。与听雨互斥。"],["剑心通明","常驻 · 专长","专注及破法检定各 +2，已计入。专注代替豁免时保留该效果的专属豁免加值，如剑胆对恐惧 +4。"],["御气诀","剑修四级","离体剑气可在途中转向一次，最多 90°，不增加消耗，总路径不超射程，可绕开部分掩蔽。可使 30 尺内无人持握、重不超过 5 磅的剑器移动最多 30 尺，不能借此远攻或载人。"],["四级修为","银额人 · 技能 42/42","力 7　敏 16　体 11　智 10　感 10　魅 19。强韧 +4　反射 +7　意志 +4。专注 +13　翻滚 +12　跳跃 +13　平衡 +10　易容 +8　破法 +11。侦察与聆听各 +7，听雨下各 +9。"]],$=id=>document.getElementById(id),box=$('box'),key='yueni-v4',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),items=['普通金疮药 · 1d4','上等金疮药 · 1d8+1','解毒散 · 抗毒 +5 一小时','避虫香 · 四小时','雄黄粉 · 驱虫','止血绷带 · 急救 +2'],daily={15:1,16:1,17:1,18:4,21:1},initial={hp:47,hmax:47,qi:8,qmax:8,xp:6010,next:10000,lv:4,ac:18,init:7,atk:9,bab:4,dmg:7,save:'强韧 +4　反射 +7　意志 +4',skill:'专注 +13　翻滚 +12　跳跃 +13　平衡 +10　易容 +8　破法 +11',coins:911,nl:0,where:'无愧于心',note:'四级初始数据。药品、银钱及每日余量待核。',used:[],left:{...daily},bag:[5,2,3,4,3,5],med:[false,false],extra:[],log:[]};
@@ -109,7 +109,7 @@ function changed(){
   if(!token)statusText('本机有改动 · 待连接')
   else cloudTimer=setTimeout(syncNow,2400)
 }
-const vaultKey=key+'-vault1',repo='Cercis0428/jianxian-yueni'
+const rememberKey=key+'-remember1',vaultKey=key+'-vault1',repo='Cercis0428/jianxian-yueni'
 let token='',deferred=false,stale=false
 const bytes=new TextEncoder(),decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b)
 function encode64(b){let a='';for(let i=0;i<b.length;i+=8192)a+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(a)}
@@ -130,13 +130,21 @@ function connect(replace=false){
   (unlock?'<p>本机已加密保存令牌，解锁后自动同步。</p>':
   '<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Yueni%20Save&contents=write&expires_in=90" target="_blank" rel="noopener noreferrer">在 GitHub 创建细粒度令牌 ↗</a></li><li>选 Only select repositories，仅勾选 <b>jianxian-yueni</b>。</li><li>确认 Contents 为 Read and write，保留默认的 Metadata 读取权限。生成后只粘贴在下方。</li></ol><label>GitHub 令牌<input type=password autocomplete=off id=pat placeholder="github_pat_…"></label>')+
   '<label>本机解锁密码'+(unlock?'':'（选填，至少 10 位）')+'<input id=phrase type=password autocomplete=off></label>'+
-  (unlock?'':'<small>留空仅本页有效。填写后加密存在本浏览器，每次重开需解锁。请另设密码，勿用 GitHub 密码。授权覆盖整个私有仓库。</small>')+
-  '<p id=warn role=alert></p><section><button class=hot id=go>'+(unlock?'解锁并同步':'连接并同步')+'</button>'+(unlock?btn('更换令牌','connect(true)'):'')+(saved?btn('忘记令牌','forgetToken()'):'')+'</section>')
+  '<label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:bold"><input type=checkbox id=remember style="width:20px;height:20px;margin:0">记住我 · 下次自动同步</label>'+
+  '<small id=hint></small>'+
+  '<p id=warn role=alert></p><section><button class=hot id=go>'+(unlock?'解锁并同步':'连接并同步')+'</button>'+(unlock?btn('更换令牌','connect(true)'):'')+(saved||localStorage.getItem(rememberKey)?btn('忘记令牌','forgetToken()'):'')+'</section>')
   const warn=$('warn'),go=$('go')
+  const rem=$('remember'),phrase=$('phrase')
+  rem.checked=false
+  rem.onchange=()=>{
+    if(!unlock)phrase.parentElement.hidden=rem.checked
+    $('hint').textContent=rem.checked?'令牌将明文保存在此浏览器，能访问本机或同源网页脚本的人可能读到它。仅在私人设备勾选。'+(unlock?'本次解锁后将替换加密记录。':''):(unlock?'仅本次解锁，下次仍需密码。':'密码留空仅本次连接。填写独立密码可加密保存，下次需要解锁。请勿使用 GitHub 密码。')
+  }
+  rem.onchange()
   go.onclick=async()=>{
-    go.disabled=true
+    go.disabled=rem.disabled=true
     try{
-      const p=$('phrase').value
+      const remember=rem.checked,p=remember&&!unlock?'':phrase.value
       if(!unlock&&p&&p.length<10)return warn.textContent='本机密码至少 10 位，或留空。'
       let t=unlock?await vault(p,null,JSON.parse(saved)):$('pat').value.trim()
       if(!/^github_pat_[A-Za-z0-9_]{20,}$/.test(t))return warn.textContent='请使用完整的 GitHub 细粒度令牌。'
@@ -144,14 +152,20 @@ function connect(replace=false){
       await checkRepo(t)
       const wrapped=!unlock&&p?await vault(p,t):null
       if(!box.open||go!==$('go')||stale)return
-      if(!unlock){if(wrapped)localStorage.setItem(vaultKey,wrapped);else localStorage.removeItem(vaultKey)}
+      if(remember){
+        localStorage.setItem(rememberKey,t)
+        localStorage.removeItem(vaultKey)
+      }else if(!unlock){
+        if(wrapped)localStorage.setItem(vaultKey,wrapped);else localStorage.removeItem(vaultKey)
+        localStorage.removeItem(rememberKey)
+      }
       token=t;box.close();controls();syncNow()
     }catch(e){warn.textContent=e.name==='OperationError'?'解锁密码不正确':problem(e)}
-    finally{go.disabled=false}
+    finally{go.disabled=rem.disabled=false}
   }
 }
 function controls(){
-  $('signin').textContent=token?'锁定':localStorage.getItem(vaultKey)?'解锁':'连接'
+  $('signin').textContent=token?(localStorage.getItem(rememberKey)?'忘记令牌':'锁定'):localStorage.getItem(vaultKey)?'解锁':'连接'
   $('manual').hidden=!token
   $('resolve').hidden=!token||!conflict
 }
@@ -160,7 +174,8 @@ function lockCloud(){
   token='';clearTimeout(cloudTimer);controls();statusText(dirty?'本机有改动 · 待连接':'本地模式')
 }
 function forgetToken(){
-  if(confirm('清除本机的加密令牌？角色进度保留。')){localStorage.removeItem(vaultKey);box.close();lockCloud()}
+  if(busy)return toast('请等同步完成后再操作')
+  if(confirm('清除此浏览器保存的令牌并停止自动连接？本机和云端角色进度都会保留。')){localStorage.removeItem(rememberKey);localStorage.removeItem(vaultKey);box.close();lockCloud()}
 }
 function problem(e){return ({401:'令牌无效或已过期',403:'请检查仓库权限或请求限额',404:'请检查私有仓库授权',409:'云端有更新 · 将重新检查',413:'存档过大 · 已暂停',422:'存档格式异常 · 已暂停',423:'仓库非私有或名称不符 · 已停止'})[e]||'连接失败，请检查网络或本机存储'}
 async function gh(t,path,body){
@@ -253,8 +268,12 @@ function setupCloud(){
   window.addEventListener('online',syncNow)
   window.addEventListener('focus',syncNow)
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()})
-  window.addEventListener('storage',e=>{if(!e.key||e.key===vaultKey||e.key===key&&e.newValue!==JSON.stringify(s)){enabled=false;stale=true;token='';controls();statusText('其他标签已更新 · 请刷新')}})
+  window.addEventListener('storage',e=>{if(!e.key||e.key===vaultKey||e.key===rememberKey||e.key===key&&e.newValue!==JSON.stringify(s)){enabled=false;stale=true;token='';controls();statusText('其他标签已更新 · 请刷新')}})
   setInterval(()=>{if(!document.hidden&&token)syncNow()},60000)
+  const remembered=localStorage.getItem(rememberKey)
+  if(remembered&&/^github_pat_[A-Za-z0-9_]{20,}$/.test(remembered)){
+    token=remembered;controls();syncNow()
+  }
 }
 
 draw();setupCloud()
