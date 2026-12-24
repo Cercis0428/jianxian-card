@@ -35,6 +35,7 @@ article{padding:10px;gap:6px}article button{padding:6px 10px}#form .grid{grid-te
 @media(max-width:355px){.meter button{min-width:33px}.meter:last-child{display:block}.card{padding:8px}.card strong{font-size:15px}.card .tag{font-size:11px}header button{padding:4px 7px}}
 </style>
 <main><header><b>剑仙 · 手札</b><button class=push onclick="undo()">撤销</button><button onclick="edit()">编辑</button><button onclick="backup()">存档</button></header>
+<div hidden id="cloud"><section style="padding-bottom:10px"><small role="status" id="syncStatus">正在检查登录…</small><a href="/api/sync?op=login" id="signin" class="push">GitHub 登录</a><button hidden id="resolve" onclick="resolveCloud()">比较版本</button><button onclick="syncNow()">同步</button><button id="logout" hidden onclick="signOut()">退出</button></section></div>
 <div id="summary"></div><nav id="tabs"></nav><div id="panel"></div><footer id="foot"></footer></main><dialog id="box"></dialog><div id="message" role=status></div>
 <script>
 const skills=[["破甲式","标准 · 打击","近战接触攻击一次，命中造成正常伤害，可用猛力。"],["回风落雁","标准 · 打击","对两个不同目标各以最高基本攻击加值出剑一次。可用猛力，逐剑决定是否延伸剑气。"],["听风","直觉 · 反制","以专注检定 1d20+13 代替一次反射豁免。"],["明心","直觉 · 反制","以专注检定 1d20+13 代替一次意志豁免。"],["拔剑式","标准 · 打击","剑在鞘中时拔剑攻击，令敌人本次失去敏捷 AC。与拔剑术专长分开计算。"],["燕返","标准 · 二阶","同一目标连攻两剑，每剑命中 −2。独立结算命中、猛力、伤害与重击。副手空闲时满猛力每剑 +3 命中，伤害 1d8+15。"],["踏雪","迅捷 · 移动","移动 10 尺，不引发借机攻击。"],["白虹贯日","标准 · 1 剑意","二阶。60 尺长、5 尺宽直线，敌我不分，逐个生物近战攻击，正常伤害，可猛力和重击。遇不可穿透实体即止，固定消耗不减免。"],["断流式","直觉 · 1 剑意","二阶。察觉 30 尺内生物施法、使用类法术或显能，立刻出剑。造成伤害则迫使对方做受伤施法专注检定。可保队友，不算借机。"],["听雨","迅捷 · 架势","侦察、聆听、先攻各 +2 洞察，开启时计入。主动结束、切换或失去意识前持续，不占准备位。"],["剑心","常驻 · Ex","以魅力代力量作剑类攻伤、力量检定与技能、战斗对抗和力量前置。专注可用魅力。无甲无盾、轻载、清醒且非无助时，AC 加魅力洞察 +4。负重仍看力量。"],["剑气纵横","随剑击 · Su","剑气初生延伸至 60 尺，无额外动作。按近战完整结算，可搭配打击技、猛力和重击，克服伤害减免时视为魔法。借机威胁仍为 5 尺。 每轮第一次延伸且在 30 尺内免费，其余每剑 1 点。"],["一剑破万法","直觉 · Ex · 先付 1 点剑意","持擅长的剑，未措手不及且察觉将影响自身的效果，以 1d20+11 对抗 DC 11 + 敌方施法者等级，上限二环，含等效类法术与灵能。成功回 1 点，失败仍可正常豁免。自然 1 或 20 不自动决定成败。 可破指向自身的法术、即将命中的射线和瞬发性区域效果。不能斩破已生效的持续效果、物理攻击、超自然或特异能力。"],["剑意恢复","上限 7 · Su","破法成功回 1。对真实威胁用剑确认重击，每轮最多回 1。整轮凝神回 1，引发借机。休息 8 小时再静修一刻钟回满。"],["太白剑气","常驻","擅长剑类攻伤 +1 增强，克服伤害减免时视为魔法。与照胆的 +1 增强取高，已计入。"],["本命剑意·不平","自由","亲眼目睹有自主意识者严重伤害无辜或明显行恶，可指定一人为问剑目标。对其攻击 +2 士气，剑伤 +1d6，持续 10 轮或至其失去战力。"],["照胆","迅捷","持续 3 轮，对幻术豁免 +4 抗力，攻击虚体如幽冥武器。已定位的隐形目标使你失手的概率从 50% 降至 20%。"],["羽落术","类法术","银额人天赋。每满 5 个生命骰，每日次数 +1。"],["小周天吐纳诀","调息","打坐 15 分钟，专注 DC 15，成功回 1 剑意或 4 HP。完成每日修炼并整夜休息可自然恢复 8 HP。"],["敛息术","标准 · 1 剑意","持续 40 分钟，辨识修为的施法者等级检定 DC 19。躲藏、潜行 +2 环境。主动使用攻击性超自然能力后解除。"],["望气术","标准 · 无消耗","60 尺锥形，专注最多 4 分钟。依次察觉气息、数量和强度、位置与性质。第三轮可尝试辨修为及物品。"],["一心二用","每战一次","额外直觉动作，仅限反制剑诀或破法，不占下回合迅捷。可在破法失败后接明心，同次攻击不能重复发动相同能力。"],["拔剑术","自由 · 专长","每轮拔剑、收剑各一次。先攻 +2。每战首次拔剑当回合对未行动者命中 +2，伤害 +1d6。"],["龙血初醒","常驻 · 种族","昏暗视觉、60 尺黑暗视觉、天生防御 +1。对魔法睡眠及麻痹的豁免 +4 种族。"],["健壮","常驻 · 房规","生命骰取满，每骰再加 1，额外 +3。"],["猛力攻击","攻击前声明","至下回合前，近战命中最多减 BAB，副手空闲伤害加双倍，副手占用加等值。"],["剑胆","常驻 · Ex","对恐惧的豁免另加魅力调整值 +4。"],["恢复剑诀","动作规则","战斗结束全恢复。战内标准挥剑调息，或迅捷启动并同轮普通近战攻击，未命中也可恢复。恢复轮不能发动剑诀或切换架势。回合外直觉占下回合迅捷。"],["缩地","迅捷 · 1 剑意","二阶身法 Su。传送至 30 尺内可见且有效果线的位置，不引发借机，不影响本轮移动或全回合攻击。"],["清风拂柳","直觉 · 二阶","察觉近战攻击，敌人掷攻击骰前沿正常路径移动 10 尺，不引发借机。移出攻击范围则该击落空，不扣下回合移动。"],["藏剑","迅捷 · 二阶架势","剑在鞘内先攻 +4 洞察。每战一次，拔剑后首击额外 +1d8。与听雨互斥。"],["剑心通明","常驻 · 专长","专注及破法检定各 +2，已计入。专注代替豁免时保留该效果的专属豁免加值，如剑胆对恐惧 +4。"],["御气诀","剑修四级","离体剑气可在途中转向一次，最多 90°，不增加消耗，总路径不超射程，可绕开部分掩蔽。可使 30 尺内无人持握、重不超过 5 磅的剑器移动最多 30 尺，不能借此远攻或载人。"],["四级修为","银额人 · 技能 42/42","力 7　敏 16　体 11　智 10　感 10　魅 19。强韧 +4　反射 +7　意志 +4。专注 +13　翻滚 +12　跳跃 +13　平衡 +10　易容 +8　破法 +11。侦察与聆听各 +7，听雨下各 +9。"]],$=id=>document.getElementById(id),box=$('box'),key='yueni-v4',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),items=['普通金疮药 · 1d4','上等金疮药 · 1d8+1','解毒散 · 抗毒 +5 一小时','避虫香 · 四小时','雄黄粉 · 驱虫','止血绷带 · 急救 +2'],daily={15:1,16:1,17:1,18:4,21:1},initial={hp:47,hmax:47,qi:8,qmax:8,xp:6010,next:10000,lv:4,ac:18,init:7,atk:9,bab:4,dmg:7,save:'强韧 +4　反射 +7　意志 +4',skill:'专注 +13　翻滚 +12　跳跃 +13　平衡 +10　易容 +8　破法 +11',coins:911,nl:0,where:'无愧于心',note:'四级初始数据。药品、银钱及每日余量待核。',used:[],left:{...daily},bag:[5,2,3,4,3,5],med:[false,false],extra:[],log:[]};
@@ -43,7 +44,7 @@ function migrate(o){if(!o||o.lv!==3)return o;return {...structuredClone(initial)
 try{s=JSON.parse(localStorage.getItem(key))||migrate(JSON.parse(localStorage.getItem('yueni-v1')))||s}catch{ok=false}
 function toast(t){$('message').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('message').textContent='',2600)}
 function change(t,fn){last.push(structuredClone(s));if(last.length>40)last.shift();fn();s.log.unshift(new Date().toLocaleTimeString('zh-CN')+'　'+t);s.log=s.log.slice(0,35);save(t)}
-function save(t){try{localStorage.setItem(key,JSON.stringify(s));ok=true}catch{ok=false}box.close();draw();toast(ok?t:'浏览器禁止存储，请导出备份')}
+function save(t){changed();try{localStorage.setItem(key,JSON.stringify(s));ok=true}catch{ok=false}box.close();draw();toast(ok?t:'浏览器禁止存储，请导出备份')}
 function undo(){if(!last.length)return toast('本次打开后还没有可撤销的操作');s=last.pop();save('已撤销')}
 function meter(k,m,n,c){return '<div class=meter><small>'+n+'　/ '+s[m]+'</small><div class=track><div style="background:'+c+';width:'+Math.max(0,Math.min(100,s[k]/s[m]*100))+'%"></div></div><div class=line>'+[-1,0,1].map(i=>'<button aria-label="'+n+(i===0?'编辑':i>0?'增加':'减少')+'" class="'+(i?'':'value')+'" onclick="adjust(\''+k+'\',\''+m+'\','+i+')">'+(i===0?s[k]:i>0?'＋':'−')+'</button>').join('')+'</div></div>'}
 function adjust(k,m,i){if(!i)return edit(k);let n=Math.max(k==='hp'?-10:0,Math.min(k==='xp'?1e9:s[m],s[k]+i));if(n!==s[k])change(names[k]+' '+n,()=>s[k]=n)}
@@ -74,8 +75,107 @@ function bag(i,v){if(!s.bag[i]&&v<0)return;change(items[i]+(v>0?' +1':' −1'),(
 function edit(k='hp'){pop('编辑状态','<form id=form><small>四级为初始底稿。升级时请同步调整各项数值与规则。</small><div class=grid>'+Object.keys(names).map(x=>'<label>'+names[x]+'<input required id="f'+x+'" '+(typeof s[x]==='number'?'type=number min="'+(x==='hp'?-10:['lv','hmax','next','qmax'].includes(x)?1:0)+'" max="'+(x==='bab'?60:1e9)+'"':'')+' value="'+esc(s[x])+'"></label>').join('')+'</div><label>每日余量 · 依次为不平、照胆、羽落、调息、一心二用</label><section>'+Object.keys(daily).map(x=>'<input aria-label="'+skills[x][0]+'" required style="width:16%;padding:6px" type=number min=0 max='+daily[x]+' id=l'+x+' value='+s.left[x]+'>').join('')+'</section><button class=hot>保存修改</button></form>');$('form').onsubmit=e=>{e.preventDefault();let o={};for(let x in names)o[x]=typeof s[x]==='number'?+$('f'+x).value:$('f'+x).value;if(o.hp>o.hmax||o.qi>o.qmax)return alert('当前值超过上限');change('修改状态',()=>{Object.assign(s,o);pow=Math.min(pow,s.bab);for(let x in daily)s.left[x]=+$('l'+x).value})};$('f'+k).focus()}
 function add(i){let r=all()[i]||['','',''];pop('能力记录',r.map((v,j)=>'<label>'+['名称','动作及消耗','效果'][j]+'<textarea id=a'+j+'>'+esc(v)+'</textarea></label>').join('')+btn('保存','record('+(i||all().length)+')','hot'))}
 function record(i){let r=[0,1,2].map(j=>$('a'+j).value.trim());if(r[0]&&r[2])change('记录 '+r[0],()=>s.extra[i-skills.length]=r)}
-function backup(){pop('续团存档','<p>此卡独立于对话。下面的摘要可复制到续团聊天，完整数据可导出后在另一台设备导入。</p><textarea readonly id=copy></textarea>'+btn('选中摘要','document.getElementById(&quot;copy&quot;).select()')+' '+btn('导出 JSON','download()','hot')+'<label>导入本卡备份<input type=file accept=".json" onchange="restore(this)"></label>');$('copy').value='柳月霓 · '+s.where+' 剑修'+s.lv+' HP '+s.hp+'/'+s.hmax+' 非致命'+s.nl+' 剑意'+s.qi+'/'+s.qmax+' XP '+s.xp+'/'+s.next+' AC '+s.ac+' 已耗剑诀 '+(s.used.map(i=>skills[i][0]).join('、')||'无')+' '+Object.keys(daily).map(i=>skills[i][0]+'余'+s.left[i]).join(' ')+' '+s.coins+'文 '+items.map((x,i)=>x.split(' ')[0]+s.bag[i]).join(' ')+' '+s.note}
+function backup(){pop('续团存档','<p>此卡独立于对话。下面的摘要可复制到续团聊天，完整数据可导出后在另一台设备导入。</p><textarea readonly id=copy></textarea>'+btn('选中摘要','document.getElementById(&quot;copy&quot;).select()')+' '+btn('导出 JSON','download()','hot')+'<label>导入本卡备份<input type=file accept=".json" onchange="restore(this)"></label>');$('copy').value='柳月霓 · '+s.where+' 剑修'+s.lv+' HP '+s.hp+'/'+s.hmax+' 非致命'+s.nl+' 剑意'+s.qi+'/'+s.qmax+' XP '+s.xp+'/'+s.next+' AC '+s.ac+' 已耗剑诀 '+(s.used.map(i=>skills[i][0]).join('、')||'无')+' '+Object.keys(daily).map(i=>skills[i][0]+'余'+s.left[i]).join(' ')+' '+s.coins+'文 '+items.map((x,i)=>x.split(' ')[0]+s.bag[i]).join(' ')+' '+s.note;if(localStorage.getItem(pendingKey))box.innerHTML+=btn('恢复冲突前的本机备份','recoverLocal()')}
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='柳月霓-手札.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-async function restore(f){try{let o=JSON.parse(await f.files[0].text());if(!Object.keys(initial).every(k=>typeof o[k]===typeof initial[k]&&(!Array.isArray(initial[k])||Array.isArray(o[k])))||o.bab<0||o.bab>60||o.hp>o.hmax||o.qi>o.qmax||o.bag.length!==6||!o.bag.every(Number.isInteger)||!o.used.every(i=>Number.isInteger(i)&&i>=0&&(i<9||i===28||i===29))||!Object.keys(daily).every(i=>Number.isInteger(o.left[i]))||!o.extra.every(a=>Array.isArray(a)&&a.length===3&&a[0]&&a.every(x=>typeof x==='string')))throw 0;if(confirm('载入存档并替换当前状态？'))change('导入备份',()=>{s=migrate(o);pow=0})}catch{alert('无法读取，请选择本卡导出的 JSON。')}}
-draw()
+async function restore(f){try{let o=JSON.parse(await f.files[0].text());if(!validCard(o)||!Object.keys(initial).every(k=>typeof o[k]===typeof initial[k]&&(!Array.isArray(initial[k])||Array.isArray(o[k])))||o.bab<0||o.bab>60||o.hp>o.hmax||o.qi>o.qmax||o.bag.length!==6||!o.bag.every(Number.isInteger)||!o.used.every(i=>Number.isInteger(i)&&i>=0&&(i<9||i===28||i===29))||!Object.keys(daily).every(i=>Number.isInteger(o.left[i]))||!o.extra.every(a=>Array.isArray(a)&&a.length===3&&a[0]&&a.every(x=>typeof x==='string')))throw 0;if(confirm('载入存档并替换当前状态？'))change('导入备份',()=>{s=migrate(o);pow=0})}catch{alert('无法读取，请选择本卡导出的 JSON。')}}
+function syncPlan(base, local, remote, dirty) {
+  if (!remote) return base ? 'missing' : 'initialize';
+  if (JSON.stringify(local) === JSON.stringify(remote.state)) return 'clean';
+  if (!dirty) return 'pull';
+  return base && base === remote.sha ? 'push' : 'conflict';
+}
+if(typeof module!=='undefined')module.exports=syncPlan;
+const cloudUI=$('cloud'), cloudKey=key+'-sync',pendingKey=key+'-pending', conflictKey=key+'-conflict'
+let base=null,dirty=false,busy=false,pending=false,conflict=null,enabled=false,cloudTimer,seq=0
+const copy=x=>JSON.parse(JSON.stringify(x))
+function validCard(o){
+  return o&&Object.keys(initial).every(k=>typeof initial[k]==='number'?Number.isSafeInteger(o[k]):typeof initial[k]==='string'?typeof o[k]==='string':true)
+    && o.bab>=0&&o.bab<=60&&o.hp>=-10&&o.hp<=o.hmax&&o.qi>=0&&o.qi<=o.qmax
+    &&Array.isArray(o.used)&&o.used.every(i=>Number.isInteger(i)&&i>=0&&(i<9||i===28||i===29))
+    && Array.isArray(o.med)&&Array.isArray(o.bag)&&o.bag.length===6&&o.bag.every(Number.isSafeInteger)
+    &&Object.keys(daily).every(i=>Number.isInteger(o.left?.[i]))
+    &&Array.isArray(o.extra)&&o.extra.every(a=>Array.isArray(a)&&a.length===3&&a[0]&&a.every(x=>typeof x==='string'))
+    &&Array.isArray(o.log)&&o.log.every(x=>typeof x==='string')&&[0,1,2,undefined].includes(o.pose)
+}
+function statusText(t){$('syncStatus').textContent=t}
+function persist(){
+  try{localStorage.setItem(key,JSON.stringify(s));localStorage.setItem(cloudKey,JSON.stringify({base,dirty}));return true}
+  catch{statusText('浏览器未保存，切勿关闭');return false}
+}
+function changed(){
+  if(!enabled)return
+  seq++;dirty=true;persist();clearTimeout(cloudTimer)
+  statusText(conflict?'版本冲突 · 待选择':'本机已改 · 待同步')
+  cloudTimer=setTimeout(syncNow,2400)
+}
+async function api(data,logout=false){
+  const r=await fetch('/api/sync'+(logout?'?op=logout':''),{method:data?'POST':'GET',headers:{'Content-Type':'application/json','X-Yueni':'1'},credentials:'same-origin',cache:'no-store',body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(25000)})
+  if(!r.ok)throw r.status
+  return r.json()
+}
+function acceptState(remote){
+  if(dirty||conflict)localStorage.setItem(pendingKey,JSON.stringify(s))
+  s=remote.state;last=[];pow=0;def=false;hand=false;draw()
+}
+async function syncNow(){
+  if(!enabled||conflict)return
+  if(busy){pending=true;return}
+  if(box.open){statusText('关闭详情后继续同步');return}
+  busy=true;const start=seq
+  try{
+    if(!navigator.onLine)throw 0
+    statusText('检查云端…')
+    const {remote}=await api()
+    if(start!==seq||box.open||!enabled)return
+    $('signin').hidden=true;$('logout').hidden=false
+    if(remote&&!validCard(remote.state))throw 422
+    if(!validCard(s))throw 422
+    const act=syncPlan(base,s,remote,dirty)
+    if(act==='missing'){statusText('云存档缺失 · 已暂停');return}
+    if(act==='conflict'){
+      conflict=remote;localStorage.setItem(conflictKey,JSON.stringify(remote));$('resolve').hidden=false
+      statusText('两端都有改动 · 已暂停');return
+    }
+    if(act==='initialize'&&!dirty){statusText('已登录 · 首次修改后建档');return}
+    if(act==='pull')acceptState(remote)
+    base=act==='push'||act==='initialize'?(await api({sha:base,state:s})).sha:remote.sha
+    dirty=start!==seq
+    if(persist())statusText(dirty?'待上传':'已同步 · '+new Date().toLocaleTimeString('zh-CN'))
+  }catch(e){
+    if(e===401){$('signin').hidden=false;$('logout').hidden=true}
+    statusText(({401:dirty?'待登录上传':'本地模式',403:'请检查私有仓库授权',409:'云端刚有更新 · 将重查',503:'登录服务尚未配置',413:'存档过大 · 已暂停',422:'存档格式异常 · 已暂停'})[e]||'连接中断 · 稍后重试')
+    if(e===409)clearTimeout(cloudTimer),cloudTimer=setTimeout(syncNow,3500)
+  }finally{busy=false;if(pending){pending=false;setTimeout(syncNow,500)}}
+}
+function recoverLocal(){let o=JSON.parse(localStorage.getItem(pendingKey));if(validCard(o)&&confirm('将恢复为本机进度并同步，是否继续？'))change('恢复本机备份',()=>s=o)}
+function resolveCloud(){
+  let show=x=>'等级 '+x.lv+' · HP '+x.hp+' · 剑意 '+x.qi+' · XP '+x.xp+' · '+esc(x.where)
+  pop('选择保留的进度','<p>本机　'+show(s)+'</p><p>云端　'+show(conflict.state)+'</p><p>保留云端会把本机版本留在本机备份。保留本机会把云端版本留在 Git 历史。</p>'+btn('保留云端','chooseCloud(true)')+btn('保留本机','chooseCloud(false)'))
+}
+function chooseCloud(pull){
+  if(!conflict)return
+  if(pull)acceptState(conflict)
+  base=conflict.sha;dirty=!pull;seq++;localStorage.removeItem(conflictKey);conflict=null;$('resolve').hidden=true;box.close();persist();syncNow()
+}
+async function signOut(){
+  if(busy)return toast('同步中，请稍候')
+  try{await api({},true);$('logout').hidden=true;$('signin').hidden=false;statusText('已退出 · 本机数据保留')}catch{statusText('退出失败，请重试')}
+}
+function setupCloud(){
+  if(!location.hostname.endsWith('.vercel.app'))return
+  cloudUI.hidden=false
+  try{const old=JSON.parse(localStorage.getItem(cloudKey));base=old?.base||null;dirty=old?old.dirty:JSON.stringify(initial)!==JSON.stringify(s)
+  conflict=JSON.parse(localStorage.getItem(conflictKey))
+  if(conflict){if(!validCard(conflict.state))throw 422;$('resolve').hidden=false;statusText('两端都有改动 · 已暂停')}
+  }catch{statusText('本地存档异常 · 暂停同步');return}
+  enabled=true
+  box.addEventListener('close',()=>{if(!dirty&&!busy)syncNow()})
+  window.addEventListener('online',syncNow)
+  window.addEventListener('focus',syncNow)
+  window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==JSON.stringify(s)){enabled=false;statusText('其他标签已更新 · 请刷新')}})
+  setInterval(()=>{if(!document.hidden&&!$('logout').hidden)syncNow()},60000)
+  if(location.search.includes('sync=')){statusText('授权未完成 · 请确认使用仓库所有者账号');history.replaceState(null,'','/')}else syncNow()
+}
+
+draw();setupCloud()
 </script></html>
