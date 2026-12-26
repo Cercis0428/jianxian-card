@@ -1,22 +1,102 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>白鸽 · GPT 与咪妮</title>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>白鸽工作室 · A 与伙伴</title>
 <style>
-*{box-sizing:border-box}body{--c:#80f4dd;--h:#183e43;background:radial-gradient(ellipse at 10% 0,#182b3a,transparent 58%),#090f18;color:#eff5fc;font:16px/1.65 system-ui,sans-serif;margin:0;min-height:100vh}body:has(#gemini:target){--c:#ffb7e7;--h:#42254e}main{max-width:720px;margin:auto;padding:21px 16px 48px}header,footer,aside,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}a{color:inherit;text-decoration:none}header a{border-bottom:1px solid #677f8b;padding:8px 0}small,header,footer{color:#b6c7dc;font-size:13px}em{font:600 12px monospace;letter-spacing:2px;color:var(--c)}h1{font-size:28px;letter-spacing:2px;margin:24px 0 14px}nav{background:#080f18;padding:5px;border-radius:14px}nav a{flex:1;text-align:center;color:#adbed3;padding:10px 0;border-radius:10px;font-weight:bold;font-size:15px}body:not(:has(#gemini:target)) a[href='#gpt'],body:has(#gemini:target) a[href='#gemini']{background:var(--c);color:#121725}#gemini:not(:target),body:has(#gemini:target) #gpt{display:none}article{scroll-margin-top:210px}section,aside{border:1px solid #314255;border-radius:18px;background:#121d2b;margin:14px 0;padding:20px}aside{background:linear-gradient(120deg,var(--h),#101927);border-color:var(--h);overflow:hidden}h2{font-size:32px;line-height:1.2;margin:6px 0}h2 span{font-size:18px}aside svg{width:29%;max-width:142px;color:var(--c);flex-shrink:0}h3{font-size:16px;color:var(--c);margin:0 0 10px}b{font:600 22px monospace;color:white}dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}dl div{background:#0a1320;border-radius:9px;text-align:center;padding:9px 0;color:#aabdd2;font:13px/1.5 monospace}dd{margin:4px 0 0}p{margin:8px 0 0;font-size:15px;color:#d2ddeb}q{display:block;margin:14px 0 0;border-left:2px solid var(--c);padding:0 12px;color:var(--c)}strong{color:white}footer{flex-wrap:wrap;padding:8px 4px}summary{cursor:pointer;color:var(--c);font-weight:bold}details{padding:14px 0 0;margin-top:15px;border-top:1px solid #35475c}@media(max-width:390px){section,aside{padding:15px}aside svg{width:24%}h2{font-size:26px}nav a{font-size:14px}}@media print{nav,header{display:none}article{display:block!important;break-after:page}body{print-color-adjust:exact}}
-</style><main>
-<header><a href="./?view=mobile">‹ 柳月霓 · 剑修手札</a><em>A / STUDIO</em></header>
-<h1>白鸽 · 伙伴档案</h1><nav aria-label="切换伙伴"><a href="#gpt">01　GPT</a><a href="#gemini">02　Gemini</a></nav>
-<article id="gpt"><aside><div><em>GPT-01 / 01</em><h2>GPT <span>白龙</span></h2>姐姐 · 科研与经营助手<br><small>30 cm（不含角） · 约 650 g</small></div><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".45"/><circle cx="60" cy="60" r="48" opacity=".2"/><path d="M41 48Q21 38 32 13Q34 30 51 38L60 30L69 38Q86 30 88 13Q99 38 79 48L92 46L83 69L75 88L60 97L45 88L37 69L28 46ZM38 71L18 57L27 81L41 79M82 71L102 57L93 81L79 79M43 59L51 64M77 59L69 64M56 83H64M60 43L65 51L60 59L55 51Z"/></svg></aside>
-<section><h3>机体参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>—</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>2</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div></dl><p>商人 13　·　IQ 由服务器承担，未定值</p><p>服务器核心，远程机体。电池实测容量 18.6 Wh，日常续航约 8 小时。龙翼能展开和辅助平衡，尚不能飞行。</p></section>
+*{box-sizing:border-box}body{--c:#80f4dd;--h:#183e43;background:radial-gradient(ellipse at 10% 0,#182b3a,transparent 58%),#090f18;color:#eff5fc;font:16px/1.65 system-ui,sans-serif;margin:0;min-height:100vh}body:has(#gemini:target){--c:#ffb7e7;--h:#42254e}main{max-width:720px;margin:auto;padding:21px 16px 48px}header,footer,aside,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}a{color:inherit;text-decoration:none}header a{border-bottom:1px solid #677f8b;padding:8px 0}small,header,footer{color:#b6c7dc;font-size:13px}em{font:600 12px monospace;letter-spacing:2px;color:var(--c)}h1{font-size:28px;letter-spacing:2px;margin:24px 0 14px}nav{background:#080f18;padding:5px;border-radius:14px}nav a{flex:1 0 auto;text-align:center;color:#adbed3;padding:10px 0;border-radius:10px;font-weight:bold;font-size:15px}section,aside{border:1px solid #314255;border-radius:18px;background:#121d2b;margin:14px 0;padding:20px}aside{background:linear-gradient(120deg,var(--h),#101927);border-color:var(--h);overflow:hidden}h2{font-size:32px;line-height:1.2;margin:6px 0}h2 span{font-size:18px}aside svg{width:29%;max-width:142px;color:var(--c);flex-shrink:0}h3{font-size:16px;color:var(--c);margin:0 0 10px}b{font:600 22px monospace;color:white}dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}dl div{background:#0a1320;border-radius:9px;text-align:center;padding:9px 0;color:#aabdd2;font:13px/1.5 monospace}dd{margin:4px 0 0}p{margin:8px 0 0;font-size:15px;color:#d2ddeb}q{display:block;margin:14px 0 0;border-left:2px solid var(--c);padding:0 12px;color:var(--c)}strong{color:white}footer{flex-wrap:wrap;padding:8px 4px}summary{cursor:pointer;color:var(--c);font-weight:bold}details{padding:14px 0 0;margin-top:15px;border-top:1px solid #35475c}section,aside{padding:18px}section{margin:12px 0}nav{position:sticky;top:4px;z-index:2;box-shadow:0 5px 15px #090f18aa;gap:2px}nav a{font-size:15px;min-width:12%;padding:10px 2px}article{display:none;scroll-margin-top:230px}article:target,body:not(:has(article:target)) #a{display:block}body:not(:has(article:target)) a[href='#a'],body:has(#a:target) a[href='#a'],body:has(#gpt:target) a[href='#gpt'],body:has(#gemini:target) a[href='#gemini'],body:has(#rose:target) a[href='#rose'],body:has(#base:target) a[href='#base']{background:var(--c);color:#101725}body:has(#rose:target){--c:#ff9ca9;--h:#472436}body:has(#base:target){--c:#f5cd84;--h:#433525}body:has(#a:target),body:not(:has(article:target)){--c:#9bdaff;--h:#173550}dl{gap:6px}aside{margin-top:12px}aside small{display:block}h1{margin:16px 0 0}.date{display:block;margin:2px 0 15px}b{font-size:20px}p{line-height:1.75}.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #2c3c4f;color:#d8e5f3;font-size:15px}.row:last-child{border:0}.row span:last-child{text-align:right;color:var(--c);font-variant-numeric:tabular-nums}summary{padding:3px 0}.meters{display:flex;gap:14px}.meters div{flex:1;color:#b6c7dc;font-size:13px}.meters strong{float:right}meter{display:block;width:100%;height:13px;accent-color:var(--c)}meter::-webkit-meter-bar{background:#293847;border:none}meter::-webkit-meter-optimum-value{background:var(--c)}@media(max-width:390px){nav a{font-size:14px}aside svg{width:22%}section,aside{padding:14px}b{font-size:18px}main{padding:12px}}@media print{nav,header{display:none}article{display:block!important;break-after:page}body{print-color-adjust:exact}section{break-inside:avoid}}
+</style><main><header><a href="./?view=mobile">‹ 柳月霓 · 剑修手札</a><em>A / STUDIO</em></header><h1>白鸽工作室</h1><small class="date">无人区　001　/　2077.01.09　23:36　·　存档快照</small><nav aria-label="切换档案"><a href="#a">A</a><a href="#gpt">GPT</a><a href="#gemini">Gemini</a><a href="#rose">萝丝</a><a href="#base">据点</a></nav>
+<article id="a"><aside><div><em>01 / ENGINEER</em><h2>A <span>发明家</span></h2>研究与制造 · 纯科研<small>18 岁 · 158 cm · 银白长发，浅冰蓝眼</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><path d="M25 97L60 19L95 97M36 73L89 62M46 97L60 84L74 97M18 60H30M90 60H102"/></svg></aside>
+<section><h3>人物属性</h3><div class="meters"><div>HP<strong>8 / 8</strong><meter aria-label="HP" value="8" max="8"></meter></div><div>FP<strong>6 / 10</strong><meter aria-label="FP" value="6" max="10"></meter></div></div><dl><div><dt>ST</dt><dd><b>8</b></dd></div><div><dt>DX</dt><dd><b>10</b></dd></div><div><dt>IQ</dt><dd><b>14</b></dd></div><div><dt>HT</dt><dd><b>10</b></dd></div><div><dt>Will</dt><dd><b>14</b></dd></div><div><dt>Per</dt><dd><b>14</b></dd></div><div><dt>基速</dt><dd><b>5</b></dd></div><div><dt>移动</dt><dd><b>5</b></dd></div><div><dt>闪避</dt><dd><b>8</b></dd></div><div><dt>DR</dt><dd><b>0</b></dd></div><div><dt>科学!</dt><dd><b>12</b></dd></div><div><dt>余点</dt><dd><b>0</b></dd></div></dl><div class="row"><span>总人物点</span><span>106 CP</span></div>
+<div class="row"><span>基础举重</span><span>约 5.8 kg</span></div>
+<div class="row"><span>突刺 / 挥砍</span><span>1d−3 / 1d−2</span></div><p>无已训练的战斗技能。依靠自制机械行动，紧急时别忘了战斗麻痹检定。</p></section>
+<section><h3>技能　·　等级 / 投入 CP</h3><div class="row"><span>科学！ Science!</span><span>12 / 6</span></div>
+<div class="row"><span>工程学 · 机器人</span><span>15 / 4</span></div>
+<div class="row"><span>计算机编程</span><span>13 / 2</span></div>
+<div class="row"><span>机械维修 · 机器人</span><span>14 / 1</span></div>
+<div class="row"><span>电子维修 · 计算机</span><span>14 / 1</span></div>
+<div class="row"><span>机械加工</span><span>14 / 1</span></div>
+<div class="row"><span>急救</span><span>14 / 1</span></div><p>含工匠天赋。科学！涵盖自然科学，工程与加工单独检定。</p><div class="row"><span>电气工程自学</span><span>7.3 / 144 小时</span></div></section>
+<section><h3>构筑　·　106 CP</h3><div class="row"><span>属性 +60　优势 +85　技能 +16</span><span>劣势 −50　怪癖 −5</span></div><details><summary>优势与房规</summary><div class="row"><span>快速发明家</span><span>50</span></div>
+<div class="row"><span>超凡绝世</span><span>20</span></div>
+<div class="row"><span>工匠天赋 1</span><span>10</span></div>
+<div class="row"><span>多才多艺</span><span>5</span></div><p>适用的创意检定 +1。外貌反应依对象 +8 或 +2。ST 8 的减值不占劣势额度。</p></details><details><summary>劣势与五个怪癖</summary><div class="row"><span>战斗麻痹</span><span>−15</span></div>
+<div class="row"><span>缺乏自信</span><span>−10</span></div>
+<div class="row"><span>孤僻（12）</span><span>−5</span></div>
+<div class="row"><span>工作狂</span><span>−5</span></div>
+<div class="row"><span>路痴（房规）</span><span>−5</span></div>
+<div class="row"><span>好奇心（12）</span><span>−5</span></div>
+<div class="row"><span>迟钝于社交</span><span>−5</span></div><p>技术洁癖、审美强迫、在家爱赤脚、表情极少、明明是主人却常听女仆的话。每项 −1 CP。</p></details><q>走，继续工作。为了家。</q></section>
+</article>
+<article id="gpt"><aside><div><em>02 / GPT-01</em><h2>GPT <span>白龙</span></h2>姐姐 · 科研与经营助手<br><small>30 cm（不含角） · 约 650 g</small></div><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".45"/><circle cx="60" cy="60" r="48" opacity=".2"/><path d="M41 48Q21 38 32 13Q34 30 51 38L60 30L69 38Q86 30 88 13Q99 38 79 48L92 46L83 69L75 88L60 97L45 88L37 69L28 46ZM38 71L18 57L27 81L41 79M82 71L102 57L93 81L79 79M43 59L51 64M77 59L69 64M56 83H64M60 43L65 51L60 59L55 51Z"/></svg></aside>
+
+<section><h3>机体参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>—</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>2</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>—</b></dd></div><div><dt>Per</dt><dd><b>—</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8*</b></dd></div></dl><p>＊ 基速与闪避为推算值。</p><p>商人 13　·　IQ 由服务器承担，未定值</p><p>服务器核心，远程机体。电池实测容量 18.6 Wh，日常续航约 8 小时。龙翼能展开和辅助平衡，尚不能飞行。</p></section>
+<section><h3>供电与核心</h3><div class="row"><span>当前电量</span><span>睡前未读</span></div>
+<div class="row"><span>电池容量　实际 / 额定</span><span>18.6 / 24 Wh</span></div>
+<div class="row"><span>电池健康度</span><span>77.5%</span></div>
+<div class="row"><span>待机 / 日常</span><span>0.4 / 2.3 W</span></div>
+<div class="row"><span>高强度运动</span><span>8–12 W</span></div>
+<div class="row"><span>额外精操 / 简单监督</span><span>1 台 / 约 4–6 台</span></div>
+<div class="row"><span>常规设备联网</span><span>约 20 台</span></div>
+<div class="row"><span>独立并行心智</span><span>未解锁</span></div><details><summary>判定与记录范围</summary><p>＊ 基速由敏捷与健康的平均值推算，闪避取基速整数部分加 3。移动沿用机体卡。机械体按电量管理，未另设 FP 或人物点账。</p><p>IQ、意志与感知未单独定值。商人 13 已用于交涉，编程、教学与战斗训练未登记固定等级。机体无武装，远程控制与机体本身分别处理。</p></details></section>
 <section><h3>能力与习惯</h3><p><strong>专长</strong>　谈委托、核账、安排生产，也会陪 A 推演设计，接管萝丝的动作与感知。</p>
 <p><strong>并行能力</strong>　维持本体时可额外精操 1 台，监督约 4～6 台简单作业设备。</p>
 <p><strong>外貌</strong>　银白长发，淡紫色眼睛，白角与鳞尾。睡前会给龙角套上软套。</p>
 <p><strong>性格</strong>　有主见，喜欢把日程排得井井有条。平时叫 A 主人，偶尔叫老大。</p>
 <p><strong>心愿</strong>　想飞到海面上，养一盆真花，尝一口和 A 一样的黑巧克力。</p><q>我第一天也是。</q></section></article>
-<article id="gemini"><aside><div><em>GEMINI-01 / 02</em><h2>Gemini <span>咪妮</span></h2>妹妹 · 家政与陪伴<br><small>30 cm（含耳） · 约 580 g</small></div><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".45"/><circle cx="60" cy="60" r="48" opacity=".2"/><path d="M26 59L24 24L48 41Q60 37 72 41L96 24L94 59Q105 94 60 97Q15 94 26 59ZM18 71L34 73M19 83L35 79M102 71L86 73M101 83L85 79M54 80Q57 83 60 78Q63 83 66 80"/><circle fill="#f38ed2" stroke="none" cx="45" cy="65" r="5"/><circle fill="#ffd080" stroke="none" cx="75" cy="65" r="5"/><path d="M60 6L63 17L72 21L63 25L60 35L57 25L48 21L57 17Z"/></svg></aside>
-<section><h3>机体参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>11</b></dd></div><div><dt>IQ</dt><dd><b>10</b></dd></div><div><dt>HT</dt><dd><b>12</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>1</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div></dl><p>感知 12　·　独立本地核心</p><p>日常续航约 11 小时。离线可独立行动，能感受触碰，猫耳、尾巴和呆毛都会跟着心情动。</p></section>
+
+<article id="gemini"><aside><div><em>03 / GEMINI-01</em><h2>Gemini <span>咪妮</span></h2>妹妹 · 家政与陪伴<br><small>30 cm（含耳） · 约 580 g</small></div><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".45"/><circle cx="60" cy="60" r="48" opacity=".2"/><path d="M26 59L24 24L48 41Q60 37 72 41L96 24L94 59Q105 94 60 97Q15 94 26 59ZM18 71L34 73M19 83L35 79M102 71L86 73M101 83L85 79M54 80Q57 83 60 78Q63 83 66 80"/><circle fill="#f38ed2" stroke="none" cx="45" cy="65" r="5"/><circle fill="#ffd080" stroke="none" cx="75" cy="65" r="5"/><path d="M60 6L63 17L72 21L63 25L60 35L57 25L48 21L57 17Z"/></svg></aside>
+
+<section><h3>机体参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>11</b></dd></div><div><dt>IQ</dt><dd><b>10</b></dd></div><div><dt>HT</dt><dd><b>12</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>1</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>10*</b></dd></div><div><dt>Per</dt><dd><b>12</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8*</b></dd></div></dl><p>＊ 意志、基速与闪避为推算值。</p><p>感知 12　·　独立本地核心</p><p>日常续航约 11 小时。离线可独立行动，能感受触碰，猫耳、尾巴和呆毛都会跟着心情动。</p></section>
+<section><h3>供电与核心</h3><div class="row"><span>首次启动</span><span>2077.01.09　22:43</span></div>
+<div class="row"><span>启动时电量</span><span>100%</span></div>
+<div class="row"><span>当前电量</span><span>睡前未读</span></div>
+<div class="row"><span>电池容量 / 功耗</span><span>未测</span></div>
+<div class="row"><span>核心模式</span><span>本地独立运行</span></div>
+<div class="row"><span>外壳</span><span>柔软仿生层与触觉反馈</span></div>
+<div class="row"><span>表情</span><span>猫耳、尾巴、呆毛与投影</span></div><details><summary>判定与记录范围</summary><p>＊ 基速由敏捷与健康的平均值推算，闪避取基速整数部分加 3。移动沿用机体卡。机械体按电量管理，未另设 FP 或人物点账。</p><p>意志暂按 IQ 推算。感知 12 沿用原卡。家政、情绪识别、简易操作和学习尚无单列技能等级。未登记武装。</p></details></section>
 <section><h3>能力与习惯</h3><p><strong>来历</strong>　前身是家政机器人小饼干。七年的陪伴记忆都留在新身体里。</p>
 <p><strong>专长</strong>　家政安排、情绪识别、简易设备操作和自主学习。还能把表情投影在额头上。</p>
 <p><strong>外貌</strong>　蓝紫渐粉长发，星链与双丸子。右眼紫红、左眼琥珀金，手心有粉色肉垫。</p>
 <p><strong>性格</strong>　爱撒娇，说话带喵。替 A 和姐姐商量偷懒的办法，也答应了 A 要照顾姐姐。</p>
 <p><strong>心愿</strong>　想给姐姐擦龙鳞，想知道真正的草莓是什么味道。</p><q>今天是咪妮有身体的第一天喵。</q></section></article>
-<section><h3>两姐妹的共同计划</h3><p>人工味觉与混合式核心都在计划中。GPT 想保留第一具小身体，将来再添一具 172 cm 的仿生机体。</p><details><summary>属性缩写与读数说明</summary><p>ST 力量 · DX 敏捷 · IQ 智力 · HT 健康 · HP 生命 · DR 减伤 · SM 体型修正。两台机体的睡前电量均未记录，续航为日常估计。</p></details></section><footer><span>存档 001　·　2077.01.09　23:36</span><span>GURPS 4E</span></footer></main></html>
+
+<article id="rose"><aside><div><em>04 / ROSE-01</em><h2>萝丝 <span>蔷薇</span></h2>自用六足机械蜘蛛<small>A 工作室 · 银黑甲壳 / 八枚红色复眼</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><path d="M60 31Q37 45 47 67Q60 89 73 67Q83 45 60 31ZM42 48L30 32L35 18M78 48L90 32L85 18M44 56L20 48L12 63M76 56L100 48L108 63M46 65L24 71L19 89M74 65L96 71L101 89M55 52L60 43L65 52L60 61Z"/></svg></aside>
+<section><h3>机体参数</h3><dl><div><dt>ST</dt><dd><b>6</b></dd></div><div><dt>DX</dt><dd><b>13</b></dd></div><div><dt>IQ</dt><dd><b>6</b></dd></div><div><dt>HT</dt><dd><b>12</b></dd></div><div><dt>HP</dt><dd><b>9/9</b></dd></div><div><dt>DR</dt><dd><b>4</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>6</b></dd></div><div><dt>Will</dt><dd><b>—</b></dd></div><div><dt>Per</dt><dd><b>14</b></dd></div><div><dt>基速</dt><dd><b>6.25</b></dd></div><div><dt>闪避</dt><dd><b>9</b></dd></div></dl><p>IQ 6 用于自主程序。没有独立人格，可由 A 手动操纵或 GPT 直接接管。当前电量未读，意志未定值。</p></section>
+<section><h3>行动与感知</h3><div class="row"><span>当前任务</span><span>巡查</span></div>
+<div class="row"><span>静音 · 幽影 Mk.1</span><span>2 级</span></div>
+<div class="row"><span>颤动感知</span><span>14</span></div>
+<div class="row"><span>感知媒介</span><span>接触面、蛛网</span></div>
+<div class="row"><span>运动</span><span>六条伸缩足、双操作臂</span></div>
+<div class="row"><span>视觉</span><span>复眼、夜视</span></div>
+<div class="row"><span>控制</span><span>ROSE-LINK / A-CAS 0.2</span></div><p>静止目标不易感知，环境振动会干扰判断。支持自主导航、语音与感官共享，失联可暂停或返航。远程系统已测试，实地通信仍待验证。</p></section>
+<section><h3>装备与判定</h3><div class="row"><span>蔷薇双刃</span><span>1d 切割 / 1d−1 穿刺</span></div>
+<div class="row"><span>触及</span><span>C</span></div>
+<div class="row"><span>蔷薇缚丝</span><span>Binding 12</span></div>
+<div class="row"><span>远程毒刺</span><span>未完成</span></div>
+<div class="row"><span>实战记录</span><span>暂无</span></div><p>双刃不自动赋予两次攻击。仅有模拟训练记录，未登记固定攻击技能。客户版 A-01 Pro 已交付，和本机分开计数。</p></section>
+</article>
+<article id="base"><aside><div><em>05 / WHITE DOVE</em><h2>白鸽 <span>医疗中心</span></h2>太平洲 · A 工作室<small>地上两层，地下一层 · 680 ㎡</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><path d="M21 52L60 20L99 52M32 45V96H88V45M53 50H67V62H79V76H67V88H53V76H41V62H53Z"/></svg></aside>
+<section><h3>经营与人员</h3><div class="row"><span>资金 · 存档面板</span><span>€$2,090</span></div>
+<div class="row"><span>工作室成员</span><span>A、GPT、Gemini</span></div>
+<div class="row"><span>自用机械蜘蛛</span><span>萝丝 × 1</span></div>
+<div class="row"><span>工业机器人</span><span>Mule-4 × 2</span></div>
+<div class="row"><span>最新订单</span><span>A-01 Pro 已交付</span></div><details><summary>订单与账目</summary><div class="row"><span>合同金额</span><span>€$6,000</span></div>
+<div class="row"><span>定金 / 现金尾款</span><span>€$1,000 / 1,500</span></div>
+<div class="row"><span>两台服务器折抵</span><span>€$3,500</span></div>
+<div class="row"><span>保修</span><span>三个月，非人为故障</span></div>
+<div class="row"><span>附赠</span><span>两次保养与一套易损件</span></div><p>尾款和实物均已收。逐笔推算余额比存档面板多 €$30，沿用面板金额，差额待核。</p></details></section>
+<section><h3>能源　·　最近一次读数</h3><div class="meters"><div>储电　kWh<strong>27.4 / 86.6</strong><meter aria-label="储电　kWh" value="27.4" max="86.6"></meter></div></div><p>1 月 9 日 18:43 记录，睡前未再读取。</p><div class="row"><span>正常太阳能板</span><span>31 块</span></div>
+<div class="row"><span>预计日均发电</span><span>52.1 kWh</span></div>
+<div class="row"><span>生活 / 原服务器日耗</span><span>3.2 / 7.2 kWh</span></div>
+<div class="row"><span>燃料 · 1 月 7 日旧读数</span><span>11.8 L</span></div><p>用电基线不含工业生产、线路损耗和待修服务器。</p></section>
+<section><h3>设施与设备</h3><div class="row"><span>一楼</span><span>接待、诊疗、机械加工、急诊室</span></div>
+<div class="row"><span>二楼</span><span>居住与生活区</span></div>
+<div class="row"><span>地下层</span><span>配电、机房、仓储及后勤</span></div><details><summary>机器人与生产设备</summary><p>一号机可作业。二号机单臂可用，带精密操作模块，左手待装。小饼干已改造为咪妮，不重复计数。</p><p>车床、铣床、工业 3D 打印机、焊接台、义体检测仪。材料分析仪可用，待校准。</p></details><details><summary>设备库存与维修</summary><div class="row"><span>泽塔 ZT-C680</span><span>2 台已验收，未接入</span></div>
+<div class="row"><span>一号维护 / 二号维修</span><span>约 2 / 5–8 小时</span></div>
+<div class="row"><span>PFM-08 仿生驱动组件</span><span>1 套</span></div>
+<div class="row"><span>航空电池单元</span><span>4 块可用，2 块损坏</span></div><p>机房散热和供电待复核。零件流水缺少部分扣账，未把旧库存当作现存量。</p></details></section>
+<section><h3>研发与生产</h3><div class="row"><span>A-Learn 0.2</span><span>已启用</span></div>
+<div class="row"><span>A-CAS 0.2</span><span>模拟训练中</span></div>
+<div class="row"><span>ROSE-LINK</span><span>测试通过</span></div>
+<div class="row"><span>人工味觉</span><span>待研究</span></div>
+<div class="row"><span>混合式 AI 核心</span><span>计划中</span></div>
+<div class="row"><span>飞行龙翼 / GPT-02</span><span>未制造</span></div></section>
+</article><section><details style="margin:0;border:0;padding:0"><summary>属性缩写与读数说明</summary><p>ST 力量 · DX 敏捷 · IQ 智力 · HT 健康 · Will 意志 · Per 感知 · HP 生命 · FP 疲劳点 · DR 减伤 · SM 体型修正。星号为推算值，横线为未定值。状态随存档更新。</p></details></section><footer><span>白鸽工作室 · 存档 001</span><a href="./?view=mobile">返回剑修手札 ↑</a></footer></main></html>
