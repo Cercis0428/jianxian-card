@@ -43,7 +43,7 @@ header svg{width:31px;height:31px;color:var(--red);margin-right:6px}
 #cloud section{border:0;margin:0;padding:0!important;gap:6px!important}#cloud{order:2;border-top:1px solid var(--rule);margin-top:25px}#cloud b{font-size:15px}#cloud small{color:#526c61}
 #cloud #signin,#cloud #resolve{color:var(--red)}footer{margin:3px 0;color:#636962}
 .hero{padding:0;border:1px solid #af9166;border-radius:3px;box-shadow:0 6px 25px #47321c12;overflow:hidden}
-.hero .painting{background:#f5e7d5 url("zhaodan.webp") 55% 43%/cover no-repeat;aspect-ratio:3.55;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2% 0 2% 7%;position:relative;isolation:isolate;min-height:180px}
+.hero .painting{background:#f5e7d5 url("yue.webp") 55% 43%/cover no-repeat;aspect-ratio:3.55;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2% 0 2% 7%;position:relative;isolation:isolate;min-height:180px}
 .painting:before{content:'';position:absolute;inset:7px;border:1px solid #9f774e66;pointer-events:none;z-index:-1}
 .painting .origin{font-size:clamp(14px,1.7vw,18px);color:#654633;letter-spacing:3px}
 h1{font-size:clamp(40px,6.3vw,72px);letter-spacing:.12em;line-height:1.45;color:#112e30;font-weight:700;text-shadow:0 2px 8px #fff5da}
@@ -96,28 +96,130 @@ dialog[open]{border-radius:10px 10px 0 0}#cloud button{font-size:13px;padding:4p
 @media(max-width:760px){.hero>div.painting:not(.grid){padding-left:5%}.vitals .meter:last-child .track{margin:0}.meter:last-child .line{gap:0}}
 .steel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-top:12px}.steel article,.pack{display:block;margin:0}.steel article{border-top:2px solid #af8950}.steel svg{width:24px;color:var(--red)}.steel strong{font-size:21px;letter-spacing:3px}.steel b{display:block;color:#923d29;margin:6px 0;font-size:15px}.steel small{display:block}.pack .line{padding:8px 0;border-bottom:1px solid #cebea180}.pack .line:last-child{border:0}.pack strong{color:#923d29}.reader #tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.reader #tabs button{width:100%}.reader .meter .line{justify-content:center}.reader .meter output{display:block;text-align:center;font:26px/1.48 Georgia;color:#fff1ce;letter-spacing:1px}.reader .badge{margin-left:auto;font-size:13px;color:#745331;white-space:nowrap}.reader header{min-height:48px}.reader header button{margin-left:6px}.reader .meter:last-child output{font-size:22px}.reader .bladeLine{padding:9px 0}.reader .bladeLine b{color:var(--red)}.reader .footnote{font-size:13px;line-height:1.8;color:var(--muted)}
 </style>
+<style>
+.hero .painting{background-image:url('yue.webp');background-position:54% 32%;aspect-ratio:3.15}
+.hero .by{margin-top:12px;letter-spacing:2px;font-size:15px;color:#394a45}
+#panel .stats b{font-size:18px}#panel .card .line{flex-wrap:wrap}
+#panel .card .tag{letter-spacing:0}
+#panel article section button:not(.hot){background:#fffaf0;color:#193739;border-color:#cebea1}
+#foot a{color:#8d3e30}#form label:has(textarea){grid-column:1/-1}
+#form button{display:block;margin-top:10px}
+@media(max-width:760px){
+.hero .painting{aspect-ratio:2.28;background-position:52% 38%}
+.hero .by{font-size:12px;letter-spacing:0;margin-top:7px}
+#panel .stats{grid-template-columns:repeat(3,1fr);row-gap:14px}
+#panel .card .tag{font-size:11px;padding-inline:2px}
+#panel .card .line{gap:4px}
+#panel .card strong{font-size:15px}
+#panel .card .emblem{width:24px;height:24px}
+#panel .card{padding-inline:9px}
+}
+@media(max-width:355px){#panel .card .emblem{display:none}.hero .by{font-size:11px}}
+.reader .quick .card{font-size:16px;line-height:1.76;padding:16px;gap:10px}
+.reader .quick .card strong{font-size:20px}
+.reader .quick .card small{font-size:14px}
+.reader .quick .card .line{gap:10px}
+.reader .quick .card .emblem{width:34px;height:34px;display:grid}
+.reader .quick .card .line:after{content:'›';color:#a86e46;font:22px Georgia}
+.reader #panel h2{margin-top:24px}
+@media(max-width:760px){.reader #panel .quick{grid-template-columns:1fr}.reader .quick .card{font-size:15px;padding:12px 15px;gap:6px}.reader .quick .card strong{font-size:18px}.reader #panel h2{margin-top:17px}.reader .quick .card .emblem{width:29px;height:29px}}
+</style>
 <main><header><b><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="14"/><path d="M16 2v7m-7-1 7 3 7-3m-9 3v12l2 6 2-6V11M12 5h8"/></svg>剑修手札</b><button hidden class=push id=toggleCloud aria-expanded=true aria-controls=cloud onclick="toggleCloudPanel()">云端</button><button onclick="undo()">撤销</button><button onclick="edit()">编辑</button><button onclick="backup()">存档</button></header>
-<a href="./white-dove.html" style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;letter-spacing:0;line-height:1.6;color:#22534d;border-block:1px solid #c9bda5;padding:9px 5px;margin-bottom:12px;text-decoration:none"><span>白鸽工作室</span><span style="color:#795333;font-size:13px">A · GPT · Gemini · 萝丝 · 据点 ›</span></a>
 <div hidden id="cloud"><section style="padding:5px 0 12px;gap:6px"><b>云端存档</b><small role="status" id="syncStatus">本地模式</small><button class="push" id="signin" onclick="token?(localStorage.getItem(rememberKey)?forgetToken():lockCloud()):connect()">连接</button><button hidden id="manual" onclick="syncNow()">同步</button><button hidden id="resolve" onclick="resolveCloud()">比较版本</button></section></div>
-<div id="summary"></div><nav id="tabs"></nav><div id="panel"></div><footer id="foot"></footer></main><dialog id="box"></dialog><div id="message" role=status></div>
-<!-- Public combat data only. Update this whitelist at save time. Never publish private inventory, log, place, notes or account data. -->
-<script id="combat-only" type="application/json">{"edition":4,"lv":6,"hp":69,"hmax":76,"nl":5,"qi":60,"qmax":60,"xp":15000,"next":21000,"bab":6,"ac":25,"init":5,"atk":13,"dmg":9,"pose":1,"fatigue":true,"coins":911,"bag":[5,2,3,4,3,4],"left":{"15":1,"16":1,"17":2,"18":5,"21":2},"med":[false,false],"used":[],"save":"独战 · 强韧 +10　反射 +11　意志 +8（疲劳时反射 +10）","skill":"专注 +21　翻滚 +14　跳跃 +16　平衡 +11　易容 +10　侦察、聆听 +9。疲劳时敏捷技能 −1。破法 +16，望舒 +17。","extra":[["三叠浪","剑诀 · 三阶 · 整轮","三击 −2/−4/−6。回澜衔接后 −2/−2/−4。连中下一剑额外1d6，最多2d6，实体格挡可蓄势。三剑同步专注DC25。"],["铁心之力","剑诀 · 三阶 · 标准","结束一项符合条件的自身持续负面效果，攻击＋2士气至下回合结束。不修复已经造成的损伤。"],["万剑归宗·引剑式","剑诀 · 标准 · 3剑意","60尺内半径15尺，最多六柄响应剑，每柄1d6穿刺，反射减半。"],["一剑封天","剑诀 · 直觉 · 2剑意","对60尺内可见目标尝试破法，截断四环以内传送或瞬移。"],["一心多用","御剑术 · 自由启动","同御三剑，每轮一次自由启动、一次自由换剑。1剑意，持续6分钟，120尺，每剑每轮免费移80尺。共享本体攻次。"],["御剑截击","借机 · 6次／轮","每柄受控剑周围5尺构成威胁，合计6次借机。独对至少三名真实敌人时7次。"],["万法皆斩","心剑 · 破法","心剑60尺，2剑意。远程主动破法30尺，额外1剑意。每轮首次成功破法额外回1。"],["龙脉天成","血脉","剑元额外2滴已计，龙血相关检定＋4，可感知附近显著龙血气息。"],["心无旁骛","誓言","专注＋3已计，剑道领悟＋2。"],["广寒宫","无瑕剑基 · 极境","剑府十二丈。20滴剑元等效60剑意。凝神每整轮回2滴，战外每5分钟回1滴。"],["御剑凌空","迅捷 · 1剑意","轻载，飞行60尺，良好，6分钟。承载剑不攻击，不载他人。"],["剑元燃烧","强化剑诀","整滴强化额外2d6，整招仅首次命中结算。每日一次精纯可取12。"],["人剑合一","本命契剑","望舒30尺内心念维持，共享感知。手持一剑可另御三剑。"],["一剑独尊","每日一次 · 直觉","非无助时恢复并立即发动一式合适的已耗剑诀，合计一次直觉。"],["剑心无垢","专注与意志","每日两次重掷专注或悟道。澄澈剑心每日一次重掷魅惑、恐惧或精神控制意志，与明心不叠加。"],["九脉回火","休息后恢复 · 当前已用","一个时辰，9剑意，专注DC25，治疗2d6＋魅力调整值，下次锻脉＋2。"],["剑心如镜","直觉闪避","措手不及及隐形攻击保留敏捷AC。无法移动或遭佯攻除外。"]],"where":"筑基一层 · 存档 004"}</script>
+<div id="summary"></div><nav id="tabs"></nav><div id="panel"></div><footer id="foot"></footer><a href="./white-dove.html" style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;letter-spacing:0;line-height:1.6;color:#22534d;border-block:1px solid #c9bda5;padding:9px 5px;margin-bottom:12px;text-decoration:none"><span>白鸽工作室</span><span style="color:#795333;font-size:13px">A · GPT · Gemini · 萝丝 · 据点 ›</span></a>
+</main><dialog id="box"></dialog><div id="message" role=status></div>
 <script>
-const skills=[["破甲式","标准 · 打击","近战接触攻击一次，命中造成正常伤害，可用猛力。"],["回风落雁","标准 · 打击","对两个不同目标各以最高基本攻击加值出剑一次。可用猛力，逐剑决定是否延伸剑气。"],["听风","直觉 · 反制","以专注检定 1d20+16 代替一次反射豁免。"],["明心","直觉 · 反制","以专注检定 1d20+16 代替一次意志豁免。"],["拔剑式","标准 · 打击","剑在鞘中时拔剑攻击，令敌人本次失去敏捷 AC。与拔剑术专长分开计算。"],["燕返","标准 · 二阶","同一目标连攻两剑，每剑命中 −2。独立结算命中、猛力、伤害与重击。副手空闲时满猛力每剑 +3 命中，伤害 1d8+15。"],["踏雪","迅捷 · 移动","移动 10 尺，不引发借机攻击。"],["白虹贯日","标准 · 1 剑意","二阶。60 尺长、5 尺宽直线，敌我不分，逐个生物近战攻击，正常伤害，可猛力和重击。遇不可穿透实体即止，固定消耗不减免。"],["断流式","直觉 · 1 剑意","二阶。察觉 30 尺内生物施法、使用类法术或显能，立刻出剑。造成伤害则迫使对方做受伤施法专注检定。可保队友，不算借机。"],["听雨","迅捷 · 架势","侦察、聆听、先攻各 +2 洞察，开启时计入。主动结束、切换或失去意识前持续，不占准备位。"],["剑心","常驻 · Ex","以魅力代力量作剑类攻伤、力量检定与技能、战斗对抗和力量前置。专注可用魅力。无甲无盾、轻载、清醒且非无助时，AC 加魅力洞察 +4。负重仍看力量。"],["剑气纵横","随剑击 · Su","剑气初生延伸至 60 尺，无额外动作。按近战完整结算，可搭配打击技、猛力和重击，克服伤害减免时视为魔法。借机威胁仍为 5 尺。 每轮第一次延伸且在 30 尺内免费，其余每剑 1 点。"],["一剑破万法","直觉 · Ex · 先付 1 点剑意","持擅长的剑，未措手不及且察觉将影响自身的效果，以 1d20+11 对抗 DC 11 + 敌方施法者等级，上限二环，含等效类法术与灵能。成功回 1 点，失败仍可正常豁免。自然 1 或 20 不自动决定成败。 可破指向自身的法术、即将命中的射线和瞬发性区域效果。不能斩破已生效的持续效果、物理攻击、超自然或特异能力。"],["剑意恢复","上限 7 · Su","破法成功回 1。对真实威胁用剑确认重击，每轮最多回 1。整轮凝神回 1，引发借机。休息 8 小时再静修一刻钟回满。"],["太白剑气","常驻","擅长剑类攻伤 +1 增强，克服伤害减免时视为魔法。与照胆的 +1 增强取高，已计入。"],["本命剑意·不平","自由","亲眼目睹有自主意识者严重伤害无辜或明显行恶，可指定一人为问剑目标。对其攻击 +2 士气，剑伤 +1d6，持续 10 轮或至其失去战力。"],["照胆","迅捷","持续 3 轮，对幻术豁免 +4 抗力，攻击虚体如幽冥武器。已定位的隐形目标使你失手的概率从 50% 降至 20%。"],["羽落术","类法术","银额人天赋。每满 5 个生命骰，每日次数 +1。"],["小周天吐纳诀","调息","打坐 15 分钟，专注 DC 15，成功回 1 剑意或 5 HP。完成每日修炼并整夜休息可自然恢复 8 HP。"],["敛息术","标准 · 1 剑意","持续 40 分钟，辨识修为的施法者等级检定 DC 19。躲藏、潜行 +2 环境。主动使用攻击性超自然能力后解除。"],["望气术","标准 · 无消耗","60 尺锥形，专注最多 5 分钟。依次察觉气息、数量和强度、位置与性质。第三轮可尝试辨修为及物品。"],["一心二用","每战一次","额外直觉动作，仅限反制剑诀或破法，不占下回合迅捷。可在破法失败后接明心，同次攻击不能重复发动相同能力。"],["拔剑术","自由 · 专长","每轮拔剑、收剑各一次。先攻 +2。每战首次拔剑当回合对未行动者命中 +2，伤害 +1d6。"],["龙血初醒","常驻 · 种族","昏暗视觉、60 尺黑暗视觉、天生防御 +1。对魔法睡眠及麻痹的豁免 +4 种族。"],["健壮","常驻 · 房规","生命骰取满，每骰再加 1，额外 +3。"],["猛力攻击","攻击前声明","至下回合前，近战命中最多减 BAB，副手空闲伤害加双倍，副手占用加等值。"],["剑胆","常驻 · Ex","对恐惧的豁免另加魅力调整值 +4。"],["恢复剑诀","动作规则","战斗结束全恢复。战内标准挥剑调息，或迅捷启动并同轮普通近战攻击，未命中也可恢复。恢复轮不能发动剑诀或切换架势。回合外直觉占下回合迅捷。"],["缩地","迅捷 · 1 剑意","二阶身法 Su。传送至 30 尺内可见且有效果线的位置，不引发借机，不影响本轮移动或全回合攻击。"],["清风拂柳","直觉 · 二阶","察觉近战攻击，敌人掷攻击骰前沿正常路径移动 10 尺，不引发借机。移出攻击范围则该击落空，不扣下回合移动。"],["藏剑","迅捷 · 二阶架势","剑在鞘内先攻 +4 洞察。每战一次，拔剑后首击额外 +1d8。与听雨互斥。"],["剑心通明","常驻 · 专长","专注及破法检定各 +2，已计入。专注代替豁免时保留该效果的专属豁免加值，如剑胆对恐惧 +4。"],["御气诀","剑修四级","离体剑气可在途中转向一次，最多 90°，不增加消耗，总路径不超射程，可绕开部分掩蔽。可使 30 尺内无人持握、重不超过 5 磅的剑器移动最多 30 尺，不能借此远攻或载人。"],["四级修为","银额人 · 技能 42/42","力 7　敏 16　体 11　智 10　感 10　魅 19。强韧 +4　反射 +7　意志 +4。专注 +13　翻滚 +12　跳跃 +13　平衡 +10　易容 +8　破法 +11。侦察与聆听各 +7，听雨下各 +9。"]],$=id=>document.getElementById(id),box=$('box'),key='yueni-v4',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),items=['普通金疮药 · 1d4','上等金疮药 · 1d8+1','解毒散 · 抗毒 +5 一小时','避虫香 · 四小时','雄黄粉 · 驱虫','止血绷带 · 急救 +2'],daily={15:1,16:1,17:1,18:4,21:1},initial={hp:47,hmax:47,qi:8,qmax:8,xp:6010,next:10000,lv:4,ac:18,init:7,atk:9,bab:4,dmg:7,save:'强韧 +4　反射 +7　意志 +4',skill:'专注 +13　翻滚 +12　跳跃 +13　平衡 +10　易容 +8　破法 +11',coins:911,nl:0,where:'无愧于心',note:'四级初始数据。药品、银钱及每日余量待核。',used:[],left:{...daily},bag:[5,2,3,4,3,5],med:[false,false],extra:[],log:[]};
-const fourTemplate=structuredClone(initial);
-// No campaign log, inventory or private credentials in the public starting sheet.
-Object.assign(initial,{lv:5,hp:58,hmax:58,qi:9,qmax:9,xp:10000,next:15000,atk:10,bab:5,skill:'专注 +14　翻滚 +13　跳跃 +14　平衡 +10　易容 +9　破法 +12（望舒 +13）',left:{...daily,17:2},extra:[["三叠浪","剑诀 · 三阶 · 整轮","连续三击，命中 −2/−4/−6，可分敌、逐剑发动剑气。连中下一剑累加 1d6，最高 2d6，失手清零。照胆 +8/+6/+4，望舒 +9/+7/+5。"],["铁心之力","剑诀 · 三阶 · 标准","钢魂流 Ex。结束一个符合条件、持续至少一轮且影响自身的效果。攻击 +2 士气至下一回合结束，须能采取标准动作并发动武技。"],["御剑术","迅捷 · 1 剑意 · 5 分钟","飞剑 60 尺完美，每轮免费移动一次，控制距离 100 尺，望舒 200 尺。可夹击、猛力、打击、以剑为起点发剑气。共用本体攻次，无独立借机，不载人。失去意识或越界坠落。"],["万剑归宗 · 一心分化","独立传承 · 顾清虚","并蒂双锋可同时御使两剑，分别移动、互相夹击。双剑齐发用标准动作和 2 剑意，两剑各 −2 攻击，可猛力、分敌，不能叠打击技。十二辰剑轮仅能在战外专注维持。"],["剑心如镜","常驻 · 直觉闪避","措手不及或面对隐形攻击仍保留敏捷 AC。无法移动、遭遇佯攻按常规处理。破法仍要求未措手不及。"]],where:'炼气五层 · 规则底稿',note:'本机尚未载入私有进度。可通过云端连接，或从存档导入本卡 JSON。'});
-const preview5=!!(matchMedia('(max-width: 760px), (pointer: coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||new URLSearchParams(location.search).get('view')==='mobile'||location.hash.startsWith('#sheet5-'));
-const published=JSON.parse($('combat-only').textContent);
-let s=structuredClone(initial),tab=0,last=[],pow=0,def=false,hand=false,timer,ok=true;
-function migrate(o){if(!o||o.lv!==3)return o;return {...structuredClone(initial),bag:o.bag,med:o.med,coins:o.coins,left:o.left,log:o.log,extra:o.extra,note:initial.note+'　旧记录：'+o.note}}
-Object.assign(initial,structuredClone(published));s=structuredClone(initial);if(!preview5){try{s=JSON.parse(localStorage.getItem(key))||migrate(JSON.parse(localStorage.getItem('yueni-v1')))||s}catch{ok=false}
-if(s.lv<6){try{const localSync=JSON.parse(localStorage.getItem(key+'-sync'));if(!localSync?.dirty&&!localStorage.getItem(key+'-pending')&&!localStorage.getItem(key+'-conflict')){localStorage.setItem(key+'-pre004',JSON.stringify(s));s=structuredClone(initial)}}catch{ok=false}}}
-let solo=true;const moon=()=>s.lv>=6&&s.pose===1&&solo?1:0, tired=()=>s.lv>=6&&s.fatigue?1:0, poseName=()=>s.lv>=6?(s.pose?'孤月':'听雨'):['听雨','藏剑入鞘','藏剑出鞘'][s.pose||0];
+const $=id=>document.getElementById(id),box=$('box'),key='yueni-yue-1',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const initial={edition:'yue-1',lv:1,hp:16,hmax:16,qi:4,qmax:5,heart:4,hcap:4,nl:0,ac:21,touch:21,flat:19,init:10,bab:1,atk:7,dmg:8,fort:9,ref:11,will:9,ao:5,pose:true,used:[1],coins:0,realm:'炼气一层',where:'',note:'',log:[],extra:[],skills:'专注 +6　翻滚 +6　察言观色 +8　跳跃 +8　躲藏 +6　潜行 +6　生存 +4　交涉 +8　搜集信息 +8　医疗 +4',eyes:8,ears:8,stats:[13,15,14,13,11,18],bag:'旧酒葫芦　空 / 2 斤\n紫皮酒葫芦　空 / 3.5 斤\n陈青梅酒　一坛，暂存\n桂花糕　四块\n干粮　两日份\n金疮药　约半瓶\n旧白衣、布鞋',oath:'两誓持守',round:'突袭轮'}
+const view=new URLSearchParams(location.search).get('view')
+const preview5=view!=='edit'
+let s=structuredClone(initial),tab=0,last=[],pow=0,def=false,hand=false,timer,ok=true,soft=false
+if(!preview5)try{const old=JSON.parse(localStorage.getItem(key));if(old&&validCard(old))s=old}catch{ok=false}
+const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',sign=n=>n<0?String(n):'+'+n
+const arts=[
+['破甲','标准 · 打击','以本命剑作一次近战接触攻击，对接触 AC，命中造成正常剑伤。可配合猛力攻击。',0],
+['回风落雁','标准 · 群攻','对威胁范围内的每名敌人各攻击一次，分别判定命中与伤害。整式共耗 1 点剑意。钢铁旋风按此式结算。',5],
+['双燕归巢','标准 · 连击','连续出剑两次，两次攻击各承受 −2 命中，分别结算伤害。',6],
+['明心','直觉 · 豁免','以一次专注检定替代自身的一次豁免检定。',7],
+['斩流','直觉 · 破法','遭到以自身为目标的单体法术时，以攻击检定对抗施法者等级检定。成功则斩断该法术。',11],
+['听雨','剑势 · 持续','获得 30 尺盲感，侦察和聆听各 +4。不耗剑意，睡眠或失去意识后解除。',8],
+['剑心不屈','独行 · 每日','自身任意 d20 检定可以重骰，取较高结果。每日次数等于魅力调整值。',13],
+['剑意恢复','凝神 · 调息','上限为剑修等级加魅力调整值。每轮可用一次迅捷动作凝神，回 1 点。成功重击或击倒有实际威胁的敌人，每轮可回 1 点。静心调息十分钟或临阵突破时回满。',7],
+['贫穷誓言','神圣 · 持守','防御获得 +4 神圣加值，抗力 +1。可保留本命剑、普通衣物、必要行囊与少量食物。普通酒水及酒器可携带，灵酒等具有特殊效果的消耗品另行判定。',4],
+['独行誓言','孤锋 · 持守','不组队、不招募战斗随从、不召唤协战，不主动接受他人的战斗增益或治疗法术。交友、授徒、交易、护送和救援均可，旁人自行参战不破誓。\n孤锋给攻击、伤害、AC 和三项豁免各 +2 洞察，已计入。全技能本职，每级额外 4 技能点，首级四倍。',0],
+['以一敌众','独行 · 动作','每轮额外获得一次迅捷动作。同一剑诀通常每轮只能施展一次。',5],
+['剑心','职业 · 唯心','以魅力主导近战命中、伤害、力量检定和战技。无甲无盾时魅力加值计入 AC，魅力也加到三项豁免。',13],
+['剑心通明','专长 · 洞察','先攻额外加魅力调整值。侦察、聆听、察言观色可用魅力代替感知，战斗反射的额外借机次数可用魅力代替敏捷。',10],
+['战斗反射','专长 · 借机','每轮共可借机攻击 5 次，措手不及时也可借机。',6],
+['精通先攻','专长 · 先手','先攻 +4。敏捷 +2、魅力 +4 和专长 +4，合计 +10。',9],
+['猛力攻击','专长 · 出剑前','本级可取 −1 命中、+2 伤害。按本命剑的双手伤害待遇结算。',0],
+['健壮','专长 · 房规','生命骰取满，每个生命骰再加 1 HP，另加固定 3 HP。一级为 10 + 2 + 1 + 3。',12],
+['手眼失调','缺陷 · 远程','远程攻击检定 −2。',10],
+['疏于防御','缺陷 · 防御','AC −1，已计入面板数值。',12],
+['月','本命剑 · 精铁长剑','寻常精铁，无铭文，旧布缠柄，剑鞘已有三年风雨的痕迹。\n可成长，当前增强 +0。基础伤害 1d8，重击 19–20 / ×2。',0]]
+const artList=()=>arts.concat(s.extra)
+function row(pairs){return '<div class=stats>'+pairs.map(([n,x])=>'<div><small>'+esc(n)+'</small><b>'+esc(x)+'</b></div>').join('')+'</div>'}
+function cards(ids){return '<div class=grid>'+ids.map(i=>{
+ let [n,a,d,g]=artList()[i],used=s.used.includes(i),tag=i<5?(used?'已用':'1 剑意'):i===5?(s.pose?'维持':'未开'):i===6?s.heart+'/'+s.hcap:''
+ return '<button class="card '+(used?'spent':'')+'" onclick="info('+i+')"><div class=line><span class="emblem '+(i===5?'step':i===3||i===4?'guard':i>5?'artful':'')+'">'+glyph(g??4)+'</span><strong>'+esc(n)+'</strong>'+(tag?'<span class="tag push">'+tag+'</span>':'')+'</div><small>'+esc(a)+'</small><div class=desc>'+esc(d)+'</div></button>'
+}).join('')+'</div>'}
+const hit=()=>s.atk-pow-(soft?4:0),damage=()=>s.dmg+pow*2
+function draw(){
+ $('summary').innerHTML='<div class=hero><div class=painting><div class=origin>人类　·　十八岁</div><h1>柳月霓<i>独行</i></h1><div class=vow>'+esc(s.realm)+'</div><div class=by>落魄剑客　/　本命剑「月」</div></div><div class=vitals>'+meter('hp','hmax','生命','#ec997c')+meter('qi','qmax','剑意','#84d4c6')+meter('heart','hcap','剑心不屈','#edc975')+'</div></div>'+row([['防御',s.ac],['先攻',sign(s.init)],['命中',sign(s.atk)],['强韧',sign(s.fort)],['反射',sign(s.ref)],['意志',sign(s.will)]])
+ $('tabs').innerHTML=['剑诀','人物','誓言','行囊',preview5?'试剑':'行记'].map((n,i)=>btn(glyph([0,2,1,3,preview5?9:4][i])+n,'tab='+i+';draw()',tab===i?'on':'')).join('')
+ $('foot').innerHTML=(preview5?'存档快照 · 点招式查详情，试剑不扣资源。 <a href="?view=edit">管理存档</a>':'里程碑升级 · 战斗不计经验。点数字修改，改动保存在本机。 <a href="?view=mobile">查看招式</a>')
+ render()
+}
+function trial(){return '<h2>试剑 · 月</h2><article class=pack><section>'+btn('猛力 1','pow=1-pow;render()',pow?'hot':'')+btn('非致命','soft=!soft;render()',soft?'hot':'')+'</section>'+[['普通攻击',''],['破甲','接触'],['回风落雁','各目标'],['双燕归巢','两剑各自']].map(([n,t],i)=>'<div class=line>'+n+'<small>'+t+'</small><strong class=push>'+sign(hit()-(i===3?2:0))+'　1d8'+sign(damage())+'</strong></div>').join('')+'<small>重击 19–20 / ×2　·　试算不改变角色数据</small></article>'}
+function render(){
+ let plus=s.pose?4:0
+ $('panel').innerHTML=[
+ '<section><h2>'+esc(s.round)+'</h2><small class=push>'+(s.pose?'听雨 · 盲感 30 尺':'未起势')+'</small>'+(preview5?btn('试剑','tab=4;draw()'):btn('下一轮','nextRound()'))+'</section>'+cards([0,1,2,3,4,5])+'<h2>剑心与调息</h2>'+cards([6,7])+cardsExtra()+(!preview5?trial():''),
+ '<h2>剑修 '+s.lv+' 级 · '+esc(s.realm)+'</h2>'+row(['力量','敏捷','体质','智力','感知','魅力'].map((n,i)=>[n,s.stats[i]+' ('+sign(Math.floor(s.stats[i]/2)-5)+')']))+row([['接触',s.touch],['措手不及',s.flat],['速度','30 尺'],['BAB',sign(s.bab)],['借机',s.ao+' 次'],['非致命',s.nl]])+'<article class=pack><b>侦察 '+sign(s.eyes+plus)+'　聆听 '+sign(s.ears+plus)+'</b>　'+(s.pose?'含听雨 +4':'未起势')+'<p>'+esc(s.skills)+'</p><small>初始十二项技能各 4 级，共 48 点。里程碑升级。</small></article><h2>专长与缺陷</h2>'+cards([11,12,13,14,15,16,17,18]),
+ '<h2>'+esc(s.oath)+'</h2>'+cards([8,9,10,6]),
+ '<h2>随身 · '+s.coins+' 文</h2>'+cards([19])+'<article class=pack>'+esc(s.bag).split('\n').map(x=>'<div class=line>'+x+'</div>').join('')+'</article>',
+ preview5?trial():'<h2>'+esc(s.where||'行记')+'</h2><article class=pack style="white-space:pre-wrap">'+esc(s.note||'暂无随笔')+'</article>'+btn('编辑行记','edit("note")')+' '+btn('记录新能力','add()')+' '+btn('新的一天','newDay()')+'<h2>最近变动</h2>'+s.log.map(x=>'<p>'+esc(x)+'</p>').join('')
+ ][tab]
+}
+function cardsExtra(){return s.extra.length?'<h2>后续习得</h2>'+cards(s.extra.map((_,i)=>i+arts.length)):''}
+function info(i){
+ const [n,a,d]=artList()[i]
+ let h='<small>'+esc(a)+(i<5?' · 1 剑意':'')+'</small><p>'+esc(d)+'</p>'
+ if(i<=2||i===19)h+='<p>常态命中 '+sign(s.atk-(i===2?2:0))+(i===0?'（接触）':'')+'　伤害 1d8'+sign(s.dmg)+'</p>'
+ if(i===3)h+='<small>初始专注检定为 1d20 + 6。</small>'
+ if(i===1&&s.used.includes(i))h+='<p>本轮已用，已扣除剑意。</p>'
+ if(!preview5){
+ if(i<5&&!s.used.includes(i))h+=btn('施展 · 扣 1 剑意','cast('+i+')','hot')
+ if(i===5)h+=btn(s.pose?'收势':'起势','stance()','hot')
+ if(i===6)h+=btn('重骰 · 扣 1 次','adjust("heart","hcap",-1)'.replaceAll('"','&quot;'),'hot')
+ if(i===7)h+=[['凝神',6],['重击或击倒',7],['调息十分钟',8]].map(([n,j])=>btn(n,'replenish('+j+')')).join(' ')
+ if(i>=arts.length)h+=btn('编辑','add('+i+')')
+ }
+ pop(n,h)
+}
+function adjust(k,m,i){if(!i)return edit(k);const x=Math.max(k==='hp'?-10:0,Math.min(s[m],s[k]+i));if(x!==s[k])change(names[k]+' '+x,()=>s[k]=x);else alert('已到上下限')}
+function cast(i){if(s.qi<1||s.used.includes(i))return alert('剑意不足或本轮已用');change(arts[i][0]+' · 剑意 −1',()=>{s.qi--;s.used.push(i)})}
+function stance(){change('切换听雨势',()=>s.pose=!s.pose)}
+function replenish(i){if(s.qi>=s.qmax||s.used.includes(i))return alert('剑意已满或本轮已恢复');change('恢复剑意',()=>{if(i===8){s.qi=s.qmax;s.used=[];s.round='调息后'}else{s.qi++;s.used.push(i)}})}
+function nextRound(){change('进入下一轮',()=>{s.used=[];s.round='第 '+(1+Number(s.round.match(/\d+/)?.[0]||0))+' 轮'})}
+function newDay(){change('新的一天',()=>{s.heart=s.hcap;s.pose=false;s.used=[];s.round='未交战'})}
+const names={hp:'生命',hmax:'生命上限',qi:'剑意',qmax:'剑意上限',heart:'剑心不屈',hcap:'每日次数',nl:'非致命伤害',lv:'等级',realm:'境界',round:'轮次',ac:'防御',touch:'接触',flat:'措手不及',init:'先攻',bab:'BAB',atk:'常态命中',dmg:'伤害加值',fort:'强韧',ref:'反射',will:'意志',ao:'借机次数',eyes:'基础侦察',ears:'基础聆听',coins:'铜钱',stats:'六维（力敏体智感魅，用空格分开）',skills:'其余技能',oath:'誓言状态',bag:'行囊',where:'位置',note:'行记'}
+function validCard(o){return !!o&&o.edition==='yue-1'&&Object.keys(initial).every(k=>typeof initial[k]==='number'?Number.isSafeInteger(o[k]):typeof initial[k]==='string'?typeof o[k]==='string':true)&&typeof o.pose==='boolean'&&o.lv>=1&&o.hmax>0&&o.hp>=-10&&o.hp<=o.hmax&&o.qi>=0&&o.qi<=o.qmax&&o.heart>=0&&o.heart<=o.hcap&&o.coins>=0&&Array.isArray(o.stats)&&o.stats.length===6&&o.stats.every(Number.isSafeInteger)&&Array.isArray(o.used)&&o.used.every(i=>[0,1,2,3,4,6,7].includes(i))&&Array.isArray(o.log)&&o.log.every(x=>typeof x==='string')&&Array.isArray(o.extra)&&o.extra.every(a=>Array.isArray(a)&&a.length===3&&a.every(x=>typeof x==='string'))}
+function edit(k='hp'){
+ const keys=Object.keys(names)
+ pop('编辑手札','<form id=form><div class=grid>'+keys.map(x=>'<label>'+names[x]+(typeof initial[x]==='number'?'<input required type=number id="f'+x+'" value="'+s[x]+'">':'<textarea id="f'+x+'">'+esc(x==='stats'?s.stats.join(' '):s[x])+'</textarea>')+'</label>').join('')+'</div><small>数值按最终加值填写，属性和专长不另行叠加。</small><button class=hot>保存修改</button></form>')
+ $('form').onsubmit=e=>{e.preventDefault();let o=copy(s);for(const x of keys){let v=$('f'+x).value;o[x]=x==='stats'?v.trim().split(/\s+/).map(Number):typeof initial[x]==='number'?Number(v):v}if(!validCard(o))return alert('请核对六维、剩余次数和上限');change('更新手札',()=>s=o)}
+ $('f'+k).focus()
+}
+function add(i=arts.length+s.extra.length){let r=artList()[i]||['','',''];pop('能力记录',r.map((v,j)=>'<label>'+['名目','动作与消耗','效果'][j]+'<textarea id=a'+j+'>'+esc(v)+'</textarea></label>').join('')+btn('保存','record('+i+')','hot'))}
+function record(i){let r=[0,1,2].map(j=>$('a'+j).value.trim());if(r[0]&&r[2])change('记录 '+r[0],()=>s.extra[i-arts.length]=r)}
+function backup(){pop('续团存档','<textarea id=copy readonly></textarea>'+btn('选中摘要','document.getElementById(&quot;copy&quot;).select()')+btn('导出','download()')+'<label>导入此版存档<input type=file accept=".json" onchange="restore(this)"></label>'+(localStorage.getItem(pendingKey)?btn('恢复冲突前本机存档','recoverLocal()'):''));$('copy').value='柳月霓 · '+s.realm+' · '+s.round+'　生命 '+s.hp+'/'+s.hmax+'　剑意 '+s.qi+'/'+s.qmax+'　剑心不屈 '+s.heart+'/'+s.hcap+'　'+(s.pose?'听雨':'无势')+'　本轮已用 '+(s.used.map(i=>i===6?'凝神':i===7?'重击回意':arts[i][0]).join('、')||'无')+'\n'+s.where+' '+s.note+'\n'+s.coins+'文\n'+s.bag}
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='柳月霓-月.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+async function restore(f){try{let o=JSON.parse(await f.files[0].text());if(!validCard(o))throw 1;if(confirm('替换当前角色状态并同步？'))change('导入存档',()=>s=o)}catch{alert('请选择本命剑「月」的有效存档')}}
 function toast(t){$('message').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('message').textContent='',2600)}
-function change(t,fn){if(preview5)return;last.push(structuredClone(s));if(last.length>40)last.shift();fn();s.log.unshift(new Date().toLocaleTimeString('zh-CN')+'　'+t);s.log=s.log.slice(0,35);save(t)}
+function change(t,fn){if(preview5||stale)return;last.push(structuredClone(s));if(last.length>40)last.shift();fn();s.log.unshift(new Date().toLocaleTimeString('zh-CN')+'　'+t);s.log=s.log.slice(0,35);save(t)}
 function save(t){if(preview5)return;if(stale){alert("其他标签已更新，请刷新当前页面。");return}changed();try{localStorage.setItem(key,JSON.stringify(s));ok=true}catch{ok=false}box.close();draw();toast(ok?t:'浏览器禁止存储，请导出备份')}
-function undo(){if(!last.length)return toast('本次打开后还没有可撤销的操作');s=last.pop();save('已撤销')}
+function undo(){if(stale)return;if(!last.length)return toast('本次打开后还没有可撤销的操作');s=last.pop();save('已撤销')}
 const paths=[
 'M5 27L10 22M5 18L14 27M9 20L23 4L29 3L28 9L12 23M11 21L26 6M4 28l-1-1',
 'M8 9H24V27H8Q2 24 8 21H23M8 9Q2 6 8 4H26V23H24M12 13h8M12 17h5',
@@ -135,64 +237,8 @@ const paths=[
 'M16 2L19 11L29 16L19 21L16 30L13 21L3 16L13 11ZM16 10V22'
 ]
 function glyph(i){return '<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
-function emblem(i,a){
- const kind=a.includes('直觉')?'guard':a.includes('迅捷')?'step':a.includes('标准')?'strike':'artful'
- return '<span class="emblem '+kind+'">'+glyph([0,5,6,7,0,5,8,9,11,11,7,9,13,7,9,13,0,5,7,6,10,10,0,13,12,0,12,7,11,6,0,7,6,4][i]??4)+'</span>'
-}
 function meter(k,m,n,c){if(preview5)return '<div class=meter><small>'+n+'<span>／ '+s[m]+'</span></small><div class=track><div style="background:'+c+';width:'+Math.max(0,Math.min(100,s[k]/s[m]*100))+'%"></div></div><div class=line><output>'+s[k]+'</output></div></div>';return '<div class=meter><small>'+n+'<span>／ '+s[m]+'</span></small><div class=track><div style="background:'+c+';width:'+Math.max(0,Math.min(100,s[k]/s[m]*100))+'%"></div></div><div class=line>'+[-1,0,1].map(i=>'<button aria-label="'+n+(i===0?'编辑':i>0?'增加':'减少')+'" class="'+(i?'':'value')+'" onclick="adjust(\''+k+'\',\''+m+'\','+i+')">'+(i===0?s[k]:i>0?'＋':'−')+'</button>').join('')+'</div></div>'}
-function adjust(k,m,i){if(!i)return edit(k);let n=Math.max(k==='hp'?-10:0,Math.min(k==='xp'?1e9:s[m],s[k]+i));if(n!==s[k])change(names[k]+' '+n,()=>s[k]=n)}
-const names={hp:'生命',qi:'剑意',xp:'经验',nl:'非致命伤害',lv:'等级',hmax:'生命上限',qmax:'剑意上限',next:'下级经验线',ac:'常态 AC',init:'先攻',atk:'剑攻击',bab:'BAB',dmg:'副手空闲伤害加值',coins:'铜钱',where:'位置',save:'豁免',skill:'技能',note:'状态与随笔'};
-function draw(){if(s.lv!==4&&$('oldTip'))$('oldTip').remove();daily[17]=1+Math.floor(s.lv/5);daily[18]=s.lv>=6?5:4;daily[21]=s.lv>=6?2:1;
-$('summary').innerHTML='<div class=hero><div class="painting"><div class="origin">银额族　·　剑修 '+s.lv+' 级</div><h1>柳月霓<i>照胆</i></h1><div class="vow">无愧于心</div>'+(s.where&&s.where!=='无愧于心'?'<div class="place">'+esc(s.where)+'</div>':'')+'</div><div class="vitals">'+meter('hp','hmax','生命','#e99077')+meter('qi','qmax','剑意','#79dbbf')+meter('xp','next','经验','#ebc274')+'</div></div><div class=stats>'+[['防御',s.ac-tired()+(def&&!preview5?3:0)],['先攻','+'+(s.lv>=6?s.init-tired():s.init+(s.pose===1?2:s.pose===2?-2:0))],[s.lv>=6?'照胆':'攻击','+'+(preview5?s.atk+moon():s.atk+moon()-pow-(def?4:0))],['非致命',s.nl],['调息',s.left[18]+'/'+daily[18]],['剑诀',moves().length-s.used.length+'/'+moves().length]].map(([n,x])=>'<div><small>'+n+'</small><b>'+x+'</b></div>').join('')+'</div>'+(s.xp>=s.next?'<article>'+(s.lv===5?'炼气圆满 · 养气 4/10 · 锻脉 0/10 · 铸胎未开始':'可临阵突破，结算升级后请更新角色数据。')+'</article>':'');
-if(s.lv>=6)$('summary').innerHTML+='<article style="line-height:1.85;display:block"><b>'+poseName()+' · '+(moon()?'独战命中 +1　伤害 +2':s.pose?'未启用加值':'侦察与聆听 +2')+'</b>　'+(tired()?'疲劳 · 缺眠':'')+'<br>剑元 '+Math.floor(s.qi/3)+' / '+Math.floor(s.qmax/3)+(s.qi%3?'　余 '+s.qi%3+' 剑意':'')+'　·　照胆命中已计架势<br><small>孤月在 30 尺内无协同作战友方生物时生效。先攻取独行剑心，和听雨不叠加。</small></article>';
-$('tabs').innerHTML=(preview5?['剑诀','功法','人物','灵剑','物品']:['剑诀','功法','人物','行囊','行记']).map((n,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';draw()">'+glyph(preview5?[0,1,2,9,3][i]:i)+n+'</button>').join('');
-$('foot').textContent=preview5?'战力与随身物品 · 存档快照 · 伤害试算不会改动存档':(ok?'改动保存在此浏览器 · 点状态数字可修改':'暂时无法本地保存')+'　｜　不自动读取跑团对话。换设备前请确认云端已同步。';
-render()}
-const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',all=()=>levelData().concat(s.extra)
-function moveId(i,o=s){return i<9||i===28||i===29||String(o.extra?.[i-skills.length]?.[1]||'').startsWith('剑诀 ·')}
-function extraIds(tag){return s.extra.map((_,j)=>skills.length+j).filter(i=>s.extra[i-skills.length][1].startsWith(tag))}
-function moves(){return [0,1,2,3,4,5,6,7,8,28,29,...extraIds('剑诀 ·')]}
-function levelData(){
- const a=structuredClone(skills);a[13][1]='上限 '+s.qmax+' · Su';if(s.lv<5)return a;if(s.lv>=6){Object.assign(a,{"2":["听风","直觉 · 反制","以专注 1d20+21 代替反射豁免。"],"3":["明心","直觉 · 反制","以专注 1d20+21 代替意志豁免。"],"5":["燕返","标准 · 二阶","同一目标连攻两剑，各−2。"],"6":["猛跃","迅捷 · 虎爪","跳跃决定直线距离，可翻滚避免借机。"],"10":["剑心","常驻","魅力代力量计算剑类攻伤、力量检定、前置与技能。专注用魅力。无甲轻载无盾时魅力洞察AC＋5。"],"11":["剑气凝罡","常驻","剑类攻伤＋1已计。每轮前两次剑气纵横免费，射程60尺，不扩借机范围。"],"12":["一剑破万法","直觉或标准 · Ex","四环以内，照胆+16、望舒+17，DC11+CL，先付1剑意，成功返还1，每轮首次成功额外回1。强化额外2点换＋3。"],"13":["剑元恢复","20滴 · 60剑意","凝神整轮回2滴，战外每5分钟回1滴。每滴可散为3剑意。"],"18":["小周天吐纳诀","一刻钟 · 每日5次","专注DC15，回1剑意或6HP。"],"19":["敛息术","标准 · 1剑意","60分钟，辨识DC22，躲藏潜行＋2环境，主动攻击性Su解除。"],"20":["望气术","标准 · 无消耗","60尺锥形，专注至多6分钟。三轮辨察气息、强度、方位性质。"],"21":["一心二用","每战2次 · 含一心多用","额外反制或破法直觉，不占下轮迅捷，同次攻击不可重复。"],"22":["唯剑誓言·一人一剑","专长 · 独行","战斗只靠自身与剑。AC＋5、天防＋1、抗力＋1、魅力＋2已计。DR 5/魔法。独战豁免＋2士气，先攻＋2洞察。"],"30":["孤月","迅捷 · 架势","30尺内无协同作战的友方生物时，攻击＋1、伤害＋2。与听雨互斥。"]});a[33]=['筑基一层','剑修6 · 技能54/54',s.save+'。'+s.skill];return a}
- for(const i of [2,3])a[i][2]=a[i][2].replace('+13','+14');
- a[5][2]=a[5][2].replace('1d8+15','1d8+17');
- a[12][2]=a[12][2].replace('1d20+11','1d20+12').replace('二环','三环')+' 御剑亦视作持剑，可保护剑身正常触及内的他人。';
- a[18][2]=a[18][2].replace('4 HP','5 HP').replace('8 HP','10 HP');
- a[19][2]=a[19][2].replace('40 分钟','50 分钟').replace('DC 19','DC 20');
- a[20][2]=a[20][2].replace('4 分钟','5 分钟');
- a[33]=['炼气五层','银额人 · 技能 48/48',s.save+'。'+s.skill+'。接触 17，措手不及 18，擒抱 +9，防御式 21，全防御 24。'];return a
-}
-function compareBlades(atk,dmg){if(s.lv<5)return '';const sign=n=>n>=0?'+'+n:String(n);return '<h2>剑招对照</h2><article style="display:block;line-height:1.95">'+[0,1].map(k=>'<b>'+(k?'望舒 +2':'照胆 +1')+'</b>　命中 '+sign(atk+k)+'　1d8+'+(dmg+k)+'<br>燕返 '+sign(atk+k-2)+' × 2　·　三叠浪 '+(s.lv>=6?[2,2,4]:[2,4,6]).map(x=>sign(atk+k-x)).join(' / ')+'<br>三剑全中均伤 '+(3*(4.5+dmg+k)+10.5)).join('<hr>')+'<br><small>随上方猛力与持剑方式试算。含连续命中额外 3d6，含当前架势，未计重击、夹击与剑元。</small></article>'}
-function cards(ids){return '<div class=grid>'+ids.map(i=>{let [n,a,d]=all()[i],v=moveId(i)?(s.used.includes(i)?'已耗':'可用'):i in daily?s.left[i]+'/'+daily[i]:'';return '<button class="card '+(s.used.includes(i)||s.left[i]===0?'spent':'')+'" onclick="info('+i+')"><div class=line>'+emblem(i,a)+'<strong>'+esc(n)+'</strong>'+(v?'<span class="tag push">'+v+'</span>':'')+'</div><small>'+esc(a)+'</small><div class=desc>'+esc(d)+'</div></button>'}).join('')+'</div>'}
-function posebar(){if(s.lv>=6)return '<article>'+ (preview5?poseName():['听雨','孤月'].map((n,j)=>btn(n,'stance('+j+')',s.pose===j?'hot':'')).join(' '))+'　侦察、聆听 +'+(s.pose?9:11)+'</article>';if(preview5)return '<article>当前 · '+['听雨','藏剑入鞘','藏剑出鞘'][s.pose||0]+'　侦察、聆听 +'+(s.pose?8:10)+'</article>';return '<article>'+['听雨','藏剑入鞘','藏剑出鞘'].map((n,j)=>btn(n,'stance('+j+')',(s.pose||0)===j?'hot':'')).join('')+'侦察、聆听 +'+((s.pose?7:9)+(s.lv>=5?1:0))+'</article>'}
-function stance(j){change('切换架势或剑位',()=>{s.pose=j;solo=true})}
-function swordsView(){return '<h2>乌木养剑匣 · 十二口剑</h2><small>六柄具名 · 余剑未详 · 匣重 3 磅，匣内剑免重，每日修复 1 点耐久。</small><div class="steel">'+[
-['望舒','+2 逆鳞长剑','命中 +'+(14+moon())+'　1d8+'+(10+moon()*2)+'　19–20/×2　破法 +17','归月 · 每轮自由召回一次，实体阻隔除外。重 1 磅，御剑 200 尺。直沐月光修炼经验 +50%。','逆鳞 1/1 · 随身或受控时，若伤害将生命降至 0 或以下，减伤 10，恢复 2 剑意。'],
-['照胆','+1 锋锐长剑','命中 +'+(13+moon())+'　1d8+'+(9+moon()*2)+'　17–20/×2　破法 +16','耐久 15/15。迅捷开启，持续 3 轮。对幻术豁免 +4 抗力，攻击虚体如幽冥武器。','照胆 '+s.left[16]+'/1 · 已定位隐形目标的失手率降至 20%。'],
-['照雪','+1 锋锐长剑 · 代管','对邪恶异界生物及不死生物 +1d6','与照胆同时御使时，两剑命中、伤害各 +1 洞察。',''],
-['长生','+1 活木剑','持有时医疗 +5','命中真实威胁时可自疗 1d8+3。首次调息额外恢复 5 点生命。','自疗每日3次'],['平安','凡铁剑','锈蚀，待修复','能力未明',''],['裁风','+1 青碧飞剑','1d6+'+(9+moon()*2)+'　19–20/×2','移动额外30尺，忽略普通风力偏斜。每轮首次攻击后免费移动30尺。','已修复']
-].map(([n,k,a,d,e])=>'<article><div class=line>'+glyph(0)+'<strong>'+n+'</strong><small class=push>'+k+'</small></div><b>'+a+'</b><div>'+d+'</div><small>'+e+'</small></article>').join('')+'</div><h2>持剑与御剑</h2><article>副手空着掐诀，主剑伤害加 1.5 倍魅力调整值，猛力收益翻倍。御剑术以迅捷动作启动，耗 1 剑意，持续 5 分钟。飞剑每轮免费移动一次，飞行 60 尺（完美），通常控制距离 100 尺。可夹击、破法，与本体共用攻击次数，无独立借机。</article><article>双剑齐发 · 同御两剑，标准动作耗 2 剑意，各攻一次，命中各 −2。可猛力、分敌，不能叠加打击技。</article>'}
-function packView(){const list=rows=>'<article class=pack>'+rows.map(([n,q])=>'<div class=line>'+esc(n)+'<strong class=push>'+esc(String(q))+'</strong></div>').join('')+'</article>';return '<h2>随身药物 · '+s.coins+' 文</h2>'+list(items.map((n,i)=>[n,s.bag[i]]).concat([['踏云履 · 已卸','1 双'],['凝神坠 · 已卸','1 枚'],['白玉珠花','1 对'],['红绳白玉珠','1 件'],['赤玉朱果 · 玉盒装','1 枚']]))+'<small>物品仅作清点，未装备或受誓言限制的物品不提供战斗加值。</small><h2>随身物件</h2>'+list([['乌木养剑匣 · 容量十二','1 具'],['酒葫芦 · 青梅酒','1 壶'],['剑府玉符','1 枚'],['剑经残卷、剑经补遗','已携带'],['麻绳、蓑衣、斗笠','已携带'],['火折子、药包','已携带']])+'' }
-function render(){if(preview5&&tab>=3){$('panel').innerHTML=tab===3?swordsView():packView();return}let dmg=s.dmg+2*moon()-(hand?2:0)+pow*(hand?1:2),atk=s.atk+moon()-pow-(def?4:0)
-$('panel').innerHTML=[
-'<section><h2>剑诀 · '+poseName()+'</h2>'+(preview5?'':btn('恢复剑诀','recover()','push')+btn('新战斗','fight()'))+'</section>'+cards(moves())+'<h2>架势与反制</h2>'+posebar()+cards([9,30,12,21,27]),
-'<h2>修行与每日能力</h2>'+cards([18,15,16,17,19,20,14])+'<h2>剑修传承</h2>'+cards([32,31,10,11,13,26,22,23,24,25])+'<h2>后续习得</h2>'+cards(s.extra.map((_,i)=>skills.length+i).filter(i=>!moveId(i)&&!extraIds('行囊 ·').includes(i)))+(preview5?'':btn('＋ 记录新能力','add()')),
-(s.lv>=6&&s.pose?btn(solo?'孤月生效 · 点击试算未触发':'孤月未触发 · 点击试算独战','solo=!solo;draw()',solo?'hot':''):'')+'<h2>照胆 · 攻防试算</h2><article><strong>命中 '+(atk>=0?'+':'')+atk+'　伤害 1d8+'+dmg+'　AC '+(s.ac-tired()+(def?3:0))+'</strong><div style="width:100%">猛力 '+Array.from({length:s.bab+1},(_,i)=>btn(i,'pow='+i+';draw()',pow===i?'hot':'')).join(' ')+'</div>'+btn('防御式','def=!def;draw()',def?'hot':'')+btn(hand?'副手占用':'副手空闲','hand=!hand;draw()')+'<small>仅供试算，重开后归零。锋锐 17–20 / ×2，耐久 15/15。破甲式对接触 AC。</small></article>'+compareBlades(atk,dmg)+(s.lv>=6?'<h2>银额人 · 20岁</h2><article>力 '+(7-2*tired())+'　敏 '+(16-2*tired())+'　体 11　智 10　感 10　魅 21<br>独战　强韧 +10　反射 +'+(11-tired())+'　意志 +8<br>专注 +21　翻滚 +'+(14-tired())+'　跳跃 +16　平衡 +'+(11-tired())+'　易容 +10<br>侦察与聆听 +'+(s.pose?9:11)+'　先攻 +'+(5-tired())+'<br>移动 30 尺　御剑 60 尺　DR 5/魔法<br>借机 6 次，独对三敌及以上 7 次。副手空闲，满猛力 −6 命中、＋12 伤害。</article>'+cards([33,31,16,22,23,24,25,26]):'<h2>银额人 · 20 岁</h2><article>力 7　敏 16　体 11　智 10　感 10　魅 19<br>'+esc(s.save)+'<br>'+esc(s.skill)+'<br>移动 40 尺　触及 5 尺　侦察与聆听 +'+((s.pose?7:9)+(s.lv>=5?1:0))+'<br>已按龙血初醒计天生防御 +1，拔剑术计先攻 +2。</article>'+cards([33,31,16,22,23,24,25,26])),
-(s.lv>=6?swordsView()+packView():'')+'<h2>行囊 · '+s.coins+' 文</h2>'+cards(extraIds('行囊 ·'))+(s.lv>=5?'<p>当前基准为轻载。个人物资与队伍暂存品分列，详见行记。</p>':'<p>旧记录为轻载 17.1 / 23 磅。随身有照胆、麻绳、蓑衣斗笠、火折子、剑经残卷与药包。续团另有酒葫芦。</p>')+items.map((n,i)=>'<article>'+n+(s.med[i]?' · 今日已用':'')+'<span class=push></span>'+btn('−','bag('+i+',-1)')+s.bag[i]+btn('＋','bag('+i+',1)')+'</article>').join('')+'<small>减号只记消耗。两种金疮药各每日有效一次，恢复量按实际掷骰另改生命。</small>',
-'<h2>行记</h2><article style="white-space:pre-wrap">'+esc(s.note)+'</article>'+btn('改状态','edit()')+' '+btn('新的一天','rest()')+' '+btn('存档与续团','backup()')+'<h2>最近变动</h2>'+s.log.map(t=>'<div>'+esc(t)+'</div>').join('')][tab]}
 function pop(n,h){box.innerHTML='<section><h2>'+esc(n)+'</h2>'+btn('关闭','box.close()','push')+'</section>'+h;if(!box.open)box.showModal();box.scrollTop=0}
-function info(i){let [n,a,d]=all()[i],done=s.used.includes(i),cost=(all()[i][0]==='万剑归宗·引剑式'?3:all()[i][0]==='一剑封天'?2:[7,8,12,19,28].includes(i)?1:0);let h='<small>'+esc(a)+'</small><p>'+esc(d)+'</p>';if(preview5)return pop(n,h);if(moveId(i)||cost||i in daily)h+=btn(done?'恢复此式':i===18?'调息成功 · 回 '+s.lv+' HP':'使用'+(cost?' · 扣 '+cost+' 剑意':''),'use('+i+')','hot');if(i===18)h+=' '+btn('调息成功 · 回 1 剑意','use(18,true)');if(i===12)h+='<p>成功后手动返还1点，每轮首次成功另回1点。</p>';if(i===21)h+=' '+btn('规则详情','info(27)');if(i>=skills.length)h+=btn('修改','add('+i+')');pop(n,h)}
-function use(i,q){let done=s.used.includes(i),cost=(all()[i][0]==='万剑归宗·引剑式'?3:all()[i][0]==='一剑封天'?2:[7,8,12,19,28].includes(i)?1:0);if(!done&&(cost>s.qi||s.left[i]===0))return alert('剩余次数或剑意不足');change((done?'恢复 ':'使用 ')+all()[i][0],()=>{if(done){s.used=s.used.filter(x=>x!==i);return}if(moveId(i))s.used.push(i);s.qi-=cost;if(i in daily)s.left[i]--;if(i===18){if(q)s.qi=Math.min(s.qmax,s.qi+1);else s.hp=Math.min(s.hmax,s.hp+s.lv)}})}
-function recover(){info(27);box.innerHTML+=btn('确认恢复全部剑诀','change("恢复剑诀",()=>s.used=[])'.replaceAll('"','&quot;'),'hot')}
-function fight(){change('新战斗',()=>{s.used=[];s.left[21]=daily[21]})}
-function rest(){if(confirm('完成整夜休息和修炼？回 '+(2*s.lv)+' HP，回满剑意与每日次数并恢复剑诀。非致命伤害请按实际调整。'))change('休息与修炼',()=>{s.hp=Math.min(s.hmax,s.hp+2*s.lv);s.left={...daily};s.fatigue=false;s.extra.forEach(r=>{if(r[0]==='九脉回火')r[1]='每日一次 · 可用'});s.used=[];s.qi=s.qmax;s.med=[false,false]})}
-function bag(i,v){if(!s.bag[i]&&v<0)return;change(items[i]+(v>0?' +1':' −1'),()=>{s.bag[i]+=v;if(i<2&&v<0)s.med[i]=true})}
-function edit(k='hp'){pop('编辑状态','<form id=form><small>升级时同步调整上限与技能。新增能力的动作栏以「剑诀 ·」或「行囊 ·」开头可归入对应页。</small><div class=grid>'+Object.keys(names).map(x=>'<label>'+names[x]+'<input required id="f'+x+'" '+(typeof s[x]==='number'?'type=number min="'+(x==='hp'?-10:['lv','hmax','next','qmax'].includes(x)?1:0)+'" max="'+(x==='bab'?60:1e9)+'"':'')+' value="'+esc(s[x])+'"></label>').join('')+'</div><label>每日余量 · 依次为不平、照胆、羽落、调息、一心二用</label><section>'+Object.keys(daily).map(x=>'<input aria-label="'+skills[x][0]+'" required style="width:16%;padding:6px" type=number min=0 max='+(x==17?20:daily[x])+' id=l'+x+' value='+s.left[x]+'>').join('')+'</section><button class=hot>保存修改</button></form>');$('form').onsubmit=e=>{e.preventDefault();let o={};for(let x in names)o[x]=typeof s[x]==='number'?+$('f'+x).value:$('f'+x).value;if(o.hp>o.hmax||o.qi>o.qmax)return alert('当前值超过上限');change('修改状态',()=>{Object.assign(s,o);pow=Math.min(pow,s.bab);for(let x in daily)s.left[x]=+$('l'+x).value})};$('f'+k).focus()}
-function add(i){let r=all()[i]||['','',''];pop('能力记录',r.map((v,j)=>'<label>'+['名称','动作及消耗','效果'][j]+'<textarea id=a'+j+'>'+esc(v)+'</textarea></label>').join('')+btn('保存','record('+(i||all().length)+')','hot'))}
-function record(i){let r=[0,1,2].map(j=>$('a'+j).value.trim());if(r[0]&&r[2])change('记录 '+r[0],()=>s.extra[i-skills.length]=r)}
-function backup(){pop('续团存档','<p>此卡独立于对话。下面的摘要可复制到续团聊天，完整数据可导出后在另一台设备导入。</p><textarea readonly id=copy></textarea>'+btn('选中摘要','document.getElementById(&quot;copy&quot;).select()')+' '+btn('导出 JSON','download()','hot')+'<label>导入本卡备份<input type=file accept=".json" onchange="restore(this)"></label>');$('copy').value='柳月霓 · '+s.where+' 剑修'+s.lv+' HP '+s.hp+'/'+s.hmax+' 非致命'+s.nl+' 剑意'+s.qi+'/'+s.qmax+' XP '+s.xp+'/'+s.next+' AC '+(s.ac-tired())+' 已耗剑诀 '+(s.used.map(i=>all()[i][0]).join('、')||'无')+' '+Object.keys(daily).map(i=>skills[i][0]+'余'+s.left[i]).join(' ')+' '+s.coins+'文 '+items.map((x,i)=>x.split(' ')[0]+s.bag[i]).join(' ')+' '+s.note;if(localStorage.getItem(pendingKey))box.insertAdjacentHTML('beforeend',btn('恢复冲突前的本机备份','recoverLocal()'))}
-function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='柳月霓-手札.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-async function restore(f){try{let o=JSON.parse(await f.files[0].text());if(!validCard(o)||!Object.keys(initial).every(k=>typeof o[k]===typeof initial[k]&&(!Array.isArray(initial[k])||Array.isArray(o[k])))||o.bab<0||o.bab>60||o.hp>o.hmax||o.qi>o.qmax||o.bag.length!==6||!o.bag.every(Number.isInteger)||!o.used.every(i=>Number.isInteger(i)&&i>=0&&moveId(i,o))||!Object.keys(daily).every(i=>Number.isInteger(o.left[i]))||!o.extra.every(a=>Array.isArray(a)&&a.length===3&&a[0]&&a.every(x=>typeof x==='string')))throw 0;if(confirm('载入存档并替换当前状态？'))change('导入备份',()=>{s=migrate(o);pow=0})}catch{alert('无法读取，请选择本卡导出的 JSON。')}}
 function syncPlan(base, local, remote, dirty) {
   if (!remote) return base ? 'missing' : 'initialize';
   if (JSON.stringify(local) === JSON.stringify(remote.state)) return 'clean';
@@ -203,15 +249,6 @@ function syncPlan(base, local, remote, dirty) {
 const cloudUI=$('cloud'), cloudKey=key+'-sync',pendingKey=key+'-pending', conflictKey=key+'-conflict'
 let base=null,dirty=false,busy=false,pending=false,conflict=null,enabled=false,cloudTimer,seq=0
 const copy=x=>JSON.parse(JSON.stringify(x))
-function validCard(o){
-  return o&&Object.keys(initial).every(k=>typeof initial[k]==='number'?Number.isSafeInteger(o[k]):typeof initial[k]==='string'?typeof o[k]==='string':true)
-    && o.bab>=0&&o.bab<=60&&o.hp>=-10&&o.hp<=o.hmax&&o.qi>=0&&o.qi<=o.qmax
-    &&Array.isArray(o.used)&&o.used.every(i=>Number.isInteger(i)&&i>=0&&moveId(i,o))
-    && Array.isArray(o.med)&&Array.isArray(o.bag)&&o.bag.length===6&&o.bag.every(Number.isSafeInteger)
-    &&Object.keys(daily).every(i=>Number.isInteger(o.left?.[i]))
-    &&Array.isArray(o.extra)&&o.extra.every(a=>Array.isArray(a)&&a.length===3&&a[0]&&a.every(x=>typeof x==='string'))
-    &&Array.isArray(o.log)&&o.log.every(x=>typeof x==='string')&&[0,1,2,undefined].includes(o.pose)
-}
 function toggleCloudPanel(){
   cloudUI.hidden=!cloudUI.hidden
   $('toggleCloud').ariaExpanded=String(!cloudUI.hidden)
@@ -234,7 +271,7 @@ function changed(){
   if(!token)statusText('本机有改动 · 待连接')
   else cloudTimer=setTimeout(syncNow,2400)
 }
-const rememberKey=key+'-remember1',vaultKey=key+'-vault1',repo='Cercis0428/jianxian-yueni'
+const rememberKey='yueni-v4'+'-remember1',vaultKey='yueni-v4'+'-vault1',repo='Cercis0428/jianxian-yueni'
 let token='',deferred=false,stale=false
 const bytes=new TextEncoder(),decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b)
 function encode64(b){let a='';for(let i=0;i<b.length;i+=8192)a+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(a)}
@@ -253,7 +290,7 @@ function connect(replace=false){
   const saved=localStorage.getItem(vaultKey),unlock=saved&&!replace
   pop('云端存档', '<small>私人卷宗 · jianxian-yueni</small>'+
   (unlock?'<p>本机已加密保存令牌，解锁后自动同步。</p>':
-  '<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Yueni%20Save&contents=write&expires_in=90" target="_blank" rel="noopener noreferrer">在 GitHub 创建细粒度令牌 ↗</a></li><li>选 Only select repositories，仅勾选 <b>jianxian-yueni</b>。</li><li>确认 Contents 为 Read and write，保留默认的 Metadata 读取权限。生成后只粘贴在下方。</li></ol><label>GitHub 令牌<input type=password autocomplete=off id=pat placeholder="github_pat_…"></label>')+
+  '<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Yueni%20Save&contents=write&expires_in=none" target="_blank" rel="noopener noreferrer">在 GitHub 创建细粒度令牌 ↗</a></li><li>选 Only select repositories，仅勾选 <b>jianxian-yueni</b>。</li><li>确认 Contents 为 Read and write，保留默认的 Metadata 读取权限。生成后只粘贴在下方。</li></ol><label>GitHub 令牌<input type=password autocomplete=off id=pat placeholder="github_pat_…"></label>')+
   '<label>本机解锁密码'+(unlock?'':'（选填，至少 10 位）')+'<input id=phrase type=password autocomplete=off></label>'+
   '<label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:bold"><input type=checkbox id=remember style="width:20px;height:20px;margin:0">记住我 · 下次自动同步</label>'+
   '<small id=hint></small>'+
@@ -313,7 +350,7 @@ async function checkRepo(t){
   if(m.private!==true||m.full_name!==repo)throw 423
 }
 async function api(data){
-  const path='/contents/saves/yueni.json',t=token
+  const path='/contents/saves/yueni-yue.json',t=token
   if(data){
     const b=bytes.encode(JSON.stringify(data.state,null,2))
     if(b.length>130000)throw 413
@@ -368,7 +405,7 @@ async function syncNow(){
 }
 function recoverLocal(){let o=JSON.parse(localStorage.getItem(pendingKey));if(validCard(o)&&confirm('将恢复为本机进度并同步，是否继续？'))change('恢复本机备份',()=>s=o)}
 function resolveCloud(){
-  let show=x=>'等级 '+x.lv+' · HP '+x.hp+' · 剑意 '+x.qi+' · XP '+x.xp+' · '+esc(x.where)+'<br>'+esc(x.log[0]||'暂无变动')
+  let show=x=>'等级 '+x.lv+' · HP '+x.hp+' · 剑意 '+x.qi+' · 不屈 '+x.heart+' · '+esc(x.where)+'<br>'+esc(x.log[0]||'暂无变动')
   pop('选择保留的进度','<p>本机　'+show(s)+'</p><p>云端　'+show(conflict.state)+'</p><p>保留云端会把本机版本留在本机备份。保留本机会把云端版本留在 Git 历史。</p>'+btn('保留云端','chooseCloud(true)')+btn('保留本机','chooseCloud(false)'))
 }
 function chooseCloud(pull){
@@ -401,11 +438,41 @@ function setupCloud(){
   }
 }
 
+const guide=[
+['破甲','破防','避开甲胄，直取空隙。对付披甲持盾的敌人尤其好用。','只要剑锋能碰到对方就可造成正常剑伤。对方依然可以闪避，伤害减免也仍然有效。'],
+['回风落雁','群攻','旋身横扫，身边够得着的敌人，各吃一剑。','你说的「钢铁旋风」就是这一招。每个目标分别判断是否命中，可以选择用剑脊把人打晕。'],
+['双燕归巢','连击','盯住同一个对手，去剑一击，回剑再击。','两剑分别判定，前一剑落空，后一剑仍有机会命中。出手快，准头会差些。'],
+['明心','自守','收摄心神，靠专注扛过一次需要豁免的危险。','用专注检定代替这次豁免。毒、幻术或迎面袭来的烈焰都可尝试，仍有失败的可能。'],
+['斩流','破法','单体法术冲你而来时，拔剑斩断术法。','以出剑的准头对抗施法者的法力，胜出便能截断该术。笼罩一片的法术不能用这招，若允许豁免，可考虑明心。'],
+['听雨','剑势','凝神听风辨位，黑暗中也能察觉近处的动静。','维持时看得更仔细，听得更远。盲感可以定位附近的生灵，不能代替眼睛看清细节。入睡或昏迷便会收势。'],
+['剑心不屈','重试','自己掷出的结果不理想，可以再试一次，保留较好的结果。','出剑失手、躲闪不及或查探无果时都能用。每天能用的次数有限。'],
+['凝神与调息','回气','交手时凝神回气，脱战后静坐调息，恢复全部剑意。','重击或击倒真正有威胁的敌人也能恢复剑意，临阵突破时回满。'],
+['猛力攻击','发力','出剑前决定发力，牺牲些许准头，换来更重的剑伤。','敌人身披重甲时，可配合破甲，先找准甲隙再发力。'],
+['战斗反射','借机','紧盯敌人的破绽，来不及摆好架势也能还击。','即使措手不及，只要对手引发借机攻击，你也能出手。'],
+['以一敌众','应变','独自迎敌时，每轮能额外做一次迅捷动作。','可以用来凝神回气。同一剑诀仍通常每轮只能施展一次。']
+]
+function quickDraw(){
+ const marks=[0,5,6,7,11,8,13,7,0,6,5]
+ const group=(name,ids)=>'<h2>'+name+'</h2><div class="grid quick">'+ids.map(i=>{
+ const [n,a,d]=guide[i]
+ return '<button class="card" onclick="explain('+i+')"><div class=line><span class="emblem '+(i===5?'step':i===3||i===4?'guard':i>5?'artful':'')+'">'+glyph(marks[i])+'</span><strong>'+n+'</strong><small class=push>'+a+'</small></div><div>'+d+'</div></button>'}).join('')+'</div>'
+ $('summary').innerHTML='<div class=hero><div class=painting><div class=origin>落魄剑客</div><h1>柳月霓<i>独行</i></h1><div class=vow>本命剑 · 月</div></div></div>'
+ $('tabs').remove()
+ $('panel').innerHTML=group('出剑',[0,1,2])+group('应敌与剑势',[3,4,5])+group('剑心与专长',[6,7,8,9,10])
+ $('foot').innerHTML='点招式查看用法　·　<a href="?view=edit">管理角色卡</a>'
+}
+function explain(i){
+ const [n,a,d,t]=guide[i]
+ pop(n,'<small>'+a+' · '+(i<3?'主动出剑':i<5?'遇险时发动':i===5?'持续维持':'运用')+'</small><p>'+d+'</p><p>'+t+'</p>')
+}
+
 if(preview5){
- document.documentElement.classList.add('reader');document.querySelectorAll('header button').forEach(b=>b.remove());$('cloud').remove();document.title='柳月霓 · 只读战力';
- document.querySelector('header').insertAdjacentHTML('beforeend','<span class="badge">只读 · 战力</span><button id="freshCard">刷新</button>');
- $('freshCard').onclick=()=>{const u=new URL(location.href);u.hash='';u.searchParams.set('view','mobile');u.searchParams.set('r',Date.now());location.replace(u.href)};
- let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>60000&&!box.open)$('freshCard').click()});
- draw();
-}else{if(s.lv<6){$('summary').insertAdjacentHTML('beforebegin','<small id=oldTip>此设备保留了旧版进度。请连接云端读取新档，或点「存档」导入六级备份。</small>')}draw();if(!preview5)setupCloud()}
+ document.documentElement.classList.add('reader')
+ document.querySelectorAll('header button').forEach(b=>b.remove())
+ $('cloud').remove()
+ document.title='柳月霓 · 剑诀速查'
+ document.querySelector('header').insertAdjacentHTML('beforeend','<span class="badge">剑诀速查　·　点招式看用法</span>')
+ quickDraw()
+}else{draw();setupCloud()}
+
 </script></html>
