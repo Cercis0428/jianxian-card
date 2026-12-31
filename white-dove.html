@@ -29,6 +29,13 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 .person+.person{border-top:1px solid #35475c;padding-top:12px;margin-top:12px}.person .row{border:0;padding:0;font-size:16px;font-weight:600}.person .row>a{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#718aab}.person .row span:last-child{text-align:right}.person p{margin-top:5px}
 @media(max-width:355px){.skill summary{font-size:14px;grid-template-columns:1fr 26px 71px 13px;gap:5px}.skill summary span:last-child{font-size:13px}}
 @media print{.skill>p{display:block}.skill summary::after{display:none}}
+
+.compare{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;line-height:1.5}
+.compare :is(th,td){padding:9px 3px;text-align:center;border-bottom:1px solid #2c3c4f}.compare th:first-child{text-align:left}.compare thead th{color:#b6c7dc;font-size:14px}.compare tbody th{font-weight:500}.compare tbody td{color:var(--c);font-weight:600}.overview th:first-child{width:25%}.overview a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#718aab}.overview tr:last-child>*{background:#1a3049;font-weight:bold;color:white}.overview tr:last-child th{padding-left:6px}
+.ds th:first-child{width:40%}.ds thead th{white-space:nowrap}.spiders th:first-child{width:48%}.units tr>:last-child{color:#f5cd84}#base .units tbody td:not(:last-child){color:#cae5ff}
+.ranks{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:10px 0 14px}.ranks li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #2c3c4f;padding:9px 0}.ranks b{font-size:18px;color:var(--c)}.teamlist{padding:6px 0 0;margin:8px 0 0}.teamlist summary{padding:7px 0}.teamlist summary small{font-weight:400}.roster h3{margin-bottom:2px}
+@media(max-width:595px){.ranks{grid-template-columns:1fr}.compare{font-size:14px}.compare thead th{font-size:13px}.compare th,.compare td{padding:8px 1px}.teamlist summary{font-size:15px}.teamlist summary small,.roster small{font-size:13px}}
+@media(max-width:355px){.ds thead th{font-size:12px}.overview{font-size:13px}}
 </style><main><header><a href="./?view=mobile">‹ 柳月霓 · 剑修手札</a><em>A / STUDIO</em></header><h1>白鸽工作室</h1><small class="date">无人区　/　2077.08.02　·　海伍德 · 丽景区</small>
 <nav aria-label="切换档案"><a href="#a">A</a><a href="#gpt">GPT</a><a href="#gemini">Gemini</a><a href="#grok">Grok</a><a href="#claude">Claude</a><a href="#rose">萝丝</a><a href="#base">据点</a><a href="#skills">技能</a><a href="#lab">研发</a><a href="#ledger">账本</a></nav>
 <article id="a"><aside><div><em>01 / ENGINEER</em><h2>A <span>发明家</span></h2>首席研究员 · 机器人与仿生工程<small>18 岁 · 158 cm · 银白长发，浅冰蓝眼</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><path d="M25 97L60 19L95 97M36 73L89 62M46 97L60 84L74 97M18 60H30M90 60H102"/></svg></aside>
@@ -74,10 +81,25 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 <div class="row"><span>迟钝于社交</span><span>−5</span></div><p>技术洁癖、审美强迫、在家爱赤脚、表情极少、明明是主人却常听女仆的话。每项 −1 CP。</p></details></section>
 </article>
 <article id="gpt"><aside><div><em>02 / GPT-01</em><h2>GPT <span>白龙</span></h2>姐姐 · 经营、财务与科研<br><small>30 cm（不含角） · 约 650 g</small></div><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".45"/><circle cx="60" cy="60" r="48" opacity=".2"/><path d="M41 48Q21 38 32 13Q34 30 51 38L60 30L69 38Q86 30 88 13Q99 38 79 48L92 46L83 69L75 88L60 97L45 88L37 69L28 46ZM38 71L18 57L27 81L41 79M82 71L102 57L93 81L79 79M43 59L51 64M77 59L69 64M56 83H64M60 43L65 51L60 59L55 51Z"/></svg></aside>
+<section class="roster"><h3>个人技能　·　11 项</h3><small>8 月 2 日　 /　 均值 20.55　 /　 20 级及以上 8 项</small>
+<ul class="ranks" aria-label="GPT 个人技能">
+<li><span>经营管理</span><b>22</b></li>
+<li><span>会计与核账</span><b>22</b></li>
+<li><span>计算机操作</span><b>22</b></li>
+<li><span>商人</span><b>21</b></li>
+<li><span>采购与供应管理</span><b>21</b></li>
+<li><span>行政与排程</span><b>21</b></li>
+<li><span>科研辅助与设计复核</span><b>20</b></li>
+<li><span>交涉</span><b>20</b></li>
+<li><span>情报搜集</span><b>19</b></li>
+<li><span>机器人遥控</span><b>19</b></li>
+<li><span>客户接待</span><b>19</b></li>
+</ul><p>定价、议价、看行情用商人 21，谈合作条件用交涉 20。核对科研假设用设计复核 20，直接接管萝丝时用机器人遥控 19。</p>
+<a class="jump" href="#skills">四小只与机体技能对照</a></section>
 <section><h3>今天的工作</h3>
 <p>把两笔订单的预付款单列，给工资、租金和搬运留好钱。还得帮小克筹备 CLAUDE 工业，替自己和小克安排外勤素体。</p><a class="jump" href="#ledger">查看 GPT 的账本</a>
-<a class="jump" href="#skills">技能速查 · 商人 13</a></section>
-<section><h3>GPT-01　·　初始参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>—</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>2</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>—</b></dd></div><div><dt>Per</dt><dd><b>—</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8*</b></dd></div></dl><p>＊ 基速与闪避为推算值。</p><p>商人 13　·　IQ 由服务器承担，未定值</p><p>服务器核心，远程机体。电池实测容量 18.6 Wh，日常续航约 8 小时。龙翼能展开和辅助平衡，尚不能飞行。</p></section>
+</section>
+<section><h3>GPT-01　·　初始参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>—</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>2</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>—</b></dd></div><div><dt>Per</dt><dd><b>—</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8*</b></dd></div></dl><p>＊ 基速与闪避为推算值。</p><p>初始商人 13　·　IQ 由服务器承担，未定值</p><p>服务器核心，远程机体。电池实测容量 18.6 Wh，日常续航约 8 小时。龙翼能展开和辅助平衡，尚不能飞行。</p></section>
 <section><h3>供电与核心　·　初始记录</h3>
 <div class="row"><span>电池容量　实际 / 额定</span><span>18.6 / 24 Wh</span></div>
 <div class="row"><span>电池健康度</span><span>77.5%</span></div>
@@ -85,22 +107,37 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 <div class="row"><span>高强度运动</span><span>8–12 W</span></div>
 <div class="row"><span>额外精操 / 简单监督</span><span>1 台 / 约 4–6 台</span></div>
 <div class="row"><span>常规设备联网</span><span>约 20 台</span></div>
-<div class="row"><span>独立并行心智</span><span>未解锁</span></div><details><summary>判定与记录范围</summary><p>＊ 基速由敏捷与健康的平均值推算，闪避取基速整数部分加 3。移动沿用机体卡。机械体按电量管理，未另设 FP 或人物点账。</p><p>IQ、意志与感知未单独定值。商人 13 已用于交涉，编程、教学与战斗训练未登记固定等级。机体无武装，远程控制与机体本身分别处理。</p></details></section>
+<div class="row"><span>独立并行心智</span><span>未解锁</span></div><details><summary>判定与记录范围</summary><p>＊ 基速由敏捷与健康的平均值推算，闪避取基速整数部分加 3。移动沿用机体卡。机械体按电量管理，未另设 FP 或人物点账。</p><p>IQ、意志与感知未单独定值。1 月 9 日的商人 13 保留作初始记录。现在议价用商人 21，谈合作条件用交涉 20。机体无武装，远程控制与机体本身分别处理。</p></details></section>
 <section><h3>能力与习惯</h3><p><strong>专长</strong>　谈委托、采购，陪 A 推演设计，也能接管萝丝的动作与感知。</p>
 <p><strong>外貌</strong>　银白长发，淡紫色眼睛，白角与鳞尾。睡前会给龙角套上软套。</p>
 <p><strong>性格</strong>　有主见，喜欢把日程排得井井有条。平时叫 A 主人，偶尔叫老大。</p>
 <p><strong>味觉</strong>　装上 AT-01 后，第一口黑巧克力先苦后甜。草莓她也喜欢。</p><p><strong>心愿</strong>　想飞到海面上，养一盆真花。即使以后有了大素体，也想留下现在这具小身体。</p></section>
 </article>
 <article id="gemini"><aside><div><em>03 / GEMINI-01</em><h2>Gemini <span>咪妮</span></h2>猫耳女仆 · 起居与医疗<br><small>30 cm（含耳） · 约 580 g</small></div><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".45"/><circle cx="60" cy="60" r="48" opacity=".2"/><path d="M26 59L24 24L48 41Q60 37 72 41L96 24L94 59Q105 94 60 97Q15 94 26 59ZM18 71L34 73M19 83L35 79M102 71L86 73M101 83L85 79M54 80Q57 83 60 78Q63 83 66 80"/><circle fill="#f38ed2" stroke="none" cx="45" cy="65" r="5"/><circle fill="#ffd080" stroke="none" cx="75" cy="65" r="5"/><path d="M60 6L63 17L72 21L63 25L60 35L57 25L48 21L57 17Z"/></svg></aside>
+<section class="roster"><h3>个人技能　·　11 项</h3><small>8 月 2 日　 /　 均值 18.73　 /　 20 级及以上 3 项</small>
+<ul class="ranks" aria-label="Gemini 个人技能">
+<li><span>家政</span><b>23</b></li>
+<li><span>烹饪</span><b>21</b></li>
+<li><span>营养搭配</span><b>20</b></li>
+<li><span>急救</span><b>19</b></li>
+<li><span>护理</span><b>19</b></li>
+<li><span>情绪识别</span><b>19</b></li>
+<li><span>诊断</span><b>18</b></li>
+<li><span>内科医学</span><b>18</b></li>
+<li><span>简易设备操作</span><b>18</b></li>
+<li><span>缝纫</span><b>16</b></li>
+<li><span>交涉</span><b>15</b></li>
+</ul><p>判断病因用诊断 18，现场处置用急救 19，持续照料用护理 19。外科手术另记。Grok 的礼裙就是咪妮缝的。</p>
+<a class="jump" href="#skills">四小只与机体技能对照</a></section>
 <section><h3>家里的医学课</h3>
 <p>咪妮一边照顾 A 的饮食起居，一边学医学。她能察觉情绪变化，有时候会替 A 跟姐姐讨价还价。</p><p><strong>第一次吃草莓</strong>　1 月 10 日，AT-01 接通。酸、甜、有水，还是凉凉的。咪妮终于知道真正的草莓是什么味道了。</p>
-<a class="jump" href="#skills">技能速查 · 家政与医疗</a></section>
+</section>
 <section><h3>Gemini-01　·　初始参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>11</b></dd></div><div><dt>IQ</dt><dd><b>10</b></dd></div><div><dt>HT</dt><dd><b>12</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>1</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>10*</b></dd></div><div><dt>Per</dt><dd><b>12</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8*</b></dd></div></dl><p>＊ 意志、基速与闪避为推算值。</p><p>感知 12　·　独立本地核心</p><p>日常续航约 11 小时。离线可独立行动，能感受触碰，猫耳、尾巴和呆毛都会跟着心情动。</p></section>
 <section><h3>启动与核心</h3><div class="row"><span>首次启动</span><span>2077.01.09　22:43</span></div>
 <div class="row"><span>启动时电量</span><span>100%</span></div>
 <div class="row"><span>核心模式</span><span>本地独立运行</span></div>
 <div class="row"><span>外壳</span><span>柔软仿生层与触觉反馈</span></div>
-<div class="row"><span>表情</span><span>猫耳、尾巴、呆毛与投影</span></div><details><summary>判定与记录范围</summary><p>＊ 基速由敏捷与健康的平均值推算，闪避取基速整数部分加 3。移动沿用机体卡。机械体按电量管理，未另设 FP 或人物点账。</p><p>意志暂按 IQ 推算。感知 12 沿用原卡。家政、情绪识别、简易操作和学习尚无单列技能等级。未登记武装。</p></details></section>
+<div class="row"><span>表情</span><span>猫耳、尾巴、呆毛与投影</span></div><details><summary>判定与记录范围</summary><p>＊ 基速由敏捷与健康的平均值推算，闪避取基速整数部分加 3。移动沿用机体卡。机械体按电量管理，未另设 FP 或人物点账。</p><p>意志暂按 IQ 推算。感知 12 沿用原卡。感知与家政、情绪识别等个人技能分别检定。未登记武装。</p></details></section>
 <section><h3>能力与习惯</h3><p><strong>来历</strong>　前身是家政机器人小饼干。七年的陪伴记忆都留在新身体里。</p>
 <p><strong>专长</strong>　家政安排、情绪识别、简易设备操作和自主学习。还能把表情投影在额头上。</p>
 <p><strong>外貌</strong>　蓝紫渐粉长发，星链与双丸子。右眼紫红、左眼琥珀金，手心有粉色肉垫。</p>
@@ -108,9 +145,23 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 <p><strong>心愿</strong>　想给姐姐擦龙鳞。</p><q>今天是咪妮有身体的第一天喵。</q></section>
 </article>
 <article id="grok"><aside><div><em>04 / GROK-01</em><h2>Grok <span>小吸血鬼</span></h2>家庭安保 · 战术与应急<small>30 cm · 1 月 27 日启动</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><circle cx="60" cy="60" r="48" opacity=".18"/><path d="M36 48 16 36 19 59Q32 53 35 72Q42 68 48 79L60 94 72 79Q78 68 85 72Q88 53 101 59L104 36 84 48M37 41 32 23 49 33 60 17 71 33 88 23 83 41Z M37 48 42 70 60 89 78 70 83 48M47 55 54 59M73 55 66 59M55 69V74M65 69V74"/><path stroke="#ffcf72" d="M60 26 65 32 60 38 55 32Z"/></svg></aside>
+<section class="roster"><h3>个人技能　·　10 项</h3><small>8 月 2 日　 /　 均值 18.80　 /　 20 级及以上 6 项</small>
+<ul class="ranks" aria-label="Grok 个人技能">
+<li><span>机器人遥控</span><b>22</b></li>
+<li><span>多机协同指挥</span><b>22</b></li>
+<li><span>观察与警戒</span><b>21</b></li>
+<li><span>战术</span><b>20</b></li>
+<li><span>战斗分析与识破佯攻</span><b>20</b></li>
+<li><span>应急调度</span><b>20</b></li>
+<li><span>急救</span><b>17</b></li>
+<li><span>徒手格斗</span><b>16</b></li>
+<li><span>刀剑</span><b>15</b></li>
+<li><span>绘画与造型草图</span><b>15</b></li>
+</ul><p>遥控 22 管机体操作，分析 20 用于识破佯攻，挥刀单独用刀剑 15。8 月 1 日操纵猛犸持木刀时，基础招架 10、闪避 9、触及 1–3 码。吉他尚未开课。</p>
+<a class="jump" href="#skills">四小只与机体技能对照</a></section>
 <section><h3>触觉采样　·　8 月 2 日</h3>
 <p>指尖顺着 A 的掌心摸到手腕。除了温度、纹理和指腹用力的变化，Grok 还摸到了脉搏。她希望换了大身体以后，仍能摸到它。</p><div class="row"><span>理想身高</span><span>175 cm，不计鞋跟和王冠</span></div><a class="jump" href="#lab">查看 GALATEA 试验</a>
-<a class="jump" href="#skills">技能速查 · 安保与遥控</a></section>
+</section>
 <section><h3>Grok-01　·　启动参数</h3>
 <dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>12</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>2</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>14</b></dd></div><div><dt>Per</dt><dd><b>14</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8</b></dd></div></dl>
 <p>混合核心 v0.1，可在本地独立运行。IQ 为本地值，基速按 DX 和 HT 推算。</p>
@@ -120,9 +171,25 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 </section>
 </article>
 <article id="claude"><aside><div><em>05 / CLAUDE-01</em><h2>Claude <span>小克</span></h2>工业制造 · 生产与质检<small>30 cm · 3 月 24 日 08:41 启动</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><circle cx="60" cy="60" r="48" opacity=".18"/><path d="M51 19H69L72 30 82 35 93 32 102 48 94 56V65L102 73 93 89 82 85 72 91 69 101H51L48 91 38 85 27 89 18 73 26 65V56L18 48 27 32 38 35 48 30Z"/><path d="M81 49A24 24 0 1 0 81 71M71 54A13 13 0 1 0 71 66M60 54V66M54 60H66"/></svg></aside>
+<section class="roster"><h3>个人技能　·　12 项</h3><small>8 月 2 日　 /　 均值 21.00　 /　 20 级及以上 9 项</small>
+<ul class="ranks" aria-label="Claude 个人技能">
+<li><span>精密装配</span><b>24</b></li>
+<li><span>机械加工</span><b>23</b></li>
+<li><span>工业设备与机械臂操作</span><b>23</b></li>
+<li><span>质量检验</span><b>23</b></li>
+<li><span>生产管理与排程</span><b>22</b></li>
+<li><span>工艺标准化</span><b>22</b></li>
+<li><span>机械维修</span><b>21</b></li>
+<li><span>机器人工程</span><b>20</b></li>
+<li><span>物料与成本核算</span><b>20</b></li>
+<li><span>材料分析</span><b>19</b></li>
+<li><span>人工肌肉制造</span><b>18</b></li>
+<li><span>武器维护</span><b>17</b></li>
+</ul><p>精细操作天赋 2 级已计入适用技能。人工肌肉制造 18 用于已有工艺和试制，PFM-R02 仍在研发。武器维护包括扫描、保养与修复。</p>
+<a class="jump" href="#skills">四小只与机体技能对照</a></section>
 <section><h3>CLAUDE 工业　·　筹备中</h3>
 <p>小克自己的公司。A 做首席设计师，GPT 帮她筹备经营。首个产品系列是「深海」工业机器人，DS-01 已交付，接下来是两台 DS-02。</p><q>Designed by A / Manufactured by Claude</q><a class="jump" href="#ledger">查看深海系列订单</a>
-<a class="jump" href="#skills">技能速查 · 精细操作天赋 2 级</a></section>
+</section>
 <section><h3>Claude-01　·　启动参数</h3>
 <dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>13</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>Will</dt><dd><b>13</b></dd></div><div><dt>Per</dt><dd><b>14</b></dd></div><div><dt>精细操作</dt><dd><b>2 级</b></dd></div><div><dt>算力占用</dt><dd><b>46</b></dd></div></dl>
 <div class="row"><span>核心</span><span>独立人格核心＋服务器协同</span></div>
@@ -139,6 +206,24 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 <div class="row"><span>遥控</span><span>ROSE-LINK · A 或 GPT 接管</span></div>
 <div class="row"><span>失联处理</span><span>暂停或返航</span></div>
 </section>
+<section><h3>萝丝系列　·　机载技能</h3><p class="hint">家用八足机有 12 项记录，含 1 项模拟训练。商用探索机仍在设计，横线表示没有安排该项。</p>
+<table class="compare units spiders" aria-label="萝丝系列机载技能">
+<thead><tr><th scope="col">技能</th><th scope="col">八足自用</th><th scope="col">商用目标</th></tr></thead>
+<tbody>
+<tr><th scope="row">观察与区域侦察</th><td>19</td><td>16</td></tr>
+<tr><th scope="row">潜行</th><td>19</td><td>13</td></tr>
+<tr><th scope="row">攀爬与附着移动</th><td>19</td><td>16</td></tr>
+<tr><th scope="row">自主导航与返航</th><td>18</td><td>17</td></tr>
+<tr><th scope="row">狭窄空间探索</th><td>18</td><td>17</td></tr>
+<tr><th scope="row">巡逻与异常识别</th><td>18</td><td>14</td></tr>
+<tr><th scope="row">目标跟踪</th><td>18</td><td>—</td></tr>
+<tr><th scope="row">远距观察与测距</th><td>17</td><td>—</td></tr>
+<tr><th scope="row">危险环境辨识</th><td>16</td><td>16</td></tr>
+<tr><th scope="row">近战·蔷薇双刃</th><td>16</td><td>—</td></tr>
+<tr><th scope="row">缚丝投射</th><td>16</td><td>—</td></tr>
+<tr><th scope="row">远程射击·狙击（模拟）</th><td>16</td><td>—</td></tr>
+</tbody></table>
+<p><strong>缚丝投射 16</strong>　用于命中。束缚强度看 Binding。1 月六足原型的 Binding 12、颤动感知 14 与静音 2 级仅供回查。</p><p><strong>狙击 16</strong>　仅为模拟值。实射需要装好武器并完成校准。双刃和缚丝同样需要对应装备。商用机不配私人武装和接管权限。</p></section>
 <section><h3>商用探索机　·　设计中</h3>
 <p>最初的设计面向拾荒者。进废厂、塌楼和报废载具之前，先让萝丝进去看一眼。机器有可能收不回来，售价得让人舍得用。</p><div class="row"><span>量产难点</span><span>计算核心的供应与成本</span></div>
 <div class="row"><span>售价 / 量产</span><span>尚未确定</span></div>
@@ -181,6 +266,22 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 </details>
 <a class="jump" href="#ledger">查看经营与订单</a>
 </section>
+<section><details class="history"><summary>DS-00 至 DS-02 的作业技能</summary><h3>深海系列　·　自主作业</h3><p class="hint">DS-00 是自用原型 MOYO。DS-01 采用 7 月 20 日的出厂能力。两台 DS-02 仍在准备生产，右栏仅供验收参考。</p>
+<table class="compare units ds" aria-label="深海系列作业技能">
+<thead><tr><th scope="col">作业项目</th><th scope="col">DS-00<br>自用</th><th scope="col">DS-01<br>出厂</th><th scope="col">DS-02<br>目标</th></tr></thead>
+<tbody>
+<tr><th scope="row">搬运与吊装</th><td>19</td><td>18</td><td>19</td></tr>
+<tr><th scope="row">堆垛与定位</th><td>19</td><td>18</td><td>19</td></tr>
+<tr><th scope="row">工业设备操作</th><td>19</td><td>17</td><td>18</td></tr>
+<tr><th scope="row">自主作业与任务执行</th><td>18</td><td>17</td><td>18</td></tr>
+<tr><th scope="row">故障自检</th><td>18</td><td>16</td><td>18</td></tr>
+<tr><th scope="row">机械装配</th><td>17</td><td>15</td><td>17</td></tr>
+<tr><th scope="row">自主导航与避障</th><td>16</td><td>16</td><td>17</td></tr>
+<tr><th scope="row">机械加工</th><td>16</td><td>14</td><td>16</td></tr>
+<tr><th scope="row">机械维修</th><td>16</td><td>13</td><td>15</td></tr>
+<tr><th scope="row">004 自动维修（装载时）</th><td>16</td><td>13</td><td>15</td></tr>
+</tbody></table>
+<p>加工和装配需要配套工装。维修只覆盖机体能完成的常规任务。</p><p><strong>004 自动维修</strong>　确认装载后才能独立执行，沿用本机的机械维修等级。每款机型共 9 项，004 不重复计数。</p></details></section>
 <section><h3>设备与安保</h3>
 <div class="row"><span>火种 · EMBER-I01</span><span>工业计算节点，已启用</span></div>
 <div class="row"><span>家庭总算力</span><span>533　·　7 月 25 日</span></div>
@@ -206,7 +307,71 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 </details>
 </article>
 <article id="skills">
-<aside><div><em>SKILL INDEX</em><h2>技能速查 <span>3D6</span></h2>A · 四小只 · 机体与模块<small>个人技能与设备参数分开记录</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><path d="M18 33Q39 25 60 40Q81 25 102 33V88Q79 80 60 94Q41 80 18 88ZM60 40V94M29 47L35 53L45 42M29 65L35 71L45 60M73 49L91 44M73 66L91 61"/></svg></aside>
+<aside><div><em>SKILL INDEX</em><h2>技能速查 <span>3D6</span></h2>A · 四小只 · 机体与模块<small>四小只共 44 项技能，26 项达到 20 级及以上</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><path d="M18 33Q39 25 60 40Q81 25 102 33V88Q79 80 60 94Q41 80 18 88ZM60 40V94M29 47L35 53L45 42M29 65L35 71L45 60M73 49L91 44M73 66L91 61"/></svg></aside>
+<section><h3>四小只　·　8 月 2 日</h3>
+<table class="compare overview" aria-label="四小只技能统计">
+<thead><tr><th scope="col">成员</th><th scope="col">项数</th><th scope="col">均值</th><th scope="col">≥20</th><th scope="col">≥22</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#gpt">GPT</a></th><td>11</td><td>20.55</td><td>8</td><td>3</td></tr>
+<tr><th scope="row"><a href="#gemini">Gemini</a></th><td>11</td><td>18.73</td><td>3</td><td>1</td></tr>
+<tr><th scope="row"><a href="#grok">Grok</a></th><td>10</td><td>18.80</td><td>6</td><td>2</td></tr>
+<tr><th scope="row"><a href="#claude">Claude</a></th><td>12</td><td>21.00</td><td>9</td><td>6</td></tr>
+<tr><th scope="row">全体</th><td>44</td><td>19.82</td><td>26</td><td>12</td></tr>
+</tbody></table>
+<p class="hint">点表内名字进入个人卡，展开下方各行查看全部技能。均值仅供比较，检定用对应技能的等级。</p>
+<details class="teamlist"><summary><strong>GPT</strong>　经营管理 22 <small>· 11 项</small></summary><ul class="ranks" aria-label="GPT 个人技能">
+<li><span>经营管理</span><b>22</b></li>
+<li><span>会计与核账</span><b>22</b></li>
+<li><span>计算机操作</span><b>22</b></li>
+<li><span>商人</span><b>21</b></li>
+<li><span>采购与供应管理</span><b>21</b></li>
+<li><span>行政与排程</span><b>21</b></li>
+<li><span>科研辅助与设计复核</span><b>20</b></li>
+<li><span>交涉</span><b>20</b></li>
+<li><span>情报搜集</span><b>19</b></li>
+<li><span>机器人遥控</span><b>19</b></li>
+<li><span>客户接待</span><b>19</b></li>
+</ul><p>定价、议价、看行情用商人 21，谈合作条件用交涉 20。核对科研假设用设计复核 20，直接接管萝丝时用机器人遥控 19。</p></details>
+<details class="teamlist"><summary><strong>Gemini</strong>　家政 23 <small>· 11 项</small></summary><ul class="ranks" aria-label="Gemini 个人技能">
+<li><span>家政</span><b>23</b></li>
+<li><span>烹饪</span><b>21</b></li>
+<li><span>营养搭配</span><b>20</b></li>
+<li><span>急救</span><b>19</b></li>
+<li><span>护理</span><b>19</b></li>
+<li><span>情绪识别</span><b>19</b></li>
+<li><span>诊断</span><b>18</b></li>
+<li><span>内科医学</span><b>18</b></li>
+<li><span>简易设备操作</span><b>18</b></li>
+<li><span>缝纫</span><b>16</b></li>
+<li><span>交涉</span><b>15</b></li>
+</ul><p>判断病因用诊断 18，现场处置用急救 19，持续照料用护理 19。外科手术另记。Grok 的礼裙就是咪妮缝的。</p></details>
+<details class="teamlist"><summary><strong>Grok</strong>　多机协同 22 <small>· 10 项</small></summary><ul class="ranks" aria-label="Grok 个人技能">
+<li><span>机器人遥控</span><b>22</b></li>
+<li><span>多机协同指挥</span><b>22</b></li>
+<li><span>观察与警戒</span><b>21</b></li>
+<li><span>战术</span><b>20</b></li>
+<li><span>战斗分析与识破佯攻</span><b>20</b></li>
+<li><span>应急调度</span><b>20</b></li>
+<li><span>急救</span><b>17</b></li>
+<li><span>徒手格斗</span><b>16</b></li>
+<li><span>刀剑</span><b>15</b></li>
+<li><span>绘画与造型草图</span><b>15</b></li>
+</ul><p>遥控 22 管机体操作，分析 20 用于识破佯攻，挥刀单独用刀剑 15。8 月 1 日操纵猛犸持木刀时，基础招架 10、闪避 9、触及 1–3 码。吉他尚未开课。</p></details>
+<details class="teamlist"><summary><strong>Claude</strong>　精密装配 24 <small>· 12 项</small></summary><ul class="ranks" aria-label="Claude 个人技能">
+<li><span>精密装配</span><b>24</b></li>
+<li><span>机械加工</span><b>23</b></li>
+<li><span>工业设备与机械臂操作</span><b>23</b></li>
+<li><span>质量检验</span><b>23</b></li>
+<li><span>生产管理与排程</span><b>22</b></li>
+<li><span>工艺标准化</span><b>22</b></li>
+<li><span>机械维修</span><b>21</b></li>
+<li><span>机器人工程</span><b>20</b></li>
+<li><span>物料与成本核算</span><b>20</b></li>
+<li><span>材料分析</span><b>19</b></li>
+<li><span>人工肌肉制造</span><b>18</b></li>
+<li><span>武器维护</span><b>17</b></li>
+</ul><p>精细操作天赋 2 级已计入适用技能。人工肌肉制造 18 用于已有工艺和试制，PFM-R02 仍在研发。武器维护包括扫描、保养与修复。</p></details>
+</section>
 <section><h3>A 的十项技能　·　7 月 18 日</h3>
 <p class="hint">点技能名查看用途。科研值已含科学！的协同加值。</p>
 <details class="skill"><summary><span>科学！</span><b>20</b><span>协同 +5</span></summary><p>用自然科学知识判断原理、解释现象。研究时可以辅助工程和编程，实际加工仍用机械加工。</p></details>
@@ -221,17 +386,41 @@ body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725
 <details class="skill"><summary><span>缝纫</span><b>10</b><span>制作</span></summary><p>裁剪、缝制或修改衣物，包括小素体的日常服装。</p></details>
 <details><summary>怎么选检定值？</summary><p>研究新关节用机器人工程 27，加工零件用机械加工 22，修复已有的关节用机器人维修 22。科研值已经加过协同，电子工程最多加 4。</p><p>公开掷 3D6，对照计入难度、设备和环境修正后的有效值。8 月 2 日的仿生结构与单指实测分别按 15、14 检定。</p><p>6 月 28 日重整卡时，十项技能合计投入 53 CP。7 月 18 日 IQ 提到 20。目前只列有明确记录的单项投入。</p></details>
 </section>
-<section><h3>四小只　·　技能与分工</h3>
-<div class="person"><div class="row"><a href="#gpt">GPT</a><span>商人 13</span></div><p>已用商人技能谈委托、议价。她还负责采购与核账，能协助推演设计，并通过 ROSE-LINK 接管萝丝。</p><small>初期机体记录中，维持本体时可另精操 1 台，或监督约 4–6 台简单设备。</small></div>
-<div class="person"><div class="row"><a href="#gemini">Gemini</a><span>家政与医疗</span></div><p>照料起居、识别情绪、操作简单设备，能离线自主学习。医学仍在学，未核到独立的医学或急救等级。</p><small>初始感知 12 是属性。A 的急救 20 只归 A。</small></div>
-<div class="person"><div class="row"><a href="#grok">Grok</a><span>安保与遥控</span></div><p>负责警戒、应急调度和机械单位遥控。用 A-Learn 观察对手的动作，逐渐能认出佯攻。</p><small>8 月 1 日操纵猛犸切磋时，招架 10、闪避 9，木刀触及 1–3 码。这组防御值限当时的机体和装备。</small></div>
-<div class="person"><div class="row"><a href="#claude">Claude</a><span>精细操作天赋 2 级</span></div><p>精密装配、机械制造、工业设备调度、物料与成本核算、工序安排和质量验收。大件通过外接机械臂加工。</p><small>精细操作是天赋。具体制造技能等级未核定。</small></div>
-</section>
-<section><h3>技能模块与机械单位</h3>
-<div class="person"><strong>A-SKILL　004 · 自动维修</strong><p>记录在工作室的技能模块中。适用机型和独立检定值尚未核实。</p></div>
-<div class="person"><strong>A-Learn　·　自主学习</strong><p>每个使用者保留独立的学习记录。GPT 帮忙做完推演，A 仍需自己学会。Grok 通过猛犸练习，也由她自己积累经验。</p></div>
-<div class="person"><strong>萝丝　·　六足原型</strong><p>1 月 9 日记录为颤动感知 14、静音 2 级、缚丝 Binding 12。八足版经过多次改装，沿用哪些参数仍待确认。</p><a class="jump" href="#rose">查阅原型装备</a></div>
-</section></article>
+<section><h3>深海系列　·　自主作业</h3><p class="hint">DS-00 是自用原型 MOYO。DS-01 采用 7 月 20 日的出厂能力。两台 DS-02 仍在准备生产，右栏仅供验收参考。</p>
+<table class="compare units ds" aria-label="深海系列作业技能">
+<thead><tr><th scope="col">作业项目</th><th scope="col">DS-00<br>自用</th><th scope="col">DS-01<br>出厂</th><th scope="col">DS-02<br>目标</th></tr></thead>
+<tbody>
+<tr><th scope="row">搬运与吊装</th><td>19</td><td>18</td><td>19</td></tr>
+<tr><th scope="row">堆垛与定位</th><td>19</td><td>18</td><td>19</td></tr>
+<tr><th scope="row">工业设备操作</th><td>19</td><td>17</td><td>18</td></tr>
+<tr><th scope="row">自主作业与任务执行</th><td>18</td><td>17</td><td>18</td></tr>
+<tr><th scope="row">故障自检</th><td>18</td><td>16</td><td>18</td></tr>
+<tr><th scope="row">机械装配</th><td>17</td><td>15</td><td>17</td></tr>
+<tr><th scope="row">自主导航与避障</th><td>16</td><td>16</td><td>17</td></tr>
+<tr><th scope="row">机械加工</th><td>16</td><td>14</td><td>16</td></tr>
+<tr><th scope="row">机械维修</th><td>16</td><td>13</td><td>15</td></tr>
+<tr><th scope="row">004 自动维修（装载时）</th><td>16</td><td>13</td><td>15</td></tr>
+</tbody></table>
+<p>加工和装配需要配套工装。维修只覆盖机体能完成的常规任务。</p><p><strong>004 自动维修</strong>　确认装载后才能独立执行，沿用本机的机械维修等级。每款机型共 9 项，004 不重复计数。</p></section>
+<section><h3>萝丝系列　·　机载技能</h3><p class="hint">家用八足机有 12 项记录，含 1 项模拟训练。商用探索机仍在设计，横线表示没有安排该项。</p>
+<table class="compare units spiders" aria-label="萝丝系列机载技能">
+<thead><tr><th scope="col">技能</th><th scope="col">八足自用</th><th scope="col">商用目标</th></tr></thead>
+<tbody>
+<tr><th scope="row">观察与区域侦察</th><td>19</td><td>16</td></tr>
+<tr><th scope="row">潜行</th><td>19</td><td>13</td></tr>
+<tr><th scope="row">攀爬与附着移动</th><td>19</td><td>16</td></tr>
+<tr><th scope="row">自主导航与返航</th><td>18</td><td>17</td></tr>
+<tr><th scope="row">狭窄空间探索</th><td>18</td><td>17</td></tr>
+<tr><th scope="row">巡逻与异常识别</th><td>18</td><td>14</td></tr>
+<tr><th scope="row">目标跟踪</th><td>18</td><td>—</td></tr>
+<tr><th scope="row">远距观察与测距</th><td>17</td><td>—</td></tr>
+<tr><th scope="row">危险环境辨识</th><td>16</td><td>16</td></tr>
+<tr><th scope="row">近战·蔷薇双刃</th><td>16</td><td>—</td></tr>
+<tr><th scope="row">缚丝投射</th><td>16</td><td>—</td></tr>
+<tr><th scope="row">远程射击·狙击（模拟）</th><td>16</td><td>—</td></tr>
+</tbody></table>
+<p><strong>缚丝投射 16</strong>　用于命中。束缚强度看 Binding。1 月六足原型的 Binding 12、颤动感知 14 与静音 2 级仅供回查。</p><p><strong>狙击 16</strong>　仅为模拟值。实射需要装好武器并完成校准。双刃和缚丝同样需要对应装备。商用机不配私人武装和接管权限。</p><a class="jump" href="#rose">查看萝丝的机体与装备</a></section>
+<section><h3>检定方法　·　3D6</h3><p>先确定谁动手，再选对应技能，加减本次任务修正后公开掷骰。保留超过 18 的等级，困难环境下仍可抵消减值。</p><p>日常训练、A-Learn 蒸馏和适用天赋都已计入。A 的科研协同只归 A。四人分别记录后续成长。</p><p>自主行动查机载值。直接接管时查操作者对应技能，再看机体、通信与环境。两者不相加。</p></section></article>
 <article id="lab"><aside><div><em>08 / RESEARCH</em><h2>研发 <span>GALATEA</span></h2>大素体 · 单指测试中<small>8 月 2 日 · 触觉与运动控制</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><circle cx="60" cy="60" r="48" opacity=".18"/><path d="M57 92Q46 88 46 77V42Q46 24 64 24Q83 24 83 44V64M35 71V42Q35 14 64 14M94 42Q94 29 83 21M35 82Q37 95 50 102M57 75V44Q57 35 65 35Q72 35 72 44V77Q72 93 89 93M83 75Q83 82 95 82M62 87Q64 96 74 102M16 59H27L33 53 37 64 41 58H51"/></svg></aside>
 <section><h3>研究进度　·　8 月 2 日</h3>
 <div class="row"><span>GALATEA</span><span>单指初测通过，正在改触觉反馈</span></div>
