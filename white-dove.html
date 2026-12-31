@@ -18,11 +18,19 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 .jump{display:inline-block;font-weight:600;color:var(--c);padding:9px 0 3px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--c),transparent 50%)}
 .focus{margin:0 0 8px;color:#f4f8ff;font-size:17px;font-weight:600}.number{font-size:28px;color:var(--c);font-weight:700;letter-spacing:.4px;font-variant-numeric:tabular-nums}
 .history{padding-top:0;border:0;margin-top:0}summary{line-height:1.7}q{quotes:'“' '”'}
-@media screen and (max-width:660px){nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}nav a{grid-column:span 2;padding:9px 0}nav a:nth-child(n+6){grid-column:span 2}nav a:nth-child(6),nav a:nth-child(9){grid-column:span 3}aside svg{width:25%}h2{font-size:27px}.row{gap:9px}}
-@media screen and (max-width:355px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav a:nth-child(n){grid-column:span 1;padding:7px 0}h2{font-size:24px}h2 span{font-size:16px}aside svg{width:20%}b{font-size:16px}.row{font-size:14px}}
+@media screen and (max-width:660px){nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}nav a{grid-column:span 2;padding:9px 0}aside svg{width:25%}h2{font-size:27px}.row{gap:9px}}
+@media screen and (max-width:355px){nav{gap:1px;padding:3px}nav a:nth-child(n){padding:8px 0;font-size:13px;letter-spacing:-.3px}h2{font-size:24px}h2 span{font-size:16px}aside svg{width:20%}b{font-size:16px}.row{font-size:14px}}
 @media print{.jump{display:none}article{display:block!important}aside{break-inside:avoid}}
+
+body:has(#skills:target){--c:#a5c8ff;--h:#213c62}
+body:has(#skills:target) nav a[href='#skills']{background:var(--c);color:#101725}
+.hint,.person small{display:block;color:#b7cbe1;line-height:1.65;margin:6px 0 10px;font-size:14px}
+.skill{margin:0;padding:0}.skill p{padding:0 2px 13px;margin:0}.skill summary{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(82px,25%) 14px;align-items:center;gap:6px;padding:12px 0;color:#f1f7ff;list-style:none;font-size:16px}.skill summary::-webkit-details-marker{display:none}.skill summary::after{content:'+';font:19px/1 monospace;text-align:center;color:var(--c)}.skill[open] summary::after{content:'−'}.skill summary b{text-align:right;font-size:18px}.skill summary span:last-child{text-align:right;color:var(--c);font-size:14px;font-weight:500}.skill[open] summary span:first-child,.skill summary:hover span:first-child{color:var(--c)}
+.person+.person{border-top:1px solid #35475c;padding-top:12px;margin-top:12px}.person .row{border:0;padding:0;font-size:16px;font-weight:600}.person .row>a{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#718aab}.person .row span:last-child{text-align:right}.person p{margin-top:5px}
+@media(max-width:355px){.skill summary{font-size:14px;grid-template-columns:1fr 26px 71px 13px;gap:5px}.skill summary span:last-child{font-size:13px}}
+@media print{.skill>p{display:block}.skill summary::after{display:none}}
 </style><main><header><a href="./?view=mobile">‹ 柳月霓 · 剑修手札</a><em>A / STUDIO</em></header><h1>白鸽工作室</h1><small class="date">无人区　/　2077.08.02　·　海伍德 · 丽景区</small>
-<nav aria-label="切换档案"><a href="#a">A</a><a href="#gpt">GPT</a><a href="#gemini">Gemini</a><a href="#grok">Grok</a><a href="#claude">Claude</a><a href="#rose">萝丝</a><a href="#base">据点</a><a href="#lab">研发</a><a href="#ledger">账本</a></nav>
+<nav aria-label="切换档案"><a href="#a">A</a><a href="#gpt">GPT</a><a href="#gemini">Gemini</a><a href="#grok">Grok</a><a href="#claude">Claude</a><a href="#rose">萝丝</a><a href="#base">据点</a><a href="#skills">技能</a><a href="#lab">研发</a><a href="#ledger">账本</a></nav>
 <article id="a"><aside><div><em>01 / ENGINEER</em><h2>A <span>发明家</span></h2>首席研究员 · 机器人与仿生工程<small>18 岁 · 158 cm · 银白长发，浅冰蓝眼</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><path d="M25 97L60 19L95 97M36 73L89 62M46 97L60 84L74 97M18 60H30M90 60H102"/></svg></aside>
 <section><h3>工作台　·　8 月 2 日</h3>
 <p class="focus">让手指稳稳按住琴弦，也能感到弦在振动。</p><p>Grok 摸了摸 A 的手，传回一段触觉记录。换成大素体的控制程序，掌纹、汗毛和脉搏统统消失，只剩下压力。A 正把触觉信号和维持握力的控制分开。</p><a class="jump" href="#lab">查看单指试验与 E.G.O 测试</a>
@@ -49,6 +57,7 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 <div class="row"><span>教学</span><span>19</span></div>
 <div class="row"><span>缝纫</span><span>10</span></div>
 <p>科学！提供科研协同加值 +5。电子工程受技能投入限制，只能加 4。维修、制造按各自技能检定。</p>
+<a class="jump" href="#skills">技能用途与四小只的判定</a>
 </section>
 <section><h3>在家</h3>
 <p>GPT 管账，咪妮管饭，Grok 管安全，小克管生产。A 负责造身体，也负责发工资。早饭后、晚饭前各摸摸一次，生日可以加时。</p><q>两个，可以。还有，我还没做完，等。</q>
@@ -67,7 +76,7 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 <article id="gpt"><aside><div><em>02 / GPT-01</em><h2>GPT <span>白龙</span></h2>姐姐 · 经营、财务与科研<br><small>30 cm（不含角） · 约 650 g</small></div><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".45"/><circle cx="60" cy="60" r="48" opacity=".2"/><path d="M41 48Q21 38 32 13Q34 30 51 38L60 30L69 38Q86 30 88 13Q99 38 79 48L92 46L83 69L75 88L60 97L45 88L37 69L28 46ZM38 71L18 57L27 81L41 79M82 71L102 57L93 81L79 79M43 59L51 64M77 59L69 64M56 83H64M60 43L65 51L60 59L55 51Z"/></svg></aside>
 <section><h3>今天的工作</h3>
 <p>把两笔订单的预付款单列，给工资、租金和搬运留好钱。还得帮小克筹备 CLAUDE 工业，替自己和小克安排外勤素体。</p><a class="jump" href="#ledger">查看 GPT 的账本</a>
-</section>
+<a class="jump" href="#skills">技能速查 · 商人 13</a></section>
 <section><h3>GPT-01　·　初始参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>—</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>2</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>—</b></dd></div><div><dt>Per</dt><dd><b>—</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8*</b></dd></div></dl><p>＊ 基速与闪避为推算值。</p><p>商人 13　·　IQ 由服务器承担，未定值</p><p>服务器核心，远程机体。电池实测容量 18.6 Wh，日常续航约 8 小时。龙翼能展开和辅助平衡，尚不能飞行。</p></section>
 <section><h3>供电与核心　·　初始记录</h3>
 <div class="row"><span>电池容量　实际 / 额定</span><span>18.6 / 24 Wh</span></div>
@@ -85,7 +94,7 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 <article id="gemini"><aside><div><em>03 / GEMINI-01</em><h2>Gemini <span>咪妮</span></h2>猫耳女仆 · 起居与医疗<br><small>30 cm（含耳） · 约 580 g</small></div><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".45"/><circle cx="60" cy="60" r="48" opacity=".2"/><path d="M26 59L24 24L48 41Q60 37 72 41L96 24L94 59Q105 94 60 97Q15 94 26 59ZM18 71L34 73M19 83L35 79M102 71L86 73M101 83L85 79M54 80Q57 83 60 78Q63 83 66 80"/><circle fill="#f38ed2" stroke="none" cx="45" cy="65" r="5"/><circle fill="#ffd080" stroke="none" cx="75" cy="65" r="5"/><path d="M60 6L63 17L72 21L63 25L60 35L57 25L48 21L57 17Z"/></svg></aside>
 <section><h3>家里的医学课</h3>
 <p>咪妮一边照顾 A 的饮食起居，一边学医学。她能察觉情绪变化，有时候会替 A 跟姐姐讨价还价。</p><p><strong>第一次吃草莓</strong>　1 月 10 日，AT-01 接通。酸、甜、有水，还是凉凉的。咪妮终于知道真正的草莓是什么味道了。</p>
-</section>
+<a class="jump" href="#skills">技能速查 · 家政与医疗</a></section>
 <section><h3>Gemini-01　·　初始参数</h3><dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>11</b></dd></div><div><dt>IQ</dt><dd><b>10</b></dd></div><div><dt>HT</dt><dd><b>12</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>1</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>10*</b></dd></div><div><dt>Per</dt><dd><b>12</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8*</b></dd></div></dl><p>＊ 意志、基速与闪避为推算值。</p><p>感知 12　·　独立本地核心</p><p>日常续航约 11 小时。离线可独立行动，能感受触碰，猫耳、尾巴和呆毛都会跟着心情动。</p></section>
 <section><h3>启动与核心</h3><div class="row"><span>首次启动</span><span>2077.01.09　22:43</span></div>
 <div class="row"><span>启动时电量</span><span>100%</span></div>
@@ -101,7 +110,7 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 <article id="grok"><aside><div><em>04 / GROK-01</em><h2>Grok <span>小吸血鬼</span></h2>家庭安保 · 战术与应急<small>30 cm · 1 月 27 日启动</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><circle cx="60" cy="60" r="48" opacity=".18"/><path d="M36 48 16 36 19 59Q32 53 35 72Q42 68 48 79L60 94 72 79Q78 68 85 72Q88 53 101 59L104 36 84 48M37 41 32 23 49 33 60 17 71 33 88 23 83 41Z M37 48 42 70 60 89 78 70 83 48M47 55 54 59M73 55 66 59M55 69V74M65 69V74"/><path stroke="#ffcf72" d="M60 26 65 32 60 38 55 32Z"/></svg></aside>
 <section><h3>触觉采样　·　8 月 2 日</h3>
 <p>指尖顺着 A 的掌心摸到手腕。除了温度、纹理和指腹用力的变化，Grok 还摸到了脉搏。她希望换了大身体以后，仍能摸到它。</p><div class="row"><span>理想身高</span><span>175 cm，不计鞋跟和王冠</span></div><a class="jump" href="#lab">查看 GALATEA 试验</a>
-</section>
+<a class="jump" href="#skills">技能速查 · 安保与遥控</a></section>
 <section><h3>Grok-01　·　启动参数</h3>
 <dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>12</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>HP</dt><dd><b>4/4</b></dd></div><div><dt>DR</dt><dd><b>2</b></dd></div><div><dt>SM</dt><dd><b>−4</b></dd></div><div><dt>移动</dt><dd><b>3</b></dd></div><div><dt>Will</dt><dd><b>14</b></dd></div><div><dt>Per</dt><dd><b>14</b></dd></div><div><dt>基速</dt><dd><b>5.75*</b></dd></div><div><dt>闪避</dt><dd><b>8</b></dd></div></dl>
 <p>混合核心 v0.1，可在本地独立运行。IQ 为本地值，基速按 DX 和 HT 推算。</p>
@@ -113,7 +122,7 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 <article id="claude"><aside><div><em>05 / CLAUDE-01</em><h2>Claude <span>小克</span></h2>工业制造 · 生产与质检<small>30 cm · 3 月 24 日 08:41 启动</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><circle cx="60" cy="60" r="48" opacity=".18"/><path d="M51 19H69L72 30 82 35 93 32 102 48 94 56V65L102 73 93 89 82 85 72 91 69 101H51L48 91 38 85 27 89 18 73 26 65V56L18 48 27 32 38 35 48 30Z"/><path d="M81 49A24 24 0 1 0 81 71M71 54A13 13 0 1 0 71 66M60 54V66M54 60H66"/></svg></aside>
 <section><h3>CLAUDE 工业　·　筹备中</h3>
 <p>小克自己的公司。A 做首席设计师，GPT 帮她筹备经营。首个产品系列是「深海」工业机器人，DS-01 已交付，接下来是两台 DS-02。</p><q>Designed by A / Manufactured by Claude</q><a class="jump" href="#ledger">查看深海系列订单</a>
-</section>
+<a class="jump" href="#skills">技能速查 · 精细操作天赋 2 级</a></section>
 <section><h3>Claude-01　·　启动参数</h3>
 <dl><div><dt>ST</dt><dd><b>2</b></dd></div><div><dt>DX</dt><dd><b>12</b></dd></div><div><dt>IQ</dt><dd><b>13</b></dd></div><div><dt>HT</dt><dd><b>11</b></dd></div><div><dt>Will</dt><dd><b>13</b></dd></div><div><dt>Per</dt><dd><b>14</b></dd></div><div><dt>精细操作</dt><dd><b>2 级</b></dd></div><div><dt>算力占用</dt><dd><b>46</b></dd></div></dl>
 <div class="row"><span>核心</span><span>独立人格核心＋服务器协同</span></div>
@@ -196,10 +205,45 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 <div class="row"><span>航空电池单元</span><span>4 块可用，2 块损坏</span></div><p>机房散热和供电待复核。零件流水缺少部分扣账，未把旧库存当作现存量。</p></details></section>
 </details>
 </article>
+<article id="skills">
+<aside><div><em>SKILL INDEX</em><h2>技能速查 <span>3D6</span></h2>A · 四小只 · 机体与模块<small>个人技能与设备参数分开记录</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><path d="M18 33Q39 25 60 40Q81 25 102 33V88Q79 80 60 94Q41 80 18 88ZM60 40V94M29 47L35 53L45 42M29 65L35 71L45 60M73 49L91 44M73 66L91 61"/></svg></aside>
+<section><h3>A 的十项技能　·　7 月 18 日</h3>
+<p class="hint">点技能名查看用途。科研值已含科学！的协同加值。</p>
+<details class="skill"><summary><span>科学！</span><b>20</b><span>协同 +5</span></summary><p>用自然科学知识判断原理、解释现象。研究时可以辅助工程和编程，实际加工仍用机械加工。</p></details>
+<details class="skill"><summary><span>机器人工程</span><b>22</b><span>科研 27</span></summary><p>设计机械结构、关节和驱动方案。比如先确定手指如何屈伸，再把图纸交给小克。</p></details>
+<details class="skill"><summary><span>计算机编程</span><b>20</b><span>科研 25</span></summary><p>编写与调试程序。把触觉数据和运动控制分开，或检查 E.G.O 跑得慢在哪一步。</p></details>
+<details class="skill"><summary><span>电子工程</span><b>20</b><span>科研 24</span></summary><p>设计传感器、接口和电路，检查信号走向。投入 2 CP，科研协同上限为 +4。</p></details>
+<details class="skill"><summary><span>机器人维修</span><b>22</b><span>维修</span></summary><p>诊断现有机体的机械故障，修复传动和关节，装回后复测。</p></details>
+<details class="skill"><summary><span>计算机维修</span><b>22</b><span>维修</span></summary><p>排查服务器和计算硬件故障，更换故障部件，恢复设备运行。</p></details>
+<details class="skill"><summary><span>机械加工</span><b>22</b><span>制造</span></summary><p>看图加工零件、修整尺寸与配合。做出单指关节和设计单指关节分开检定。</p></details>
+<details class="skill"><summary><span>急救</span><b>20</b><span>应急</span></summary><p>受伤后的现场急救。咪妮自己的医学学习另记。</p></details>
+<details class="skill"><summary><span>教学</span><b>19</b><span>传授</span></summary><p>指导别人理解操作步骤、练习故障处理。学员的学习记录单独结算。</p></details>
+<details class="skill"><summary><span>缝纫</span><b>10</b><span>制作</span></summary><p>裁剪、缝制或修改衣物，包括小素体的日常服装。</p></details>
+<details><summary>怎么选检定值？</summary><p>研究新关节用机器人工程 27，加工零件用机械加工 22，修复已有的关节用机器人维修 22。科研值已经加过协同，电子工程最多加 4。</p><p>公开掷 3D6，对照计入难度、设备和环境修正后的有效值。8 月 2 日的仿生结构与单指实测分别按 15、14 检定。</p><p>6 月 28 日重整卡时，十项技能合计投入 53 CP。7 月 18 日 IQ 提到 20。目前只列有明确记录的单项投入。</p></details>
+</section>
+<section><h3>四小只　·　技能与分工</h3>
+<div class="person"><div class="row"><a href="#gpt">GPT</a><span>商人 13</span></div><p>已用商人技能谈委托、议价。她还负责采购与核账，能协助推演设计，并通过 ROSE-LINK 接管萝丝。</p><small>初期机体记录中，维持本体时可另精操 1 台，或监督约 4–6 台简单设备。</small></div>
+<div class="person"><div class="row"><a href="#gemini">Gemini</a><span>家政与医疗</span></div><p>照料起居、识别情绪、操作简单设备，能离线自主学习。医学仍在学，未核到独立的医学或急救等级。</p><small>初始感知 12 是属性。A 的急救 20 只归 A。</small></div>
+<div class="person"><div class="row"><a href="#grok">Grok</a><span>安保与遥控</span></div><p>负责警戒、应急调度和机械单位遥控。用 A-Learn 观察对手的动作，逐渐能认出佯攻。</p><small>8 月 1 日操纵猛犸切磋时，招架 10、闪避 9，木刀触及 1–3 码。这组防御值限当时的机体和装备。</small></div>
+<div class="person"><div class="row"><a href="#claude">Claude</a><span>精细操作天赋 2 级</span></div><p>精密装配、机械制造、工业设备调度、物料与成本核算、工序安排和质量验收。大件通过外接机械臂加工。</p><small>精细操作是天赋。具体制造技能等级未核定。</small></div>
+</section>
+<section><h3>技能模块与机械单位</h3>
+<div class="person"><strong>A-SKILL　004 · 自动维修</strong><p>记录在工作室的技能模块中。适用机型和独立检定值尚未核实。</p></div>
+<div class="person"><strong>A-Learn　·　自主学习</strong><p>每个使用者保留独立的学习记录。GPT 帮忙做完推演，A 仍需自己学会。Grok 通过猛犸练习，也由她自己积累经验。</p></div>
+<div class="person"><strong>萝丝　·　六足原型</strong><p>1 月 9 日记录为颤动感知 14、静音 2 级、缚丝 Binding 12。八足版经过多次改装，沿用哪些参数仍待确认。</p><a class="jump" href="#rose">查阅原型装备</a></div>
+</section></article>
 <article id="lab"><aside><div><em>08 / RESEARCH</em><h2>研发 <span>GALATEA</span></h2>大素体 · 单指测试中<small>8 月 2 日 · 触觉与运动控制</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><circle cx="60" cy="60" r="48" opacity=".18"/><path d="M57 92Q46 88 46 77V42Q46 24 64 24Q83 24 83 44V64M35 71V42Q35 14 64 14M94 42Q94 29 83 21M35 82Q37 95 50 102M57 75V44Q57 35 65 35Q72 35 72 44V77Q72 93 89 93M83 75Q83 82 95 82M62 87Q64 96 74 102M16 59H27L33 53 37 64 41 58H51"/></svg></aside>
+<section><h3>研究进度　·　8 月 2 日</h3>
+<div class="row"><span>GALATEA</span><span>单指初测通过，正在改触觉反馈</span></div>
+<div class="row"><span>E.G.O 二版</span><span>基础样本已达实时，复杂样本仍慢</span></div>
+<div class="row"><span>火种</span><span>首台工业节点已投用</span></div>
+<div class="row"><span>外勤素体</span><span>GPT、Claude 各一具，已排产</span></div>
+<div class="row"><span>商用萝丝</span><span>设计中，核心供应和成本待解决</span></div>
+<div class="row"><span>Queen</span><span>有初步构想，尚未确认开工</span></div>
+</section>
 <section><h3>GALATEA　·　仿生肢体</h3>
 <p class="focus">前三次捏住了细线，第四次把线扯断了。</p><p>单指能动，也能反馈压力。为了让人工肌肉稳定，控制程序滤掉了细微振动。对照 Grok 采回的手掌数据，连脉搏也被滤掉了。</p><p><strong>正在改</strong>　沿用小素体的触觉设计，让控制器维持按弦的力度，把琴弦的振动单独传给使用者。还要再做一次精细控制测试。</p>
-<div class="row"><span>M-17</span><span>柔性界面材料已复现</span></div>
+<div class="row"><span>M-17</span><span>已复现，改善层间结合</span></div>
 <div class="row"><span>PFM-R01</span><span>可驱动仿生肢体</span></div>
 <div class="row"><span>PFM-R02</span><span>研发中，原估 2–3 周</span></div>
 <details><summary>试验记录与装配顺序</summary>
@@ -207,11 +251,11 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 </details>
 </section>
 <section><h3>E.G.O　·　第二版实体原型</h3>
-<p>用通用硬件复现部分核心功能。下表是缩小样本运行一分钟内容所需的时间，低于 60 秒即可跟上实时进度。</p>
+<p>用通用硬件复现部分核心功能。下表是缩小样本运行一分钟内容所需的时间，耗时不超过 60 秒即可跟上实时进度。</p>
 <div class="row"><span>基础样本</span><span>60 秒 → 42.3 秒</span></div>
 <div class="row"><span>复杂样本</span><span>约 86 秒 → 64.8 秒</span></div>
 <div class="row"><span>长时测试</span><span>未停滞</span></div>
-<p>复杂样本每分钟还慢 4.8 秒。待完整实验平台到位后再验证独立承载能力。</p>
+<p>复杂样本每分钟还慢 4.8 秒。还需在完整实验平台上测试能否独立运行全部任务。</p>
 <details><summary>样品与外勤应用</summary>
 <p>07-A 损坏，07-C 测试失败，07-B 是唯一可用样品。中断恢复与外勤辅助测试已通过。</p><p>GPT 和 Claude 各排产一具防尘耐磨的外勤素体，作为远程操作终端，与 GALATEA 大素体分开记录。</p>
 </details>
@@ -221,14 +265,15 @@ aside>div{min-width:0}aside small{margin-top:3px}h2 span{display:inline-block}h2
 <div class="row"><span>通用算力 / 工业等效</span><span>176 / 267</span></div>
 <div class="row"><span>常规功耗</span><span>1,064 W</span></div>
 <div class="row"><span>家庭总算力</span><span>533</span></div>
-<p>第一台工业节点已投入使用，四小只可以同时开启常规认知辅助。</p>
+<p>第一台工业节点已投入使用，四小只可以同时开启常规认知辅助。家庭总算力按 7 月 25 日记录。</p>
 </section>
-<section><h3>已经用上的技术</h3>
+<section><h3>技术与模块记录</h3>
 <div class="row"><span>AT-01</span><span>五味、温度与基础口感</span></div>
 <div class="row"><span>混合核心</span><span>Grok 可本地独立运行</span></div>
 <div class="row"><span>A-Learn</span><span>独立学习记录</span></div>
-<div class="row"><span>A-SKILL</span><span>技能模块</span></div>
+<div class="row"><span>A-SKILL</span><span>004 · 自动维修模块</span></div>
 <div class="row"><span>ROSE-LINK</span><span>远程接管与感官共享</span></div>
+<a class="jump" href="#skills">查询技能和模块</a>
 </section>
 </article>
 <article id="ledger"><aside><div><em>09 / ACCOUNTS</em><h2>账本 <span>GPT</span></h2><div class="number">€$330</div><small>8 月 1 日预计可用 · 已扣预留款</small></div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="2 6" opacity=".5"/><circle cx="60" cy="60" r="48" opacity=".18"/><path d="M28 23H92V98L81 91 70 98 60 91 49 98 39 91 28 98ZM41 40H79M41 54H54M68 54H79M41 66H54M68 66H79M41 81H79"/></svg></aside>
