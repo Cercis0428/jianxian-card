@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18141b"><title>印记城 · Grok 与亲卫 | 跑团手札</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e8c284;--ink:#faf1e4;--soft:#c5b9bb;--red:#ff98a0;--rule:#493842;--paper:#211b24;--text:#e7dfe0;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+body{margin:0;background:radial-gradient(ellipse at top,#301e2d 0,transparent 720px),#100e14;color:var(--text);font:16px/1.68 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(930px,94%);margin:auto;padding:7px 0 64px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+header{padding:28px clamp(23px,4vw,45px) 30px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#241622,#522439 75%,#351c2d);border:1px solid #78574d;margin-top:16px;color:var(--ink)}
+header:after{content:"";position:absolute;inset:6px;box-shadow:inset 0 0 0 1px #dbad7245;z-index:-1;pointer-events:none}
+.seal{position:absolute;right:0;top:50%;transform:translate(0,-50%);width:39%;aspect-ratio:1;display:grid;place-items:center;z-index:-1}
+.rose{position:absolute;width:104%;color:#ecbd75;opacity:.28}
+.seal>svg+svg{width:46%;height:auto;filter:drop-shadow(0 2px 9px #110b10aa)}
+.meta{font-size:14px;color:#eed19e;letter-spacing:.075em}
+h1,h2,p,dl,dd{margin:0}
+h1{font-family:Georgia,var(--serif);font-size:clamp(50px,7vw,76px);line-height:1.13;margin:9px 0;color:#fff3df;display:flex;align-items:baseline;gap:22px}
+h1 span{font:600 clamp(20px,3vw,28px)/1.4 var(--serif);letter-spacing:.1em}
+.lineage{font-size:14px;color:#dfccd2;margin-bottom:3px}
+.vow{letter-spacing:.04em}.vow i{font-style:normal;color:#c18f6e;margin:0 4px}
+.progress{display:flex;gap:24px;width:min(59%,430px);margin-top:23px;font-size:14px;color:#f6e8d7}
+.progress>div{flex:1}
+.progress b{margin-right:11px;color:var(--gold);font-size:14px}
+.progress span{display:block;height:5px;background:#c75b6e;margin-top:8px;border-radius:1px}
+.progress .milebar{background:linear-gradient(90deg,#e3b46d 40%,#ffffff25 40%)}
+nav{display:flex;position:sticky;top:0;z-index:5;background:#18131b;border-bottom:1px solid #735440;box-shadow:0 5px 9px #0b070c42}
+nav a{flex:1;text-align:center;min-height:49px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:550;padding:10px 0;color:#d0bcc4}
+nav small{font:italic 15px Georgia,serif}
+nav a[aria-current],nav a:hover{background:linear-gradient(transparent,#51243590);color:#f7cf8c;box-shadow:inset 0 -3px #d7ac75}
+section,details{scroll-margin-top:64px}
+section{min-height:55vh}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.duo>div{min-width:0}
+h2{font:700 21px/1.55 var(--serif);display:flex;gap:12px;align-items:center;color:var(--ink);margin:27px 0 14px;letter-spacing:.06em}
+h2 svg{color:var(--gold)}
+dl{display:grid;text-align:center;line-height:1.4}
+dt{font-size:13px;color:var(--soft)}
+dd{font-size:20px;color:var(--ink);font-weight:600;margin-top:4px}
+dd small{display:block;font-size:14px;color:var(--gold);font-weight:400}
+.stats{grid-template-columns:repeat(6,1fr);background:linear-gradient(115deg,#30232c,#221b25);padding:14px 0;border:1px solid var(--rule)}
+.stats div+div{border-left:1px solid var(--rule)}
+.four{grid-template-columns:repeat(4,1fr)}
+.three{grid-template-columns:repeat(3,1fr)}
+.defense{grid-template-columns:repeat(2,1fr);padding-bottom:15px}
+.four,.three{padding:15px 0 12px;border-bottom:1px solid var(--rule)}
+.duo .four{padding-top:14px}
+.minor,.muted,.note{font-size:14px;color:var(--soft)}
+.minor{margin:10px 1px 16px}
+.attack,.action,.bless,.terms{padding:13px 17px;background:#c0859120;border-left:2px solid #a56870;font-size:15px;line-height:1.9}
+.bless{list-style:none;margin:16px 0;padding:10px 15px}
+.bless li{margin:5px 0}
+b,strong{font-weight:600;color:var(--gold)}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;color:var(--ink);font-weight:570;display:flex;align-items:center;gap:12px;padding:14px 15px;line-height:1.55}
+summary::-webkit-details-marker{display:none}
+summary::after{display:block;content:'';height:8px;width:8px;flex:none;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);margin:-3px 3px 0 auto;transform:rotate(45deg)}
+details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+summary:hover,details[open]>summary{background:#e6c9a409;color:var(--gold)}
+details[open]{background:var(--paper)}
+.body{padding:2px 18px 17px;overflow-wrap:anywhere}
+.body p,.body li{margin:11px 0 0}
+.body ul{list-style:disc;padding-left:22px}
+li::marker{color:#bb955d}
+.scroll{width:100%;overflow:auto;margin-top:13px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid #483540}
+th{font-weight:550}
+thead th{font-size:14px;color:var(--gold);background:#ffffff09}
+tbody tr:nth-child(even){background:#ffffff03}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+.next,footer,.guardhead,.totals,.role,.pdf{display:flex;align-items:center;justify-content:space-between}
+.next{color:var(--gold);margin-top:24px;padding:12px 17px;border:1px solid #805e4d;font-weight:550;background:#221a20}
+.next span{font-size:21px}
+.next:hover,.pdf:hover{background:#482933;color:#ffe6bb}
+footer{color:#c0b3b6;font-size:14px;margin-top:33px;padding:15px 0;border-top:1px solid var(--rule)}
+footer>span{font:600 15px var(--serif);color:var(--gold);letter-spacing:.15em}
+footer a{padding:8px}
+.guardhead{margin:24px 0 15px}
+.guardhead h2{margin:0}
+.pdf{gap:6px;font-size:14px;padding:9px 13px;border:1px solid #896744;color:var(--gold)}
+.totals{justify-content:flex-start;gap:0;font-size:17px}
+.totals>*+*{border-left:1px solid #695558;padding-left:15px;margin-left:15px}
+.unit{--tone:#d0b4f4}
+.unit.sky{--tone:#9ad8ee}.unit.ruby{--tone:#fb9d9b}.unit.jade{--tone:#88d6b1}.unit.amber{--tone:#f0bb82}
+.unit summary{gap:16px}
+.unit .number{font:italic 21px Georgia,serif;color:var(--tone)}
+.unit summary b{color:var(--ink);font:700 19px/1.6 var(--serif)}
+.unit[open] summary b,.unit[open] .hits{color:var(--tone)}
+.unit summary small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.unit .hits{margin-left:auto;font-size:17px;text-align:right;white-space:nowrap}
+.unit summary:after{margin-left:6px;border-color:var(--tone)}
+.unit .role{margin-top:10px;gap:8px;flex-wrap:wrap;font-size:15px}
+.unit .role b,.unit strong,.unit thead th{color:var(--tone)}
+.unit .role span{color:var(--soft);font-size:14px}
+.unit .stats{padding:10px 0}
+.unit .defense{padding-top:13px}
+.unit .action{border-color:var(--tone)}
+.note{border-top:1px solid var(--rule);padding-top:10px}
+.terms p{display:flex;align-items:baseline;gap:17px}
+.terms b{white-space:nowrap}
+.terms p+p{margin-top:14px}
+@media(max-width:800px){.duo{grid-template-columns:1fr;gap:0}.progress{width:65%}.progress>div{white-space:nowrap}.seal{right:-3%}}
+@media(max-width:600px){
+main{padding-top:0}body{font-size:15px}
+header{padding:20px 18px 22px;margin-top:11px}
+.seal{width:45%;right:-4%;top:33%}
+.seal>svg+svg{width:52%}
+.meta{font-size:12px;letter-spacing:0}
+h1{display:block;font-size:46px;margin:7px 0 4px}
+h1 span{display:block;font-size:21px;margin:3px 0}
+.lineage{font-size:13px;margin:6px 0}
+.vow{font-size:14px;letter-spacing:0}
+.progress{width:100%;margin-top:14px;gap:16px;font-size:13px}
+.progress b{font-size:13px;margin-right:6px}
+nav a{font-size:15px}
+h2{font-size:19px;gap:8px;margin:22px 0 12px}
+summary{padding:14px 8px}
+.body{padding:2px 10px 14px}
+dd{font-size:18px}
+table{font-size:14px}
+th,td{padding:7px 4px}
+.unit summary{gap:10px;padding:12px 6px}
+.unit summary b{font-size:17px}
+.unit .number{font-size:16px}
+.unit .hits{font-size:15px}
+.unit summary small{font-size:12px}
+.unit .defense dt{font-size:12px}
+.pdf{padding:9px 8px;font-size:13px}
+.totals{font-size:15px}
+.attack,.action,.bless,.terms{padding:10px 12px}
+.terms p{display:block}.terms b{display:block}
+}
+@media(max-width:360px){.unit .number,.guardhead h2 svg,.vow i{display:none}.vow{font-size:13px}.progress,.progress b{font-size:12px}.progress{gap:9px}.meta{font-size:11px}.unit summary{gap:5px}.unit summary b{font-size:16px}footer a{padding:4px}table{font-size:13px}td,th{padding:6px 2px}}
+
+.trpg-worlds{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;margin:0 0 11px;padding:0;border:0;border-bottom:1px solid var(--ruler);font:500 15px/1.45 system-ui,sans-serif;letter-spacing:0}
+.trpg-worlds a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:5px;position:relative;white-space:nowrap;color:var(--ink);padding:12px 0;text-decoration:none;min-height:45px;box-sizing:border-box}
+.trpg-worlds a[aria-current],.trpg-worlds a:hover,.trpg-worlds a:focus-visible{color:var(--selected)}
+.trpg-worlds a[aria-current]{font-weight:700}
+.trpg-worlds a[aria-current]::after{content:"";position:absolute;bottom:-1px;left:10%;width:80%;height:2px;background:var(--selected)}
+.trpg-worlds span{font:inherit;color:inherit;font-size:13px;letter-spacing:0}
+@media(max-width:545px){.trpg-worlds span{display:none}.trpg-worlds{font-size:14px}.trpg-worlds a{gap:4px}}
+@media(max-width:355px){.trpg-worlds svg{display:none}}
+@media print{.trpg-worlds{display:none}}</style></head>
+<body><main>
+<div class="trpg-worlds" role="navigation" aria-label="跑团专栏" style="--ink:#d5c7c1;--selected:#f1cd91;--ruler:#584342;"><a href="./?view=mobile"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 9 15m-4-3 7 7M8 13 17 3l4-1-1 5-9 9M3 18l3 3"/></svg>剑修手札<span> · 柳月霓</span></a><a href="./white-dove.html"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 6 12 10 3 4l1 7 7 4 9-5M5 16l6 4 7-4"/></svg>白鸽工作室<span> · 无人区</span></a><a href="./sigil.html" aria-current="page"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m3 5 5 5 4-7 4 7 5-5-2 11H5zM6 20h12"/></svg>印记城<span> · Grok</span></a></div>
+<header>
+ <div class="seal"><svg class="rose" viewBox="0 0 320 320" fill="none" aria-hidden="true" stroke="currentColor"><circle cx="160" cy="160" r="152"/><circle cx="160" cy="160" r="136"/><path d="M160 12V24" transform="rotate(0 160 160)"/><path d="M160 12V18" transform="rotate(5 160 160)"/><path d="M160 12V18" transform="rotate(10 160 160)"/><path d="M160 12V18" transform="rotate(15 160 160)"/><path d="M160 12V18" transform="rotate(20 160 160)"/><path d="M160 12V18" transform="rotate(25 160 160)"/><path d="M160 12V24" transform="rotate(30 160 160)"/><path d="M160 12V18" transform="rotate(35 160 160)"/><path d="M160 12V18" transform="rotate(40 160 160)"/><path d="M160 12V18" transform="rotate(45 160 160)"/><path d="M160 12V18" transform="rotate(50 160 160)"/><path d="M160 12V18" transform="rotate(55 160 160)"/><path d="M160 12V24" transform="rotate(60 160 160)"/><path d="M160 12V18" transform="rotate(65 160 160)"/><path d="M160 12V18" transform="rotate(70 160 160)"/><path d="M160 12V18" transform="rotate(75 160 160)"/><path d="M160 12V18" transform="rotate(80 160 160)"/><path d="M160 12V18" transform="rotate(85 160 160)"/><path d="M160 12V24" transform="rotate(90 160 160)"/><path d="M160 12V18" transform="rotate(95 160 160)"/><path d="M160 12V18" transform="rotate(100 160 160)"/><path d="M160 12V18" transform="rotate(105 160 160)"/><path d="M160 12V18" transform="rotate(110 160 160)"/><path d="M160 12V18" transform="rotate(115 160 160)"/><path d="M160 12V24" transform="rotate(120 160 160)"/><path d="M160 12V18" transform="rotate(125 160 160)"/><path d="M160 12V18" transform="rotate(130 160 160)"/><path d="M160 12V18" transform="rotate(135 160 160)"/><path d="M160 12V18" transform="rotate(140 160 160)"/><path d="M160 12V18" transform="rotate(145 160 160)"/><path d="M160 12V24" transform="rotate(150 160 160)"/><path d="M160 12V18" transform="rotate(155 160 160)"/><path d="M160 12V18" transform="rotate(160 160 160)"/><path d="M160 12V18" transform="rotate(165 160 160)"/><path d="M160 12V18" transform="rotate(170 160 160)"/><path d="M160 12V18" transform="rotate(175 160 160)"/><path d="M160 12V24" transform="rotate(180 160 160)"/><path d="M160 12V18" transform="rotate(185 160 160)"/><path d="M160 12V18" transform="rotate(190 160 160)"/><path d="M160 12V18" transform="rotate(195 160 160)"/><path d="M160 12V18" transform="rotate(200 160 160)"/><path d="M160 12V18" transform="rotate(205 160 160)"/><path d="M160 12V24" transform="rotate(210 160 160)"/><path d="M160 12V18" transform="rotate(215 160 160)"/><path d="M160 12V18" transform="rotate(220 160 160)"/><path d="M160 12V18" transform="rotate(225 160 160)"/><path d="M160 12V18" transform="rotate(230 160 160)"/><path d="M160 12V18" transform="rotate(235 160 160)"/><path d="M160 12V24" transform="rotate(240 160 160)"/><path d="M160 12V18" transform="rotate(245 160 160)"/><path d="M160 12V18" transform="rotate(250 160 160)"/><path d="M160 12V18" transform="rotate(255 160 160)"/><path d="M160 12V18" transform="rotate(260 160 160)"/><path d="M160 12V18" transform="rotate(265 160 160)"/><path d="M160 12V24" transform="rotate(270 160 160)"/><path d="M160 12V18" transform="rotate(275 160 160)"/><path d="M160 12V18" transform="rotate(280 160 160)"/><path d="M160 12V18" transform="rotate(285 160 160)"/><path d="M160 12V18" transform="rotate(290 160 160)"/><path d="M160 12V18" transform="rotate(295 160 160)"/><path d="M160 12V24" transform="rotate(300 160 160)"/><path d="M160 12V18" transform="rotate(305 160 160)"/><path d="M160 12V18" transform="rotate(310 160 160)"/><path d="M160 12V18" transform="rotate(315 160 160)"/><path d="M160 12V18" transform="rotate(320 160 160)"/><path d="M160 12V18" transform="rotate(325 160 160)"/><path d="M160 12V24" transform="rotate(330 160 160)"/><path d="M160 12V18" transform="rotate(335 160 160)"/><path d="M160 12V18" transform="rotate(340 160 160)"/><path d="M160 12V18" transform="rotate(345 160 160)"/><path d="M160 12V18" transform="rotate(350 160 160)"/><path d="M160 12V18" transform="rotate(355 160 160)"/><circle cx="160" cy="160" r="108"/><path d="M160 24 296 160 160 296 24 160Z M64 64H256V256H64Z M160 24 277 228 43 228Z M160 296 277 92 43 92Z"/><circle cx="160" cy="160" r="100"/></svg><svg width="78" height="88" viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#e0bf83"><path stroke-width="1.6" d="M50 2L94 19V57 Q94 86 50 106 Q6 86 6 57V19Z"/>
+<path stroke-width=".8" d="M50 6L90 22V56 Q90 83 50 102 Q10 83 10 56V22Z"/>
+<path stroke-width="2.3" d="M19 30L74 86M81 30L26 86"/><path fill="#e0bf83" d="M19 30Q40 30 46 43Q38 37 19 36Z M81 30Q60 30 54 43Q62 37 81 36Z"/>
+<path fill="#dfbe82" d="M36 18L44 24L50 13L56 24L64 18L60 30H40Z"/><path stroke-width="2" d="M40 34H60"/>
+<circle cx="50" cy="62" r="19" fill="#341927" stroke-width="1.5"/>
+<path fill="#f9eaca" stroke="none" fill-rule="evenodd" d="M39 50H49Q62 50 62 62Q62 74 49 74H39V72H43V52H39ZM48 52V72H49Q57 72 57 62Q57 52 49 52Z"/>
+<path fill="#deb572" d="M50 86l3 4-3 4-3-4Z"/></g></svg></div>
+ <div class="meta">印记城　/　第五日下午　·　七号仓库</div>
+ <h1>Grok <span>死者的女皇</span></h1>
+ <div class="lineage">人类　·　18 岁　·　守序邪恶</div>
+ <div class="vow">死灵专精法师 7 <i>//</i> 牧师 5 / 骸骨骑士 2</div>
+ <div class="progress"><div><b>生命</b>70 / 70 HP <span class="hpbar"></span></div><div><b>7 级</b>里程碑约 40%<span class="milebar"></span></div></div>
+</header>
+<nav aria-label="印记城档案"><a href="#person">角色卡</a><a href="#guards">亲卫 <small>08</small></a><a href="#host">军团与领地</a></nav>
+<section id="person" aria-label="Grok 角色卡">
+<div class="duo"><div><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>基础属性</h2><dl class="stats"><div><dt>力量</dt><dd>11<small>+0</small></dd></div><div><dt>敏捷</dt><dd>13<small>+1</small></dd></div><div><dt>体质</dt><dd>11<small>+0</small></dd></div><div><dt>智力</dt><dd>18<small>+4</small></dd></div><div><dt>感知</dt><dd>18<small>+4</small></dd></div><div><dt>魅力</dt><dd>16<small>+3</small></dd></div></dl><dl class="four"><div><dt>先攻</dt><dd>+5</dd></div><div><dt>基础攻击</dt><dd>+5</dd></div><div><dt>速度</dt><dd>20 尺</dd></div><div><dt>前次 AC</dt><dd>18</dd></div></dl><dl class="three"><div><dt>强韧</dt><dd>+5</dd></div><div><dt>反射</dt><dd>+3</dd></div><div><dt>意志</dt><dd>+9</dd></div></dl>
+<p class="minor">基础先攻 +5。前次战斗记录为 AC 18、先攻 +6。</p>
+<p class="attack"><b>巨镰</b>　基础命中 +5　·　2d4　·　重击 ×4<br><b>骨制重甲</b>　DR 2/钝击</p></div>
+<div><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>今日法术</h2><dl class="four"><div><dt>奥术</dt><dd>CL 7</dd></div><div><dt>神术</dt><dd>CL 6</dd></div><div><dt>斥喝等级</dt><dd>7</dd></div><div><dt>驱散与斥喝</dt><dd>余 15 次</dd></div></dl>
+<ul class="bless"><li><b>神恩</b>　+1，按今日早祷结算</li><li><b>聚能神盾</b>　DR 10/邪恶</li><li><b>次级神之面容</b>　魅力 +4，火焰与寒冷抗力各 10</li></ul>
+<p class="minor">已用次级回春与黑沙术，亲卫全员满血。</p></div></div>
+<h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>角色详录</h2>
+<details>
+<summary>职业与专长</summary><div class="body">
+<p><strong>双精英 7 级</strong>　死灵专精法师 7 // 牧师 5／骸骨骑士 2。第 6 级进阶，现已获得骸骨行军与骸骨战马。升至 8 级的里程碑进度约 40%。</p>
+<ul>
+<li><strong>学派与领域</strong>　禁幻术、惑控。领域为计划、亡缚。</li>
+<li><strong>法师变体</strong>　强化亡灵取代专精额外法术位，骷髅仆从取代魔宠。</li>
+<li><strong>战士奖励专长</strong>　精通先攻、猛力攻击。</li>
+<li><strong>其他专长</strong>　法术持久、神圣超魔（持久）、远古巨人秘法、健壮、奥术施法、额外驱散。</li>
+<li><strong>健壮</strong>　按本团规则，每颗生命骰取满，再加 3＋人物 HD。</li>
+<li><strong>缺陷</strong>　个人主义者、阴魂缠身。</li>
+<li><strong>语言</strong>　通用语、龙语、炼狱语、深渊语、天界语。</li>
+</ul>
+</div></details><details>
+<summary>技能 · 70 点</summary><div class="body">
+<div class="scroll"><table>
+<thead><tr><th scope="col">技能</th><th scope="col">级数</th><th scope="col">本级新增</th><th scope="col">检定</th></tr></thead>
+<tbody>
+<tr><th scope="row">专注</th><td>10</td><td>1</td><td>＋20</td></tr>
+<tr><th scope="row">辨识法术</th><td>10</td><td>1</td><td>＋16</td></tr>
+<tr><th scope="row">知识（奥秘）</th><td>10</td><td>1</td><td>＋14</td></tr>
+<tr><th scope="row">知识（宗教）</th><td>10</td><td>1</td><td>＋14</td></tr>
+<tr><th scope="row">骑术</th><td>10</td><td>1</td><td>＋11</td></tr>
+<tr><th scope="row">知识（位面）</th><td>7</td><td>0</td><td>＋11</td></tr>
+<tr><th scope="row">手艺（制甲）</th><td>7</td><td>0</td><td>＋11</td></tr>
+<tr><th scope="row">手艺（武器制造）</th><td>6</td><td>2</td><td>＋10</td></tr>
+</tbody></table></div>
+<p>首级 28 点，之后每级 7 点。专注含「静念」＋10，辨识法术含奥秘协同＋2。武器制造已满足骸骨骑士 6 级骨制武器的技能要求。</p>
+</div></details><details>
+<summary>今日施法 · 驱散与斥喝合计剩 15 次</summary><div class="body">
+<p><strong>持久神术</strong>　按早祷时的 CL 5 结算。神恩＋1，聚能神盾提供 DR 10/邪恶，次级神之面容提供魅力＋4、火焰与寒冷抗力各 10。黑炎未持久。</p>
+<p><strong>神圣超魔</strong>　斥喝有效等级 7。面容生效后每池 18 次，已持久 3 道神术，每道消耗 7 次。每池已计入夜之杖＋4、骸骨圣徽＋2、额外驱散＋4。</p>
+<ul>
+<li><strong>本人的命令死灵</strong>　二环奥术已用 4 次，余 1 次。新施法按 CL 7 持续 7 天。</li>
+<li><strong>亡者牧杖</strong>　CL 7，单独计次。命令死灵余 1/3，操纵死尸余 0/1，活化材料照付。</li>
+<li><strong>其他已用神术</strong>　亵渎术、操纵死尸各 1 次。治疗另用一环次级回春、三环黑沙术各 1 次，八名亲卫均已满血。</li>
+</ul>
+</div></details><details>
+<summary>奥术法术书与常用神术</summary><div class="body">
+<p><strong>奥术 CL 7</strong>　最高四环。四环两术已学会，今日尚未声明准备。</p>
+<ul>
+<li><strong>一环</strong>　油腻术、魔法飞弹、克敌机先、羽落术、变巨术、护盾术、一级召唤怪物、魔法警报、燃烧之手。</li>
+<li><strong>二环</strong>　闪光尘、命令死灵、灼热射线、蛛网术。</li>
+<li><strong>三环</strong>　加速术、解除魔法、火球术、骷髅陷阱（本团规则）。</li>
+<li><strong>四环</strong>　变形术、迅捷爆发。</li>
+</ul>
+<p><strong>奥林法晶</strong>　已用 8/500 页。依次待研究任意门、次元锚、操纵死尸，每项 4 页。维斯的法术书另存。</p>
+<p><strong>神术 CL 6</strong>　最高三环。常用预兆、神恩、次级回春、神圣洞察、牛之力量、亵渎术、聚能神盾、次级神之面容、寒冰战斧、黑炎。寒冰战斧可呈巨镰外观，以移动动作切回实体武器。</p>
+</div></details><details>
+<summary>远古巨人秘法与法术防护</summary><div class="body">
+<p><strong>延长施法</strong>　原施法时间不超过一轮时，可逐次声明额外施法 1～3 轮。每多一轮，本次有效 CL＋1。默认不加时。</p>
+<p><strong>专注检定</strong>　每轮 DC＝15＋法术环位＋本次先前检定次数。不能取 10，失败失去法术。佩戴「静念」且无其他干扰时，检定最低 21，四环以内可稳定加满三轮。</p>
+<p><strong>法术耐久戒指</strong>　敌人解除或反制时视为 CL＋4。常规解消 DC 为神术 21、奥术 22，巨人秘法加满后分别为 24、25。戒指不影响实际持续时间、活化规模或自身解消检定。</p>
+</div></details><details>
+<summary>装备、法器与卷轴</summary><div class="body">
+<ul>
+<li><strong>武装</strong>　巨镰、骨制重甲（DR 2/钝击）。</li>
+<li><strong>已佩戴</strong>　交叉镰痕银质红宝石发夹「静念」、法术耐久戒指。取下发夹后专注回到＋10。</li>
+<li><strong>随身法器</strong>　亡者牧杖、夜之杖一根、骸骨圣徽、奥林法晶。</li>
+<li><strong>留存装备</strong>　防护戒指＋2、抗力法袍＋3、天生防御护符＋2、次元袋Ⅰ型、次级超魔延时权杖与强效权杖各一。留存装备的加值未计入面板。</li>
+<li><strong>卷轴各一张</strong>　任意门、石肤术、高等隐形术、解除魔法、防护能量伤害、移除诅咒。</li>
+</ul>
+</div></details>
+<a class="next" href="#guards">查看八名亲卫的战斗卡 <span>→</span></a></section>
+<section id="guards" aria-label="亲卫战斗卡">
+<div class="guardhead"><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>直属亲卫</h2><a class="pdf" href="./sigil-guards.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>亲卫战斗卡 PDF</a></div>
+<div class="totals"><b>8 名</b> <span>119 HD</span><span>1,756 / 1,756 HP</span></div>
+<p class="minor">四条龙的吐息均可用。点击姓名查看攻击与防御，距离以尺计。</p>
+<div id="roster"><details class="unit sky" id="unit-1"><summary><span class="number">01</span><span class="identity"><b>伊瑟莉娅</b><small>大型 · 青年白龙 · 活物</small></span><span class="hits">142/142<small>HP</small></span></summary><div class="body"><div class="role"><b>苍白之翼　/　女皇主骑</b><span>自愿效忠</span></div><dl class="four"><div><dt>生命骰</dt><dd>15 HD</dd></div><div><dt>先攻</dt><dd>+0</dd></div><div><dt>基础攻击</dt><dd>+15</dd></div><div><dt>擒抱</dt><dd>+23</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>23/9/23</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+12/+9/+9</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>19</dd></div><div><dt>敏捷</dt><dd>10</dd></div><div><dt>体质</dt><dd>17</dd></div><div><dt>智力</dt><dd>8</dd></div><div><dt>感知</dt><dd>11</dd></div><div><dt>魅力</dt><dd>10</dd></div></dl><p><strong>移动</strong>　陆行 60　掘地 30　游泳 60　飞行 200（劣等）<br><strong>触及</strong>　通常 5　啮咬 10</p><p class="action">全回合攻击时，啮咬一次、双爪各一次、双翼各一次、尾击一次，共六击。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+18</td><td>2d6+4</td><td>主攻击</td></tr><tr><td>双爪</td><td>+13</td><td>1d8+2</td><td>每爪一次</td></tr><tr><td>双翼</td><td>+13</td><td>1d6+2</td><td>每翼一次</td></tr><tr><td>尾击</td><td>+13</td><td>1d8+6</td><td>一次</td></tr></tbody></table></div><p><strong>寒冷吐息</strong>　40 尺锥形，5d6 寒冷伤害。反射 DC 19 成功减半。冷却 1d4 轮，当前可用。</p><p><strong>龙威</strong>　豁免 DC 17。</p><p><strong>防御</strong>　DR 5/魔法，法术抗力 16。免疫寒冷、魔法睡眠和麻痹。火焰易伤。</p><p class="note">76 岁雌性白龙，自愿效忠。左翼灼伤已愈，专属龙鞍待交付。个人财产为 30,368 gp 等值，另有原戒指。</p></div></details><details class="unit ruby" id="unit-2"><summary><span class="number">02</span><span class="identity"><b>薇尔梅莉亚</b><small>大型 · 僵尸红龙 · 亡灵</small></span><span class="hits">250/250<small>HP</small></span></summary><div class="body"><div class="role"><b>女皇直属坐骑</b><span>第 11 日上午到期</span></div><dl class="four"><div><dt>生命骰</dt><dd>13 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+13</dd></div><div><dt>擒抱</dt><dd>+26</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>16/10/15</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+8/+9/+8</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>29</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>6</dd></div></dl><p><strong>移动</strong>　陆行 40　飞行 150（笨拙）<br><strong>触及</strong>　通常 5　啮咬 10</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+21</td><td>2d6+9</td><td>主攻击</td></tr><tr><td>爪击</td><td>+16</td><td>1d8+4</td><td>单爪</td></tr><tr><td>翼击</td><td>+16</td><td>1d6+4</td><td>单翼</td></tr><tr><td>尾击</td><td>+16</td><td>1d8+13</td><td>单次</td></tr></tbody></table></div><p><strong>火焰吐息</strong>　40 尺锥形。掷 6d10 后减半，反射 DC 14 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫火焰。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">已配龙鞍。Grok 曾答应将来复活薇尔梅莉亚。</p></div></details><details class="unit sky" id="unit-3"><summary><span class="number">03</span><span class="identity"><b>青年僵尸白龙</b><small>大型 · 僵尸白龙 · 亡灵</small></span><span class="hits">288/288<small>HP</small></span></summary><div class="body"><div class="role"><b>维克托的坐骑</b><span>第 11 日上午到期</span></div><dl class="four"><div><dt>生命骰</dt><dd>15 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+15</dd></div><div><dt>擒抱</dt><dd>+25</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>17/10/16</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+9/+10/+9</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>23</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>4</dd></div></dl><p><strong>移动</strong>　陆行 60　掘地 30　游泳 60　飞行 200（笨拙）<br><strong>触及</strong>　通常 5　啮咬 10</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+20</td><td>2d6+6</td><td>主攻击</td></tr><tr><td>爪击</td><td>+15</td><td>1d8+3</td><td>单爪</td></tr><tr><td>翼击</td><td>+15</td><td>1d6+3</td><td>单翼</td></tr><tr><td>尾击</td><td>+15</td><td>1d8+9</td><td>单次</td></tr></tbody></table></div><p><strong>寒冷吐息</strong>　40 尺锥形。掷 5d6 后减半，反射 DC 14 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫寒冷。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">已配龙鞍。与伊瑟莉娅分开记录生命、吐息冷却和控制期限。</p></div></details><details class="unit lilac" id="unit-4"><summary><span class="number">04</span><span class="identity"><b>风暴巨人骷髅</b><small>超大型 · 骷髅 · 亡灵</small></span><span class="hits">199/199<small>HP</small></span></summary><div class="body"><div class="role"><b>巨剑与长弓</b><span>第 11 日上午到期</span></div><dl class="four"><div><dt>生命骰</dt><dd>19 HD</dd></div><div><dt>先攻</dt><dd>+9</dd></div><div><dt>基础攻击</dt><dd>+9</dd></div><div><dt>擒抱</dt><dd>+33</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>16/13/11</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+6/+11/+11</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>43</dd></div><div><dt>敏捷</dt><dd>20</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 50<br><strong>触及</strong>　15</p><p class="action">可全攻。用同一武器依次结算两次攻击，标准动作攻击只取第一击。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>超大型巨剑</td><td>+23/+18</td><td>4d6+24</td><td>19–20/×2</td></tr><tr><td>超大型长弓</td><td>+12/+7</td><td>3d6</td><td>×3</td></tr></tbody></table></div><p><strong>长弓</strong>　使用普通超大型长弓，伤害不加力量调整值。</p><p><strong>近战</strong>　巨剑近战触及 15 尺。两次命中分别掷伤害。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">霜牙山一战损失 102 HP。第五日下午，黑沙术第 42 轮修复完毕。</p></div></details><details class="unit lilac" id="unit-5"><summary><span class="number">05</span><span class="identity"><b>十二头骷髅蛇蜥</b><small>超大型 · 骷髅 · 亡灵</small></span><span class="hits">126/126<small>HP</small></span></summary><div class="body"><div class="role"><b>十二头齐咬</b><span>第 11 日上午到期</span></div><dl class="four"><div><dt>生命骰</dt><dd>12 HD</dd></div><div><dt>先攻</dt><dd>+8</dd></div><div><dt>基础攻击</dt><dd>+6</dd></div><div><dt>擒抱</dt><dd>+22</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>15/12/11</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+4/+8/+8</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>27</dd></div><div><dt>敏捷</dt><dd>18</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 20　游泳 20<br><strong>触及</strong>　10</p><p class="action">一次攻击动作可让十二颗头同时啮咬，每颗头单独进行攻击检定。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+12</td><td>1d10+8</td><td>每头一次，共 12 次</td></tr></tbody></table></div><p><strong>齐咬</strong>　每次命中分别结算伤害。十二头全部命中时，减伤前普通伤害合计 12d10+96。</p><p><strong>失去的能力</strong>　无精通天生武器、快速医疗和断头再生。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">黑触手造成的 7 点伤害已经修复。第五日下午，黑沙术第 3 轮恢复满血。</p></div></details><details class="unit jade" id="unit-6"><summary><span class="number">06</span><span class="identity"><b>维兰萨斯</b><small>超大型 · 成年僵尸绿龙 · 亡灵</small></span><span class="hits">383/383<small>HP</small></span></summary><div class="body"><div class="role"><b>伊瑟莉娅的坐骑</b><span>第 12 日下午到期</span></div><dl class="four"><div><dt>生命骰</dt><dd>20 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+20</dd></div><div><dt>擒抱</dt><dd>+38</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>18/9/17</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+12/+13/+12</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>31</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>10</dd></div></dl><p><strong>移动</strong>　陆行 40　游泳 40　飞行 150（笨拙）<br><strong>触及</strong>　通常 10　啮咬 15</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+28</td><td>2d8+10</td><td>主攻击</td></tr><tr><td>爪击</td><td>+23</td><td>2d6+5</td><td>单爪</td></tr><tr><td>翼击</td><td>+23</td><td>1d8+5</td><td>单翼</td></tr><tr><td>尾击</td><td>+23</td><td>2d6+15</td><td>单次</td></tr></tbody></table></div><p><strong>强酸吐息</strong>　50 尺锥形。掷 12d6 后减半，反射 DC 20 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫强酸。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">瑟兰蒂娅的次子。伊瑟莉娅出资并骑乘，控制权归 Grok。</p></div></details><details class="unit amber" id="unit-7"><summary><span class="number">07</span><span class="identity"><b>九头火蛇蜥僵尸</b><small>超大型 · 僵尸 · 亡灵</small></span><span class="hits">309/309<small>HP</small></span></summary><div class="body"><div class="role"><b>九头齐咬</b><span>第 12 日下午到期</span></div><dl class="four"><div><dt>生命骰</dt><dd>18 HD</dd></div><div><dt>先攻</dt><dd>+2</dd></div><div><dt>基础攻击</dt><dd>+9</dd></div><div><dt>擒抱</dt><dd>+25</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>24/10/22</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+6/+8/+11</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>27</dd></div><div><dt>敏捷</dt><dd>14</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 20　游泳 20<br><strong>触及</strong>　10</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。一个标准动作即可九头齐咬。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+15</td><td>1d10+8</td><td>每头一次，共 9 次</td></tr></tbody></table></div><p><strong>齐咬</strong>　九次攻击分别判定和结算。九头全部命中时，减伤前普通伤害合计 9d10+72。</p><p><strong>失去的能力</strong>　无法喷火，没有快速医疗和断头再生。</p><p><strong>防御</strong>　DR 5/挥砍。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">第五日下午于七号仓库活化。由亡者牧杖的命令死灵控制，按本团规则独立记账。</p></div></details><details class="unit lilac" id="unit-8"><summary><span class="number">08</span><span class="identity"><b>直属骷髅仆从</b><small>中型 · 人类战士骷髅 · 亡灵</small></span><span class="hits">59/59<small>HP</small></span></summary><div class="body"><div class="role"><b>死灵专精法师的独立仆从</b><span>职业能力</span></div><dl class="four"><div><dt>生命骰</dt><dd>7 HD</dd></div><div><dt>先攻</dt><dd>+8</dd></div><div><dt>基础攻击</dt><dd>+3</dd></div><div><dt>擒抱</dt><dd>+7</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>21/14/17</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+2/+6/+5</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>19</dd></div><div><dt>敏捷</dt><dd>19</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 30<br><strong>触及</strong>　5（中型常规）</p><p class="action">持重钢盾时使用弯刀。放下盾牌并空出双手后，可以双爪攻击。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>弯刀</td><td>+7</td><td>1d6+4</td><td>18–20/×2</td></tr><tr><td>双爪</td><td>+7</td><td>1d4+4</td><td>每爪一次</td></tr></tbody></table></div><p><strong>卸盾</strong>　通常 AC 从 21 降至 19。重新装备重钢盾后恢复。</p><p><strong>重制</strong>　若遭毁坏，可花费 100 gp 和 24 小时重新制作。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">随法师升至 7 HD。生命按 7d12+14 取平均后向下取整，未计祭坛加值。独立于维克托的部队。</p></div></details></div>
+<p class="minor">以上为治疗后的基础数值，未计入加速和现场亵渎光环。两支军团另计。</p>
+<a class="next" href="#host">查看控制期限与军团编制 <span>→</span></a></section>
+<section id="host" aria-label="军团与领地"><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>命令死灵 · 续控日程</h2>
+<div class="terms"><p><b>第 11 日上午</b>薇尔梅莉亚、青年僵尸白龙、风暴巨人骷髅、十二头骷髅蛇蜥</p><p><b>第 12 日下午</b>维兰萨斯、九头火蛇蜥僵尸</p></div>
+<h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>军团与领地</h2><details open>
+<summary>不朽军团与领地</summary><div class="body">
+<p><strong>第一军团</strong>　维克托统领，远征记录约十余名常规兵及随员。维克托为进阶骸骨勇士，先攻＋3，长剑＋12/＋7，伤害 1d8＋6。</p>
+<p><strong>第二军团</strong>　阿尔德里克与 12 名智慧亡灵重骑士共 13 骑，配 13 匹骸骨战马。自愿效忠，保留进谏权。</p>
+<p><strong>霜牙山</strong>　斯基克与若干狗头人留守，另有 6 具骷髅、五头骷髅蛇蜥（5 HD，52 HP）、六头骷髅蛇蜥（6 HD，63 HP）。驻军可能与旧编制重合，单列不加总。</p>
+<p><strong>永恒庭院</strong>　半径 180 尺，入口位于银烛街 17 号。维克托与娜娜为次级管理者。管理权已移交，产权待登记。</p>
+</div></details><details>
+<summary>亡灵控制与骸骨骑士能力</summary><div class="body">
+<ul>
+<li><strong>操纵死尸</strong>　神术上限 24 HD。奥术学会后另有 28 HD。亡缚领域提高单次活化规模。</li>
+<li><strong>骸骨行军</strong>　独立 8 HD，每只至多 2 HD。60 尺内以标准动作自愿移交，本团允许自转。</li>
+<li><strong>斥喝支配</strong>　总上限 7 HD，另受单体条件限制。</li>
+<li><strong>骸骨战马</strong>　可召唤骷髅重型战马，骑乘期间免受驱散亡灵。尚未召唤，不占上述额度。</li>
+<li><strong>死者王座</strong>　待开工，工期 7 日。建成后另加 28 HD。</li>
+</ul>
+<p>命令死灵单独计时。第 11 日上午到期的是薇尔梅莉亚、青年僵尸白龙、风暴巨人骷髅、十二头骷髅蛇蜥。第 12 日下午到期的是维兰萨斯、九头火蛇蜥僵尸。</p>
+</div></details><details>
+<summary>财物 · 可支配 7,787 gp 等值</summary><div class="body">
+<p>第五日结余含非现金财宝，未合并此前余额。</p>
+<ul>
+<li><strong>收入</strong>　分得 20,814 gp。售出装备得 20,860 gp，付伊瑟莉娅 3,462 gp 后净得 17,398 gp。</li>
+<li><strong>个人购置</strong>　奥林法晶 6,250 gp，法术耐久戒指 6,000 gp，「静念」10,000 gp。</li>
+<li><strong>军团支出</strong>　王座尾款 4,200 gp，购尸 3,500 gp，补充黑玛瑙 450 gp，亵渎银粉 25 gp。</li>
+<li><strong>预留与预算</strong>　王座另备 3,000 gp 黑玛瑙、精金匣和炼金材料。维斯每月预算 500 gp，首月付款未确认。</li>
+</ul>
+</div></details>
+<a class="next" href="#guards">返回亲卫名册 <span>→</span></a></section>
+<footer><span>生者归亡</span> <a href="#person">Grok · 角色卡</a> <a href="#guards">亲卫名册</a></footer>
+</main>
+<script>
+const tabs = Array.from(document.querySelectorAll('nav a'));
+function route(reset) {
+ const key = location.hash.slice(1);
+ const unit = /^unit-[1-8]$/.test(key) ? document.getElementById(key) : null;
+ const current = unit ? 'guards' : (['person','guards','host'].includes(key) ? key : 'person');
+ for(const a of tabs) {
+  const page = document.getElementById(a.hash.slice(1));
+  page.hidden = page.id !== current;
+  if(!page.hidden) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+ }
+ if(unit) { unit.open=true;unit.scrollIntoView({block:'start'}); }
+ else if(reset || (key && current!=='person')) document.querySelector('nav').scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',()=>route(true));
+route(false);
+</script></body></html>
