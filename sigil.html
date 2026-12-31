@@ -22,7 +22,8 @@ h1 span{font:600 clamp(20px,3vw,28px)/1.4 var(--serif);letter-spacing:.1em}
 .progress>div{flex:1}
 .progress b{margin-right:11px;color:var(--gold);font-size:14px}
 .progress span{display:block;height:5px;background:#c75b6e;margin-top:8px;border-radius:1px}
-.progress .milebar{background:linear-gradient(90deg,#e3b46d 65%,#ffffff25 65%)}
+.progress .hpbar{background:linear-gradient(90deg,#c75b6e 86.42%,#ffffff25 86.42%)}
+.progress .milebar{background:#e3b46d}
 nav{display:flex;position:sticky;top:0;z-index:5;background:#18131b;border-bottom:1px solid #735440;box-shadow:0 5px 9px #0b070c42}
 nav a{flex:1;text-align:center;min-height:49px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:550;padding:10px 0;color:#d0bcc4}
 nav small{font:italic 15px Georgia,serif}
@@ -168,6 +169,7 @@ th,td{padding:7px 4px}
  .choice label{padding:6px 12px}
 }
 @media(max-width:380px){nav small{display:none}nav a{font-size:13px}nav a:last-child{flex:1.15}#spells th,#spells td{padding:8px 3px}#spells .cltab th{font-size:12px}}
+@media(max-width:415px){.totals{font-size:14px;flex-wrap:wrap}.totals>*+*{padding-left:8px;margin-left:8px}.duo dd{font-size:16px}.duo dd small{font-size:12px}}
 @media print{.trpg-worlds{display:none}}</style></head>
 <body><main>
 <div class="trpg-worlds" role="navigation" aria-label="跑团专栏" style="--ink:#d5c7c1;--selected:#f1cd91;--ruler:#584342;"><a href="./?view=mobile"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 9 15m-4-3 7 7M8 13 17 3l4-1-1 5-9 9M3 18l3 3"/></svg>剑修手札<span> · 柳月霓</span></a><a href="./white-dove.html"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 6 12 10 3 4l1 7 7 4 9-5M5 16l6 4 7-4"/></svg>白鸽工作室<span> · 无人区</span></a><a href="./sigil.html" aria-current="page"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m3 5 5 5 4-7 4 7 5-5-2 11H5zM6 20h12"/></svg>印记城<span> · Grok</span></a></div>
@@ -180,143 +182,183 @@ th,td{padding:7px 4px}
 <circle cx="50" cy="62" r="19" fill="#341927" stroke-width="1.5"/>
 <path fill="#f9eaca" stroke="none" fill-rule="evenodd" d="M39 50H49Q62 50 62 62Q62 74 49 74H39V72H43V52H39ZM48 52V72H49Q57 72 57 62Q57 52 49 52Z"/>
 <path fill="#deb572" d="M50 86l3 4-3 4-3-4Z"/></g></svg></div>
- <div class="meta">印记城　/　第五日夜　·　铁砧氏族银矿</div>
+ <div class="meta">印记城　/　第六日　·　无光之城 · 紫虫战后</div>
  <h1>Grok <span>死者的女皇</span></h1>
  <div class="lineage">人类　·　18 岁　·　守序邪恶</div>
- <div class="vow">死灵专精法师 7 <i>//</i> 牧师 5 / 骸骨骑士 2</div>
- <div class="progress"><div><b>生命</b>70 / 70 HP <span class="hpbar"></span></div><div><b>7 级</b>里程碑约 65%<span class="milebar"></span></div></div>
+ <div class="vow">死灵专精法师 8 <i>//</i> 牧师 5 / 骸骨骑士 3</div>
+ <div class="progress"><div><b>生命</b>70 / 81 HP <span class="hpbar"></span></div><div><b>8 级</b>里程碑达成<span class="milebar"></span></div></div>
 </header>
-<nav aria-label="印记城档案"><a href="#person">角色卡</a><a href="#spells">每日备法</a><a href="#guards">亲卫 <small>08</small></a><a href="#host">军团与领地</a></nav>
+<nav aria-label="印记城档案"><a href="#person">角色卡</a><a href="#spells">每日备法</a><a href="#guards">亲卫 <small>09</small></a><a href="#host">军团与领地</a></nav>
 <section id="person" aria-label="Grok 角色卡">
-<div class="duo"><div><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>基础属性</h2><dl class="stats"><div><dt>力量</dt><dd>11<small>+0</small></dd></div><div><dt>敏捷</dt><dd>13<small>+1</small></dd></div><div><dt>体质</dt><dd>11<small>+0</small></dd></div><div><dt>智力</dt><dd>18<small>+4</small></dd></div><div><dt>感知</dt><dd>18<small>+4</small></dd></div><div><dt>魅力</dt><dd>16<small>+3</small></dd></div></dl><dl class="four"><div><dt>先攻</dt><dd>+5</dd></div><div><dt>基础攻击</dt><dd>+5</dd></div><div><dt>速度</dt><dd>20 尺</dd></div><div><dt>前次 AC</dt><dd>18</dd></div></dl><dl class="three"><div><dt>强韧</dt><dd>+5</dd></div><div><dt>反射</dt><dd>+3</dd></div><div><dt>意志</dt><dd>+9</dd></div></dl>
-<p class="minor">基础先攻 +5。前次战斗记录为 AC 18、先攻 +6。</p>
-<p class="attack"><b>巨镰 · 神恩</b>　命中 +8　·　2d4+3　·　重击 ×4<br><b>巨镰 · 基础</b>　命中 +5　·　2d4　·　重击 ×4<br><b>骨制重甲</b>　DR 2/钝击</p></div>
-<div><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>当前增益</h2><dl class="four"><div><dt>奥术增益</dt><dd>CL 10<small>解除 DC 25</small></dd></div><div><dt>神术增益</dt><dd>CL 9<small>解除 DC 24</small></dd></div><div><dt>斥喝等级</dt><dd>7</dd></div><div><dt>驱散与斥喝</dt><dd>余 15 次</dd></div></dl>
-<ul class="bless"><li><b>神恩</b>　攻击检定 +3，武器伤害 +3（幸运）</li><li><b>聚能神盾</b>　DR 10/邪恶</li><li><b>次级神之面容</b>　魅力 +4，火焰与寒冷抗力各 10</li></ul>
-<p class="minor">三道持久神术均生效。解除难度已含法术耐久戒指 +4。</p></div></div>
+<div class="duo"><div><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>基础属性</h2><dl class="stats"><div><dt>力量</dt><dd>11<small>+0</small></dd></div><div><dt>敏捷</dt><dd>13<small>+1</small></dd></div><div><dt>体质</dt><dd>11<small>+0</small></dd></div><div><dt>智力</dt><dd>19<small>+4</small></dd></div><div><dt>感知</dt><dd>18<small>+4</small></dd></div><div><dt>魅力</dt><dd>16<small>+3</small></dd></div></dl><dl class="four"><div><dt>先攻</dt><dd>+5</dd></div><div><dt>基础攻击</dt><dd>+6/+1</dd></div><div><dt>速度</dt><dd>20 尺</dd></div><div><dt>基础 AC</dt><dd>18</dd></div></dl><dl class="three"><div><dt>强韧</dt><dd>+6</dd></div><div><dt>反射</dt><dd>+3</dd></div><div><dt>意志</dt><dd>+10</dd></div></dl>
+<p class="minor">8 级智力 +1，调整值仍为 +4。生命上限增加 11，保留战损 11 HP。骨制重甲提供 DR 2/钝击。</p>
+<div class="attack"><b>双手巨镰</b>　重击 ×4<br>基础　+6/+1　·　2d4<br>仅神恩　+9/+4　·　2d4+3<br>战斗增益　+13/+8　·　2d4+8<br>猛力 6　+7/+2　·　2d4+20</div>
+<p class="minor">战斗增益包括神恩、牛之力量与高等魔化武器 +2。全攻可再咬一次。加速术生效时多挥一镰，攻击检定另加 1。</p></div>
+<div><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>当前增益</h2><dl class="four"><div><dt>奥术增益</dt><dd>CL 10<small>解除 DC 25</small></dd></div><div><dt>神术增益</dt><dd>CL 9<small>解除 DC 24</small></dd></div><div><dt>斥喝等级</dt><dd>8</dd></div><div><dt>驱散与斥喝</dt><dd>余 7 次</dd></div></dl>
+<ul class="bless"><li><b>神恩</b>　攻击检定 +3，武器伤害 +3（幸运）</li><li><b>聚能神盾</b>　DR 10/邪恶</li><li><b>次级神之面容</b>　魅力 +4，火焰与寒冷抗力各 10</li><li><b>血裔利齿</b>　全攻附加啮咬，命中再造成 1 点体质伤害</li></ul>
+<p class="minor">四道持久神术均生效。升级前施放的增益维持原等级。解除难度已含法术耐久戒指 +4。</p></div></div>
+<p class="action"><b>骸骨骑士 3 · 白旗之主</b>　60 尺内受 Grok 控制的亡灵获得等同于她魅力加值的驱散抗力。常态 +3，次级神之面容生效时魅力 20，<strong>当前 +5</strong>。例如，8 HD 的直属骷髅仆从在抵驱散抗力、斥喝等效果时视为 13 HD，实际生命骰不变。</p>
 <h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>角色详录</h2>
 <details>
 <summary>职业与专长</summary><div class="body">
-<p><strong>双精英 7 级</strong>　死灵专精法师 7 // 牧师 5／骸骨骑士 2。第 6 级进阶，现已获得骸骨行军与骸骨战马。升至 8 级的里程碑进度约 65%。</p>
+<p><strong>双精英 8 级</strong>　死灵专精法师 8 // 牧师 5／骸骨骑士 3。第 6 级进阶，已掌握骸骨行军、召唤骸骨战马和白旗之主（超自然能力）。基础攻击加值升至 +6/+1，猛力攻击最多扣 6 点命中，双手巨镰相应增加 12 点伤害。</p>
 <ul>
 <li><strong>学派与领域</strong>　禁幻术、惑控。领域为计划、亡缚。</li>
 <li><strong>法师变体</strong>　强化亡灵取代专精额外法术位，骷髅仆从取代魔宠。</li>
 <li><strong>战士奖励专长</strong>　精通先攻、猛力攻击。</li>
 <li><strong>其他专长</strong>　法术持久、神圣超魔（持久）、远古巨人秘法、健壮、奥术施法、额外驱散。</li>
-<li><strong>健壮</strong>　按本团规则，每颗生命骰取满，再加 3＋人物 HD。</li>
+<li><strong>神力反制（Divine Defiance）</strong>　以直觉动作消耗一次驱散或斥喝并使用相应法术进行反制，无需预备动作。</li>
+<li><strong>健壮</strong>　按本团规则，每颗生命骰取满，再加 3＋人物 HD。5×8＋3×10＋3＋8＝81 HP。</li>
 <li><strong>缺陷</strong>　个人主义者、阴魂缠身。</li>
 <li><strong>语言</strong>　通用语、龙语、炼狱语、深渊语、天界语。</li>
 </ul>
 </div></details><details>
-<summary>技能 · 70 点</summary><div class="body">
+<summary>技能 · 77 点</summary><div class="body">
 <div class="scroll"><table>
 <thead><tr><th scope="col">技能</th><th scope="col">级数</th><th scope="col">本级新增</th><th scope="col">检定</th></tr></thead>
 <tbody>
-<tr><th scope="row">专注</th><td>10</td><td>1</td><td>＋20</td></tr>
-<tr><th scope="row">辨识法术</th><td>10</td><td>1</td><td>＋16</td></tr>
-<tr><th scope="row">知识（奥秘）</th><td>10</td><td>1</td><td>＋14</td></tr>
-<tr><th scope="row">知识（宗教）</th><td>10</td><td>1</td><td>＋14</td></tr>
-<tr><th scope="row">骑术</th><td>10</td><td>1</td><td>＋11</td></tr>
+<tr><th scope="row">专注</th><td>11</td><td>1</td><td>＋21</td></tr>
+<tr><th scope="row">辨识法术</th><td>11</td><td>1</td><td>＋17</td></tr>
+<tr><th scope="row">知识（奥秘）</th><td>11</td><td>1</td><td>＋15</td></tr>
+<tr><th scope="row">知识（宗教）</th><td>11</td><td>1</td><td>＋15</td></tr>
+<tr><th scope="row">骑术</th><td>11</td><td>1</td><td>＋12</td></tr>
 <tr><th scope="row">知识（位面）</th><td>7</td><td>0</td><td>＋11</td></tr>
 <tr><th scope="row">手艺（制甲）</th><td>7</td><td>0</td><td>＋11</td></tr>
-<tr><th scope="row">手艺（武器制造）</th><td>6</td><td>2</td><td>＋10</td></tr>
+<tr><th scope="row">手艺（武器制造）</th><td>8</td><td>2</td><td>＋12</td></tr>
 </tbody></table></div>
-<p>首级 28 点，之后每级 7 点。专注含「静念」＋10，辨识法术含奥秘协同＋2。武器制造已满足骸骨骑士 6 级骨制武器的技能要求。</p>
+<p>首级 28 点，之后每级 7 点。专注含「静念」＋10，辨识法术含奥秘协同＋2。无鞍骑术扣 5 后为＋7。武器制造已满足骸骨骑士 6 级骨制武器的技能要求。</p>
 </div></details><details>
-<summary>今日施法 · 驱散与斥喝合计剩 15 次</summary><div class="body">
-<p><strong>持久神术</strong>　当前均为 CL 9，解除 DC 24。神恩使攻击检定和武器伤害各＋3，聚能神盾提供 DR 10/邪恶，次级神之面容提供魅力＋4、火焰与寒冷抗力各 10。黑炎未持久。</p>
-<p><strong>神圣超魔</strong>　斥喝有效等级 7。面容生效后每池 18 次，已持久 3 道神术，每道消耗 7 次。每池已计入夜之杖＋4、骸骨圣徽＋2、额外驱散＋4。</p>
+<summary>今日施法 · 驱散与斥喝合计剩 7 次</summary><div class="body">
+<p><strong>持久神术</strong>　神恩、聚能神盾、次级神之面容、血裔利齿均为 CL 9，解除 DC 24。全攻时，若牛之力量和神恩均生效，啮咬命中＋6，伤害 1d6＋5。猛力 6 时命中＋0，伤害 1d6＋11。命中另附 1 点体质伤害。</p>
+<p><strong>神圣超魔</strong>　斥喝有效等级 8。面容生效后每池 18 次，含夜之杖＋4、骸骨圣徽＋2、额外驱散＋4。四道持久共用 28 次，神力反制另用 1 次，36 − 28 − 1 ＝ 7 次。</p>
 <ul>
 <li><strong>命令死灵</strong>　首次施法消耗法术位。控制永续，无需反复施法。</li>
-<li><strong>其他已用神术</strong>　亵渎术、操纵死尸各 1 次。治疗另用一环次级回春、三环黑沙术各 1 次，八名亲卫均已满血。</li>
+<li><strong>战前增益</strong>　预兆已触发。护盾术生效时 AC 22，叠加防护邪恶时，对邪恶攻击 AC 24、对邪恶来源豁免另＋2。牛之力量使力量升至 15。高等魔化武器由维尔萨恩施放。</li>
+<li><strong>今日已用</strong>　加速术、用于反制的奥术解除魔法各消耗 1 份。升级未刷新消耗。鬼击魔杖两战共用 5 发。</li>
 </ul>
 </div></details><details>
 <summary>奥术法术书与常用神术</summary><div class="body">
-<p><strong>奥术基础 CL 7</strong>　增益 CL 10。最高四环，今日已备迅捷爆发、变形术各一份。</p>
+<p><strong>奥术基础 CL 8</strong>　远古巨人秘法加满时 CL 11。最高四环。</p>
 <ul>
 <li><strong>一环</strong>　油腻术、魔法飞弹、克敌机先、羽落术、变巨术、护盾术、一级召唤怪物、魔法警报、燃烧之手。</li>
 <li><strong>二环</strong>　闪光尘、命令死灵、灼热射线、蛛网术。</li>
 <li><strong>三环</strong>　加速术、解除魔法、火球术、骷髅陷阱（本团规则）。</li>
-<li><strong>四环</strong>　变形术、迅捷爆发。</li>
+<li><strong>四环</strong>　变形术、迅捷爆发、<b>弱能术、艾伐黑触手</b>。后两道由本次升级获得，尚未准备。</li>
 </ul>
-<p><strong>奥林法晶</strong>　已用 8/500 页。依次待研究任意门、次元锚、操纵死尸，每项 4 页。维斯的法术书另存。</p>
-<p><strong>神术基础 CL 6</strong>　增益 CL 9。最高三环。常用预兆、神恩、次级回春、神圣洞察、牛之力量、亵渎术、聚能神盾、次级神之面容、寒冰战斧、黑炎。寒冰战斧可呈巨镰外观，以移动动作切回实体武器。</p>
+<p><strong>奥林法晶</strong>　升级新刻录 8 页，合计 16/500 页。任意门、次元锚、操纵死尸按计划另行研究。维斯的法术书另存。</p>
+<p><strong>神术基础 CL 7</strong>　远古巨人秘法加满时 CL 10。最高四环。常用预兆、神恩、次级回春、神圣洞察、牛之力量、亵渎术、聚能神盾、次级神之面容、寒冰战斧、黑炎。寒冰战斧可呈巨镰外观，以移动动作切回实体武器。</p>
 </div></details><details>
 <summary>远古巨人秘法与法术防护</summary><div class="body">
 <p><strong>延长施法</strong>　原施法时间不超过一轮时，可逐次声明额外施法 1～3 轮。每多一轮，本次有效 CL＋1。当前增益已计入三轮的＋3，其他法术按实际加时计算。</p>
-<p><strong>专注检定</strong>　每轮 DC＝15＋法术环位＋本次先前检定次数。不能取 10，失败失去法术。佩戴「静念」且无其他干扰时，检定最低 21，四环以内可稳定加满三轮。</p>
-<p><strong>法术耐久戒指</strong>　仅在敌人解除或反制时，施法者等级视为再加 4。奥术增益按 CL 14 抗解除（DC 25），神术增益按 CL 13 抗解除（DC 24）。戒指不影响实际持续时间、活化规模或自身解消检定。</p>
+<p><strong>专注检定</strong>　每轮 DC＝15＋法术环位＋本次先前检定次数。不能取 10，失败失去法术。佩戴「静念」且无其他干扰时，检定最低 22，四环以内可稳定加满三轮。</p>
+<p><strong>法术耐久戒指</strong>　仅在敌人解除或反制时，施法者等级视为再加 4。升级后新施法，未加时的奥术、神术解除 DC 分别为 23、22，加满三轮分别为 26、25。戒指不影响实际持续时间、活化规模或自身解消检定。</p>
 </div></details><details>
 <summary>装备、法器与卷轴</summary><div class="body">
 <ul>
-<li><strong>武装</strong>　巨镰、骨制重甲（DR 2/钝击）。</li>
-<li><strong>已佩戴</strong>　交叉镰痕银质红宝石发夹「静念」、法术耐久戒指。取下发夹后专注回到＋10。</li>
+<li><strong>武装</strong>　巨镰、骨制重甲（DR 2/钝击）。巨镰装有魔杖樘，内置鬼击魔杖。以迅捷动作启用，持续 1 轮，近战攻击检定改对接触 AC。</li>
+<li><strong>已佩戴</strong>　交叉镰痕银质红宝石发夹「静念」、法术耐久戒指。取下发夹后专注回到＋11。</li>
 <li><strong>随身法器</strong>　夜之杖一根、骸骨圣徽、奥林法晶。</li>
 <li><strong>留存装备</strong>　防护戒指＋2、抗力法袍＋3、天生防御护符＋2、次元袋Ⅰ型、次级超魔延时权杖与强效权杖各一。留存装备的加值未计入面板。</li>
 <li><strong>卷轴各一张</strong>　任意门、石肤术、高等隐形术、解除魔法、防护能量伤害、移除诅咒。</li>
 </ul>
 </div></details>
-<a class="next" href="#guards">查看八名亲卫的战斗卡 <span>→</span></a></section>
+<a class="next" href="#guards">查看九名亲卫的战斗卡 <span>→</span></a></section>
 <section id="spells" aria-label="每日备法">
 <h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>增益与解魔</h2>
 <table class="cltab" aria-label="增益的施法者等级与解除难度">
 <thead><tr><th scope="col">增益</th><th scope="col">实际 CL</th><th scope="col">抗解除 CL</th><th scope="col">解除 DC</th></tr></thead>
-<tbody><tr><th scope="row">奥术</th><td>7 + 3 = 10</td><td>10 + 4 = 14</td><td>25</td></tr>
-<tr><th scope="row">神术</th><td>6 + 3 = 9</td><td>9 + 4 = 13</td><td>24</td></tr></tbody></table>
+<tbody><tr><th scope="row">原有奥术</th><td>7 + 3 = 10</td><td>10 + 4 = 14</td><td>25</td></tr>
+<tr><th scope="row">原有神术</th><td>6 + 3 = 9</td><td>9 + 4 = 13</td><td>24</td></tr>
+<tr><th scope="row">新施奥术</th><td>8 + 3 = 11</td><td>11 + 4 = 15</td><td>26</td></tr>
+<tr><th scope="row">新施神术</th><td>7 + 3 = 10</td><td>10 + 4 = 14</td><td>25</td></tr></tbody></table>
 <p class="minor">远古巨人秘法加满三轮，增益的实际 CL 提高 3。法术耐久戒指仅在抵抗解除或反制时再加 4。对方解除魔法的 DC 等于 11 加上抗解除 CL。</p>
-<p class="attack"><b>神恩 · CL 9</b>　攻击检定 +3，武器伤害 +3。<br><b>巨镰</b>　命中 +8　·　伤害 2d4+3　·　重击 ×4</p>
+<p class="attack"><b>神恩 · 攻击与伤害</b>　现有 CL 9 与新施加满 CL 10 均提供攻击和武器伤害各 +3。<br><b>双手巨镰 · 仅计神恩</b>　命中 +9/+4　·　伤害 2d4+3　·　重击 ×4</p>
 <div class="plan" role="group" aria-label="完整整备方案">
 <input id="battle" type="radio" name="schedule" checked><input id="raise" type="radio" name="schedule">
 <div class="head"><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>神术备法</h2><div class="choice"><label for="battle">战斗日</label><label for="raise">拉人日</label></div></div>
-<p class="minor battle">下次完整整备起使用。拉人日只换二环和三环各一个普通神术位。</p>
+<p class="minor battle">普通神术从零至四环依次 6、5、4、3、2 格。一至四环各另有 1 格领域位。新增法术位均待准备。</p>
 <p class="minor raise">二环将神之学识换成亵渎术，三环将解除魔法换成操纵死尸。所有领域位和奥术照旧。</p>
 <table aria-label="每日神术"><thead><tr><th scope="col">环级</th><th scope="col">普通位</th><th class="domain" scope="col">领域位</th></tr></thead>
 <tbody>
-<tr><th scope="row">一环</th><td><span class="persist slot">持久神恩</span>、次级回春、防护邪恶、预兆</td><td>坟墓之寒</td></tr>
+<tr><th scope="row">零环</th><td>6 格，含本级新增 1 格，未指定法术</td><td>—</td></tr>
+<tr><th scope="row">一环</th><td><span class="persist slot">持久神恩</span>、次级回春、防护邪恶、预兆、<b>待备 ×1</b></td><td>坟墓之寒</td></tr>
 <tr><th scope="row">二环</th><td>神圣洞察、<span class="battle slot">神之学识</span><span class="raise slot">亵渎术</span>、牛之力量、死亡丧钟</td><td>苦怖之刃</td></tr>
 <tr><th scope="row">三环</th><td><span class="persist slot">持久聚能神盾</span>、<span class="battle slot">解除魔法</span><span class="raise slot">操纵死尸</span>、<span class="persist slot">持久次级神之面容</span></td><td class="persist">持久血裔利齿</td></tr>
+<tr><th scope="row">四环</th><td><b>待备 ×2</b></td><td><b>待备 ×1</b></td></tr>
 </tbody></table>
-<div class="terms"><p><b>今日持久</b>神恩、聚能神盾、次级神之面容共消耗 21 次，驱散与斥喝合计剩 15 次。</p><p><b>下次早祷</b>再持久血裔利齿。四道持久共消耗 28 次，合计剩 8 次。</p></div>
+<p class="minor">四环领域位可选亡缚的「枯萎肢体」或计划的「灌输法术能力」。升级不会自动准备法术。</p>
+<div class="terms"><p><b>今日持久</b>神恩、聚能神盾、次级神之面容、血裔利齿共消耗 28 次，神力反制消耗 1 次。驱散与斥喝合计剩 7 次。</p></div>
 </div>
 <h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>奥术备法</h2>
 <table aria-label="两种日程共用的每日奥术"><thead><tr><th scope="col">环级</th><th scope="col">格数</th><th scope="col">两种日程共用</th></tr></thead>
 <tbody>
+<tr><th scope="row">零环</th><td>4</td><td>未指定法术</td></tr>
 <tr><th scope="row">一环</th><td>5</td><td>羽落术、油腻术、护盾术、燃烧之手、克敌机先</td></tr>
 <tr><th scope="row">二环</th><td>4</td><td>闪光尘、蛛网术、命令死灵 ×2</td></tr>
-<tr><th scope="row">三环</th><td>3</td><td>加速术、解除魔法 ×2</td></tr>
-<tr><th scope="row">四环</th><td>2</td><td>迅捷爆发、变形术</td></tr>
+<tr><th scope="row">三环</th><td>4</td><td>加速术、解除魔法 ×2、<b>待备 ×1</b></td></tr>
+<tr><th scope="row">四环</th><td>3</td><td>迅捷爆发、变形术、<b>待备 ×1</b></td></tr>
 </tbody></table>
-<p class="minor">未标份数的法术各一份。拉人日仍保留两份奥术解除魔法。</p>
-<a class="next" href="#guards">查看八名亲卫的战斗卡 <span>→</span></a></section>
+<p class="minor">这是每日整备方案，未标份数的法术各一份。拉人日仍保留两份奥术解除魔法。</p>
+<a class="next" href="#guards">查看九名亲卫的战斗卡 <span>→</span></a></section>
 <section id="guards" aria-label="亲卫战斗卡">
-<div class="guardhead"><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>直属亲卫</h2><a class="pdf" href="./sigil-guards.pdf?v=2" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>亲卫战斗卡 PDF</a></div>
-<div class="totals"><b>8 名</b> <span>119 HD</span><span>1,756 / 1,756 HP</span></div>
-<p class="minor">点击姓名查看专长、装备与战斗数据。四条龙的吐息均可用，距离以尺计。</p>
-<div id="roster"><details class="unit sky" id="unit-1"><summary><span class="number">01</span><span class="identity"><b>伊瑟莉娅</b><small>大型 · 青年白龙 · 活物</small></span><span class="hits">142/142<small>HP</small></span></summary><div class="body"><div class="role"><b>苍白之翼　/　女皇主骑</b><span>自愿效忠</span></div><dl class="four"><div><dt>生命骰</dt><dd>15 HD</dd></div><div><dt>先攻</dt><dd>+0</dd></div><div><dt>基础攻击</dt><dd>+15</dd></div><div><dt>擒抱</dt><dd>+23</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>23/9/23</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+12/+9/+9</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>19</dd></div><div><dt>敏捷</dt><dd>10</dd></div><div><dt>体质</dt><dd>17</dd></div><div><dt>智力</dt><dd>8</dd></div><div><dt>感知</dt><dd>11</dd></div><div><dt>魅力</dt><dd>10</dd></div></dl><p><strong>移动</strong>　陆行 60　掘地 30　游泳 60　飞行 200（劣等）<br><strong>触及</strong>　通常 5　啮咬 10</p><p><strong>专长</strong>　飞掠攻击、悬停、翼翻、猛力攻击、顺势斩、盲战<br><strong>装备</strong>　无</p><p class="muted">飞掠攻击可在飞行途中使用标准动作，适合掠过目标时吐息。猛力攻击的减值尚未从面板扣除。</p><p class="action">全回合攻击时，啮咬一次、双爪各一次、双翼各一次、尾击一次，共六击。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+18</td><td>2d6+4</td><td>主攻击</td></tr><tr><td>双爪</td><td>+13</td><td>1d8+2</td><td>每爪一次</td></tr><tr><td>双翼</td><td>+13</td><td>1d6+2</td><td>每翼一次</td></tr><tr><td>尾击</td><td>+13</td><td>1d8+6</td><td>一次</td></tr></tbody></table></div><p><strong>寒冷吐息</strong>　40 尺锥形，5d6 寒冷伤害。反射 DC 19 成功减半。冷却 1d4 轮，当前可用。</p><p><strong>龙威</strong>　豁免 DC 17。</p><p><strong>防御</strong>　DR 5/魔法，法术抗力 16。免疫寒冷、魔法睡眠和麻痹。火焰易伤。</p><p class="note">76 岁雌性白龙，自愿效忠。左翼灼伤已愈。个人财产为 30,362 gp 等值，另有私人戒指，未佩戴。</p></div></details><details class="unit ruby" id="unit-2"><summary><span class="number">02</span><span class="identity"><b>薇尔梅莉亚</b><small>大型 · 僵尸红龙 · 亡灵</small></span><span class="hits">250/250<small>HP</small></span></summary><div class="body"><div class="role"><b>女皇直属坐骑</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>13 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+13</dd></div><div><dt>擒抱</dt><dd>+26</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>16/10/15</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+8/+9/+8</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>29</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>6</dd></div></dl><p><strong>移动</strong>　陆行 40　飞行 150（笨拙）<br><strong>触及</strong>　通常 5　啮咬 10</p><p><strong>专长</strong>　健壮（已计入 HP）<br><strong>装备</strong>　无</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+21</td><td>2d6+9</td><td>主攻击</td></tr><tr><td>爪击</td><td>+16</td><td>1d8+4</td><td>单爪</td></tr><tr><td>翼击</td><td>+16</td><td>1d6+4</td><td>单翼</td></tr><tr><td>尾击</td><td>+16</td><td>1d8+13</td><td>单次</td></tr></tbody></table></div><p><strong>火焰吐息</strong>　40 尺锥形。掷 6d10 后减半，反射 DC 14 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫火焰。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">Grok 曾答应将来复活薇尔梅莉亚。</p></div></details><details class="unit sky" id="unit-3"><summary><span class="number">03</span><span class="identity"><b>青年僵尸白龙</b><small>大型 · 僵尸白龙 · 亡灵</small></span><span class="hits">288/288<small>HP</small></span></summary><div class="body"><div class="role"><b>维克托的坐骑</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>15 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+15</dd></div><div><dt>擒抱</dt><dd>+25</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>17/10/16</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+9/+10/+9</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>23</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>4</dd></div></dl><p><strong>移动</strong>　陆行 60　掘地 30　游泳 60　飞行 200（笨拙）<br><strong>触及</strong>　通常 5　啮咬 10</p><p><strong>专长</strong>　健壮（已计入 HP）<br><strong>装备</strong>　无</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+20</td><td>2d6+6</td><td>主攻击</td></tr><tr><td>爪击</td><td>+15</td><td>1d8+3</td><td>单爪</td></tr><tr><td>翼击</td><td>+15</td><td>1d6+3</td><td>单翼</td></tr><tr><td>尾击</td><td>+15</td><td>1d8+9</td><td>单次</td></tr></tbody></table></div><p><strong>寒冷吐息</strong>　40 尺锥形。掷 5d6 后减半，反射 DC 14 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫寒冷。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">与伊瑟莉娅分开记录生命和吐息冷却。</p></div></details><details class="unit lilac" id="unit-4"><summary><span class="number">04</span><span class="identity"><b>风暴巨人骷髅</b><small>超大型 · 骷髅 · 亡灵</small></span><span class="hits">199/199<small>HP</small></span></summary><div class="body"><div class="role"><b>巨剑与长弓</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>19 HD</dd></div><div><dt>先攻</dt><dd>+9</dd></div><div><dt>基础攻击</dt><dd>+9</dd></div><div><dt>擒抱</dt><dd>+33</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>16/13/11</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+6/+11/+11</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>43</dd></div><div><dt>敏捷</dt><dd>20</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 50<br><strong>触及</strong>　15</p><p><strong>专长</strong>　精通先攻（先攻已含 +4）<br><strong>装备</strong>　超大型巨剑、普通超大型长弓</p><p class="action">可全攻。用同一武器依次结算两次攻击，标准动作攻击只取第一击。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>超大型巨剑</td><td>+23/+18</td><td>4d6+24</td><td>19–20/×2</td></tr><tr><td>超大型长弓</td><td>+12/+7</td><td>3d6</td><td>×3</td></tr></tbody></table></div><p><strong>长弓</strong>　使用普通超大型长弓，伤害不加力量调整值。</p><p><strong>近战</strong>　巨剑近战触及 15 尺。两次命中分别掷伤害。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">霜牙山一战损失 102 HP。第五日下午，黑沙术第 42 轮修复完毕。</p></div></details><details class="unit lilac" id="unit-5"><summary><span class="number">05</span><span class="identity"><b>十二头骷髅蛇蜥</b><small>超大型 · 骷髅 · 亡灵</small></span><span class="hits">126/126<small>HP</small></span></summary><div class="body"><div class="role"><b>十二头齐咬</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>12 HD</dd></div><div><dt>先攻</dt><dd>+8</dd></div><div><dt>基础攻击</dt><dd>+6</dd></div><div><dt>擒抱</dt><dd>+22</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>15/12/11</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+4/+8/+8</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>27</dd></div><div><dt>敏捷</dt><dd>18</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 20　游泳 20<br><strong>触及</strong>　10</p><p><strong>专长</strong>　精通先攻（先攻已含 +4）<br><strong>装备</strong>　无</p><p class="action">一次攻击动作可让十二颗头同时啮咬，每颗头单独进行攻击检定。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+12</td><td>1d10+8</td><td>每头一次，共 12 次</td></tr></tbody></table></div><p><strong>齐咬</strong>　每次命中分别结算伤害。十二头全部命中时，减伤前普通伤害合计 12d10+96。</p><p><strong>失去的能力</strong>　无精通天生武器、快速医疗和断头再生。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">黑触手造成的 7 点伤害已经修复。第五日下午，黑沙术第 3 轮恢复满血。</p></div></details><details class="unit jade" id="unit-6"><summary><span class="number">06</span><span class="identity"><b>维兰萨斯</b><small>超大型 · 成年僵尸绿龙 · 亡灵</small></span><span class="hits">383/383<small>HP</small></span></summary><div class="body"><div class="role"><b>伊瑟莉娅的坐骑</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>20 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+20</dd></div><div><dt>擒抱</dt><dd>+38</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>18/9/17</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+12/+13/+12</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>31</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>10</dd></div></dl><p><strong>移动</strong>　陆行 40　游泳 40　飞行 150（笨拙）<br><strong>触及</strong>　通常 10　啮咬 15</p><p><strong>专长</strong>　健壮（已计入 HP）<br><strong>装备</strong>　无</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+28</td><td>2d8+10</td><td>主攻击</td></tr><tr><td>爪击</td><td>+23</td><td>2d6+5</td><td>单爪</td></tr><tr><td>翼击</td><td>+23</td><td>1d8+5</td><td>单翼</td></tr><tr><td>尾击</td><td>+23</td><td>2d6+15</td><td>单次</td></tr></tbody></table></div><p><strong>强酸吐息</strong>　50 尺锥形。掷 12d6 后减半，反射 DC 20 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫强酸。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">瑟兰蒂娅的次子。伊瑟莉娅出资并骑乘，控制权归 Grok。</p></div></details><details class="unit amber" id="unit-7"><summary><span class="number">07</span><span class="identity"><b>九头火蛇蜥僵尸</b><small>超大型 · 僵尸 · 亡灵</small></span><span class="hits">309/309<small>HP</small></span></summary><div class="body"><div class="role"><b>九头齐咬</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>18 HD</dd></div><div><dt>先攻</dt><dd>+2</dd></div><div><dt>基础攻击</dt><dd>+9</dd></div><div><dt>擒抱</dt><dd>+25</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>24/10/22</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+6/+8/+11</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>27</dd></div><div><dt>敏捷</dt><dd>14</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 20　游泳 20<br><strong>触及</strong>　10</p><p><strong>专长</strong>　健壮（已计入 HP）<br><strong>装备</strong>　无</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。一个标准动作即可九头齐咬。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+15</td><td>1d10+8</td><td>每头一次，共 9 次</td></tr></tbody></table></div><p><strong>齐咬</strong>　九次攻击分别判定和结算。九头全部命中时，减伤前普通伤害合计 9d10+72。</p><p><strong>失去的能力</strong>　无法喷火，没有快速医疗和断头再生。</p><p><strong>防御</strong>　DR 5/挥砍。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">第五日下午于七号仓库活化。按本团规则单独控制，不占操纵死尸额度。</p></div></details><details class="unit lilac" id="unit-8"><summary><span class="number">08</span><span class="identity"><b>直属骷髅仆从</b><small>中型 · 人类战士骷髅 · 亡灵</small></span><span class="hits">59/59<small>HP</small></span></summary><div class="body"><div class="role"><b>死灵专精法师的独立仆从</b><span>职业能力</span></div><dl class="four"><div><dt>生命骰</dt><dd>7 HD</dd></div><div><dt>先攻</dt><dd>+8</dd></div><div><dt>基础攻击</dt><dd>+3</dd></div><div><dt>擒抱</dt><dd>+7</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>19/14/15</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+2/+6/+5</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>19</dd></div><div><dt>敏捷</dt><dd>19</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 30<br><strong>触及</strong>　5（中型常规）</p><p><strong>专长</strong>　精通先攻（先攻已含 +4）<br><strong>装备</strong>　无</p><p class="action">双手空置。标准动作攻击一次，全回合攻击时双爪各攻击一次。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>双爪</td><td>+7</td><td>1d4+4</td><td>每爪一次</td></tr></tbody></table></div><p><strong>防御</strong>　AC 19，接触 14，措手不及 15。</p><p><strong>重制</strong>　若遭毁坏，可花费 100 gp 和 24 小时重新制作。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">随法师升至 7 HD。生命按 7d12+14 取平均后向下取整，未计祭坛加值。独立于维克托的部队。</p></div></details></div>
-<p class="minor">以上为治疗后的基础数值，未计入加速和现场亵渎光环。两支军团另计。</p>
+<div class="guardhead"><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>直属亲卫</h2><a class="pdf" href="./sigil-guards.pdf?v=3" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>亲卫战斗卡 PDF</a></div>
+<div class="totals"><b>9 名</b> <span>148 HD</span><span>1,843 / 2,087 HP</span></div>
+<p class="minor">五条龙、两头蛇蜥、一名风暴巨人和一名直属骷髅仆从。点击姓名展开战斗卡，距离以尺计。</p>
+<div id="roster">
+<details class="unit sky" id="unit-1"><summary><span class="number">01</span><span class="identity"><b>伊瑟莉娅</b><small>大型 · 青年白龙 · 活物</small></span><span class="hits">121/142<small>HP</small></span></summary><div class="body"><div class="role"><b>苍白之翼　/　女皇主骑</b><span>自愿效忠</span></div><dl class="four"><div><dt>生命骰</dt><dd>15 HD</dd></div><div><dt>先攻</dt><dd>+0</dd></div><div><dt>基础攻击</dt><dd>+15</dd></div><div><dt>擒抱</dt><dd>+23</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>23/9/23</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+12/+9/+9</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>19</dd></div><div><dt>敏捷</dt><dd>10</dd></div><div><dt>体质</dt><dd>17</dd></div><div><dt>智力</dt><dd>8</dd></div><div><dt>感知</dt><dd>11</dd></div><div><dt>魅力</dt><dd>10</dd></div></dl><p><strong>移动</strong>　陆行 60　掘地 30　游泳 60　飞行 200（劣等）<br><strong>触及</strong>　通常 5　啮咬 10</p><p><strong>专长</strong>　飞掠攻击、悬停、翼翻、猛力攻击、顺势斩、盲战<br><strong>装备</strong>　无</p><p class="muted">飞掠攻击可在飞行途中使用标准动作，适合掠过目标时吐息。猛力攻击的减值尚未从面板扣除。</p><p class="action">全回合攻击时，啮咬一次、双爪各一次、双翼各一次、尾击一次，共六击。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+18</td><td>2d6+4</td><td>主攻击</td></tr><tr><td>双爪</td><td>+13</td><td>1d8+2</td><td>每爪一次</td></tr><tr><td>双翼</td><td>+13</td><td>1d6+2</td><td>每翼一次</td></tr><tr><td>尾击</td><td>+13</td><td>1d8+6</td><td>一次</td></tr></tbody></table></div><p><strong>寒冷吐息</strong>　40 尺锥形，5d6 寒冷伤害。反射 DC 19 成功减半。冷却 1d4 轮，当前可用。</p><p><strong>龙威</strong>　豁免 DC 17。</p><p><strong>防御</strong>　DR 5/魔法，法术抗力 16。免疫寒冷、魔法睡眠和麻痹。火焰易伤。</p><p class="note">76 岁雌性白龙，自愿效忠。当前缺少 21 HP。个人财产为 30,362 gp 等值，另有私人戒指，未佩戴。</p></div></details>
+<details class="unit ruby" id="unit-2"><summary><span class="number">02</span><span class="identity"><b>薇尔梅莉亚</b><small>大型 · 僵尸红龙 · 亡灵</small></span><span class="hits">209/250<small>HP</small></span></summary><div class="body"><div class="role"><b>女皇直属坐骑</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>13 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+13</dd></div><div><dt>擒抱</dt><dd>+26</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>16/10/15</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+8/+9/+8</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>29</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>6</dd></div></dl><p><strong>移动</strong>　陆行 40　飞行 150（笨拙）<br><strong>触及</strong>　通常 5　啮咬 10</p><p><strong>专长</strong>　健壮（已计入 HP）<br><strong>装备</strong>　无</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+21</td><td>2d6+9</td><td>主攻击</td></tr><tr><td>爪击</td><td>+16</td><td>1d8+4</td><td>单爪</td></tr><tr><td>翼击</td><td>+16</td><td>1d6+4</td><td>单翼</td></tr><tr><td>尾击</td><td>+16</td><td>1d8+13</td><td>单次</td></tr></tbody></table></div><p><strong>火焰吐息</strong>　40 尺锥形。掷 6d10 后减半，反射 DC 14 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫火焰。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">Grok 曾答应将来复活薇尔梅莉亚。</p></div></details>
+<details class="unit sky" id="unit-3"><summary><span class="number">03</span><span class="identity"><b>青年僵尸白龙</b><small>大型 · 僵尸白龙 · 亡灵</small></span><span class="hits">288/288<small>HP</small></span></summary><div class="body"><div class="role"><b>维克托的坐骑</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>15 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+15</dd></div><div><dt>擒抱</dt><dd>+25</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>17/10/16</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+9/+10/+9</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>23</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>4</dd></div></dl><p><strong>移动</strong>　陆行 60　掘地 30　游泳 60　飞行 200（笨拙）<br><strong>触及</strong>　通常 5　啮咬 10</p><p><strong>专长</strong>　健壮（已计入 HP）<br><strong>装备</strong>　无</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+20</td><td>2d6+6</td><td>主攻击</td></tr><tr><td>爪击</td><td>+15</td><td>1d8+3</td><td>单爪</td></tr><tr><td>翼击</td><td>+15</td><td>1d6+3</td><td>单翼</td></tr><tr><td>尾击</td><td>+15</td><td>1d8+9</td><td>单次</td></tr></tbody></table></div><p><strong>寒冷吐息</strong>　40 尺锥形。掷 5d6 后减半，反射 DC 14 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫寒冷。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">与伊瑟莉娅分开记录生命和吐息冷却。</p></div></details>
+<details class="unit lilac" id="unit-4"><summary><span class="number">04</span><span class="identity"><b>风暴巨人骷髅</b><small>超大型 · 骷髅 · 亡灵</small></span><span class="hits">143/199<small>HP</small></span></summary><div class="body"><div class="role"><b>巨剑与长弓</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>19 HD</dd></div><div><dt>先攻</dt><dd>+9</dd></div><div><dt>基础攻击</dt><dd>+9</dd></div><div><dt>擒抱</dt><dd>+33</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>16/13/11</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+6/+11/+11</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>43</dd></div><div><dt>敏捷</dt><dd>20</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 50<br><strong>触及</strong>　15</p><p><strong>专长</strong>　精通先攻（先攻已含 +4）<br><strong>装备</strong>　超大型巨剑、普通超大型长弓</p><p class="action">可全攻。用同一武器依次结算两次攻击，标准动作攻击只取第一击。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>超大型巨剑</td><td>+23/+18</td><td>4d6+24</td><td>19–20/×2</td></tr><tr><td>超大型长弓</td><td>+12/+7</td><td>3d6</td><td>×3</td></tr></tbody></table></div><p><strong>长弓</strong>　使用普通超大型长弓，伤害不加力量调整值。</p><p><strong>近战</strong>　巨剑近战触及 15 尺。两次命中分别掷伤害。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">紫虫战中挡下吞咽，受伤 34 HP。战后共缺少 56 HP。</p></div></details>
+<details class="unit lilac" id="unit-5"><summary><span class="number">05</span><span class="identity"><b>十二头骷髅蛇蜥</b><small>超大型 · 骷髅 · 亡灵</small></span><span class="hits">88/126<small>HP</small></span></summary><div class="body"><div class="role"><b>十二头齐咬</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>12 HD</dd></div><div><dt>先攻</dt><dd>+8</dd></div><div><dt>基础攻击</dt><dd>+6</dd></div><div><dt>擒抱</dt><dd>+22</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>15/12/11</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+4/+8/+8</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>27</dd></div><div><dt>敏捷</dt><dd>18</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 20　游泳 20<br><strong>触及</strong>　10</p><p><strong>专长</strong>　精通先攻（先攻已含 +4）<br><strong>装备</strong>　无</p><p class="action">一次攻击动作可让十二颗头同时啮咬，每颗头单独进行攻击检定。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+12</td><td>1d10+8</td><td>每头一次，共 12 次</td></tr></tbody></table></div><p><strong>齐咬</strong>　每次命中分别结算伤害。十二头全部命中时，减伤前普通伤害合计 12d10+96。</p><p><strong>失去的能力</strong>　无精通天生武器、快速医疗和断头再生。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">紫虫战中受伤 22 HP。战后共缺少 38 HP。</p></div></details>
+<details class="unit jade" id="unit-6"><summary><span class="number">06</span><span class="identity"><b>维兰萨斯</b><small>超大型 · 成年僵尸绿龙 · 亡灵</small></span><span class="hits">383/383<small>HP</small></span></summary><div class="body"><div class="role"><b>伊瑟莉娅的坐骑</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>20 HD</dd></div><div><dt>先攻</dt><dd>+1</dd></div><div><dt>基础攻击</dt><dd>+20</dd></div><div><dt>擒抱</dt><dd>+38</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>18/9/17</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+12/+13/+12</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>31</dd></div><div><dt>敏捷</dt><dd>12</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>10</dd></div></dl><p><strong>移动</strong>　陆行 40　游泳 40　飞行 150（笨拙）<br><strong>触及</strong>　通常 10　啮咬 15</p><p><strong>专长</strong>　健壮（已计入 HP）<br><strong>装备</strong>　无</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。普通回合选一项攻击，无法全攻。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+28</td><td>2d8+10</td><td>主攻击</td></tr><tr><td>爪击</td><td>+23</td><td>2d6+5</td><td>单爪</td></tr><tr><td>翼击</td><td>+23</td><td>1d8+5</td><td>单翼</td></tr><tr><td>尾击</td><td>+23</td><td>2d6+15</td><td>单次</td></tr></tbody></table></div><p><strong>强酸吐息</strong>　50 尺锥形。掷 12d6 后减半，反射 DC 20 成功再减半，每次向下取整。冷却 1d4 轮，当前可用。</p><p><strong>防御</strong>　DR 5/挥砍，免疫强酸。无龙威，无法施展生前的法术。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">瑟兰蒂娅的次子。伊瑟莉娅出资并骑乘，控制权归 Grok。</p></div></details>
+<details class="unit amber" id="unit-7"><summary><span class="number">07</span><span class="identity"><b>九头火蛇蜥僵尸</b><small>超大型 · 僵尸 · 亡灵</small></span><span class="hits">309/309<small>HP</small></span></summary><div class="body"><div class="role"><b>九头齐咬</b><span>命令死灵 · 永续</span></div><dl class="four"><div><dt>生命骰</dt><dd>18 HD</dd></div><div><dt>先攻</dt><dd>+2</dd></div><div><dt>基础攻击</dt><dd>+9</dd></div><div><dt>擒抱</dt><dd>+25</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>24/10/22</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+6/+8/+11</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>27</dd></div><div><dt>敏捷</dt><dd>14</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 20　游泳 20<br><strong>触及</strong>　10</p><p><strong>专长</strong>　健壮（已计入 HP）<br><strong>装备</strong>　无</p><p class="action">迟缓。每轮可做一个标准动作或一个移动动作。一个标准动作即可九头齐咬。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>啮咬</td><td>+15</td><td>1d10+8</td><td>每头一次，共 9 次</td></tr></tbody></table></div><p><strong>齐咬</strong>　九次攻击分别判定和结算。九头全部命中时，减伤前普通伤害合计 9d10+72。</p><p><strong>失去的能力</strong>　无法喷火，没有快速医疗和断头再生。</p><p><strong>防御</strong>　DR 5/挥砍。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">第五日下午于七号仓库活化。按本团规则单独控制，不占操纵死尸额度。</p></div></details>
+<details class="unit lilac" id="unit-8"><summary><span class="number">08</span><span class="identity"><b>直属骷髅仆从</b><small>中型 · 人类战士骷髅 · 亡灵</small></span><span class="hits">68/68<small>HP</small></span></summary><div class="body"><div class="role"><b>死灵专精法师的独立仆从</b><span>职业能力</span></div><dl class="four"><div><dt>生命骰</dt><dd>8 HD</dd></div><div><dt>先攻</dt><dd>+8</dd></div><div><dt>基础攻击</dt><dd>+4</dd></div><div><dt>擒抱</dt><dd>+8</dd></div></dl><dl class="defense"><div><dt>AC · 通常 / 接触 / 措手</dt><dd>20/14/16</dd></div><div><dt>强韧 / 反射 / 意志</dt><dd>+2/+6/+6</dd></div></dl><dl class="stats"><div><dt>力量</dt><dd>19</dd></div><div><dt>敏捷</dt><dd>19</dd></div><div><dt>体质</dt><dd>无</dd></div><div><dt>智力</dt><dd>无</dd></div><div><dt>感知</dt><dd>10</dd></div><div><dt>魅力</dt><dd>1</dd></div></dl><p><strong>移动</strong>　陆行 30<br><strong>触及</strong>　5（中型常规）</p><p><strong>专长</strong>　精通先攻（先攻已含 +4）<br><strong>装备</strong>　无</p><p class="action">双手空置。标准动作攻击一次，全回合攻击时双爪各攻击一次。</p><div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead><tbody><tr><td>双爪</td><td>+8</td><td>1d4+4</td><td>每爪一次</td></tr></tbody></table></div><p><strong>防御</strong>　AC 20，接触 14，措手不及 16。</p><p><strong>重制</strong>　若遭毁坏，可花费 100 gp 和 24 小时重新制作。</p><p><strong>防御</strong>　DR 5/钝击，免疫寒冷。</p><p class="muted">免疫心灵影响、毒、睡眠、麻痹、震慑、疾病、即死、重击、非致命伤害与能量吸取。通常免疫要求强韧豁免的效果，影响物体或无害的效果除外。</p><p class="note">随法师升至 8 HD。生命按 8d12+16 取平均后向下取整，未计祭坛加值。独立于维克托的部队。</p></div></details>
+<details class="unit lilac" id="unit-9"><summary><span class="number">09</span><span class="identity"><b>奈萨里昂</b><small>超大型 · 极老年影龙 · 活物</small></span><span class="hits">234/322<small>HP</small></span></summary>
+<div class="body"><div class="role"><b>女皇第五条龙骑</b><span>自愿效忠</span></div>
+<dl class="four"><div><dt>生命骰</dt><dd>28 HD</dd></div><div><dt>术士施法</dt><dd>CL 11</dd></div><div><dt>基础攻击</dt><dd>+28</dd></div><div><dt>擒抱</dt><dd>+45</dd></div></dl>
+<dl class="defense"><div><dt>AC · 通常 / 接触</dt><dd>39/8</dd></div><div><dt>伤害减免 / 法术抗力</dt><dd>15/魔法 · 28</dd></div></dl>
+<dl class="stats"><div><dt>力量</dt><dd>29</dd></div><div><dt>敏捷</dt><dd>10</dd></div><div><dt>体质</dt><dd>20</dd></div><div><dt>智力</dt><dd>26</dd></div><div><dt>感知</dt><dd>26</dd></div><div><dt>魅力</dt><dd>27</dd></div></dl>
+<p><strong>专长与装备</strong>　尚未登记。</p>
+<p class="action">全回合可啮咬一次、双爪各一次、双翼各一次、尾击一次，共六击。</p>
+<div class="scroll"><table><thead><tr><th>攻击</th><th>命中</th><th>伤害</th><th>说明</th></tr></thead>
+<tbody><tr><td>啮咬</td><td>+35</td><td>2d8+9</td><td>主攻击</td></tr>
+<tr><td>双爪</td><td>+30</td><td>2d6+4</td><td>每爪一次</td></tr>
+<tr><td>双翼</td><td>+30</td><td>1d8+4</td><td>每翼一次</td></tr>
+<tr><td>尾击</td><td>+30</td><td>2d6+13</td><td>一次</td></tr></tbody></table></div>
+<p><strong>影龙吐息</strong>　50 尺锥形，造成 5 个负向等级，反射 DC 32 成功时减至 2 个。当前可用。</p>
+<p><strong>融入阴影</strong>　日光以外的光照下可获得全隐蔽。昼明术照亮的明亮区域会压制这一能力。</p>
+<p><strong>施法</strong>　按 11 级术士施法，最高五环，已确认掌握解除魔法。</p>
+<p class="note">体质原值 21，已受 1 点体质伤害。当前缺少 88 HP。</p></div></details>
+</div>
+<p class="minor">生命值为第六日紫虫战后记录，未计入加速和现场亵渎光环。两支军团另计。</p>
 <a class="next" href="#host">查看隶属关系与军团编制 <span>→</span></a></section>
 <section id="host" aria-label="军团与领地"><h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>亡灵控制与隶属</h2>
-<div class="terms"><p><b>命令死灵</b>本团房规为永续。首次施法正常消耗法术位，此后不必定期重施。原有的解除和失效条件照旧。</p><p><b>受控亡灵</b>六名亡灵亲卫，以及霜牙山留守的五头、六头骷髅蛇蜥。</p><p><b>其他亲卫</b>伊瑟莉娅自愿效忠，直属骷髅仆从来自法师职业能力。</p></div>
+<div class="terms"><p><b>命令死灵</b>本团房规为永续。首次施法正常消耗法术位，此后不必定期重施。原有的解除和失效条件照旧。</p><p><b>永续控制</b>六名亡灵亲卫，以及霜牙山留守的五头、六头骷髅蛇蜥。</p><p><b>其他亲卫</b>伊瑟莉娅与奈萨里昂自愿效忠，直属骷髅仆从来自法师职业能力。</p></div>
 <h2><svg width="32" height="13" viewBox="0 0 32 13" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6.5H10L16 1l6 5.5L16 12l-6-5.5m12 0h10"/><circle cx="16" cy="6.5" r="1.5" fill="currentColor"/></svg>军团与领地</h2><details open>
 <summary>不朽军团与领地</summary><div class="body">
 <p><strong>第一军团</strong>　维克托统领，远征记录约十余名常规兵及随员。维克托为进阶骸骨勇士，先攻＋3，长剑＋12/＋7，伤害 1d8＋6。</p>
 <p><strong>第二军团</strong>　阿尔德里克与 12 名智慧亡灵重骑士共 13 骑，配 13 匹骸骨战马。自愿效忠，保留进谏权。</p>
 <p><strong>霜牙山</strong>　斯基克与若干狗头人留守，另有 6 具骷髅、五头骷髅蛇蜥（5 HD，52 HP）、六头骷髅蛇蜥（6 HD，63 HP）。驻军可能与旧编制重合，单列不加总。</p>
-<p><strong>铁砧氏族银矿</strong>　铁砧氏族已效忠。矿业税五成，普通公民税一成。尚未收税，下层矿区待收复。</p>
+<p><strong>铁砧与黑铁氏族</strong>　上层银矿和下层矿区均已归附。公民每半月缴一成税，矿场上缴五成。两族互还俘虏。</p>
+<p><strong>矿场分配</strong>　首月黑铁氏族的矿产五成归国库、两成给铁砧、三成自留。次月起两族各出 20 人竞采，败方再让一成给胜方。</p>
+<p><strong>黑帆渡</strong>　扎瑞斯家族归附。希蕾丝自主任免，向外扩张须经批准。</p>
+<p><strong>无光之城</strong>　奈萨里昂自愿效忠。王座大厅三条紫虫已清除，己方无人阵亡。</p>
 <p><strong>永恒庭院</strong>　半径 180 尺，入口位于银烛街 17 号。维克托与娜娜为次级管理者。管理权已移交，产权待登记。</p>
 </div></details><details>
 <summary>亡灵控制与骸骨骑士能力</summary><div class="body">
 <ul>
-<li><strong>操纵死尸</strong>　神术上限 24 HD。奥术学会后另有 28 HD。亡缚领域提高单次活化规模。</li>
-<li><strong>骸骨行军</strong>　独立 8 HD，每只至多 2 HD。60 尺内以标准动作自愿移交，本团允许自转。</li>
-<li><strong>斥喝支配</strong>　总上限 7 HD，另受单体条件限制。</li>
+<li><strong>操纵死尸</strong>　按基础施法者等级，神术上限 28 HD。奥术学会后另有 32 HD。亡缚领域提高单次活化规模。</li>
+<li><strong>骸骨行军</strong>　独立 12 HD，每只至多 3 HD。60 尺内以标准动作自愿移交，本团允许自转。</li>
+<li><strong>斥喝支配</strong>　总上限 8 HD，另受单体条件限制。</li>
 <li><strong>骸骨战马</strong>　可召唤骷髅重型战马，骑乘期间免受驱散亡灵。尚未召唤，不占上述额度。</li>
-<li><strong>死者王座</strong>　待开工，工期 7 日。建成后另加 28 HD。</li>
+<li><strong>白旗之主</strong>　60 尺内受控亡灵的驱散抗力等于 Grok 的魅力加值，当前为＋5。</li>
+<li><strong>死者王座</strong>　待开工，工期 7 日。原计划另加 28 HD，实际额度待建成后结算。</li>
 </ul>
 <p>命令死灵成功后持续生效，独立于操纵死尸的 HD 上限。</p>
 </div></details><details>
-<summary>财物 · 可支配 7,787 gp 等值</summary><div class="body">
-<p>第五日结余含非现金财宝，未合并此前余额。</p>
+<summary>紫虫战利品 · 女皇所得 2,544 gp 等值</summary><div class="body">
+<p><strong>第六日 · 紫虫战</strong>　八件石质艺术品估值共 3,180 gp，参战巨龙合分两成即 636 gp，余 2,544 gp 等值。另有三具紫虫尸体，各 16 HD，尚未处置。</p>
+<p><strong>第五日 · 历史账目</strong>　上次结余 7,787 gp 等值，含非现金财宝。新战利品与本次出征开销尚未并账。</p>
 <ul>
 <li><strong>收入</strong>　分得 20,814 gp。售出装备得 20,860 gp，付伊瑟莉娅 3,462 gp 后净得 17,398 gp。</li>
 <li><strong>个人购置</strong>　奥林法晶 6,250 gp，法术耐久戒指 6,000 gp，「静念」10,000 gp。</li>
@@ -331,7 +373,7 @@ th,td{padding:7px 4px}
 const tabs = Array.from(document.querySelectorAll('nav a'));
 function route(reset) {
  const key = location.hash.slice(1);
- const unit = /^unit-[1-8]$/.test(key) ? document.getElementById(key) : null;
+ const unit = /^unit-[1-9]$/.test(key) ? document.getElementById(key) : null;
  const current = unit ? 'guards' : (['person','spells','guards','host'].includes(key) ? key : 'person');
  for(const a of tabs) {
   const page = document.getElementById(a.hash.slice(1));
